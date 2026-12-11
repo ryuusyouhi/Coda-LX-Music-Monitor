@@ -246,28 +246,28 @@ if source_folder in KNOWN_SOURCE_IDS:
     grade = "KNOWN"
     reasons.append("already_in_approved_17_sources")
 
-            metadata = extract_metadata(content)
+metadata = extract_metadata(content)
 
-            if grade == "D":
-                continue
+if grade == "D":
+    continue
 
-            candidate_id = f"github:{full_name}:{path}"
-            previous = candidates.get(candidate_id, {})
+candidate_id = f"github:{full_name}:{path}"
+previous = candidates.get(candidate_id, {})
 
-            candidates[candidate_id] = {
-                "id": candidate_id,
-                "provider": "GitHub",
-                "repository": full_name,
-                "branch": branch,
-                "path": path,
-                "source_url": raw_url,
-                "repository_url": repo.get("html_url", ""),
-                "stars": repo.get("stargazers_count", 0),
-                "description": repo.get("description") or "",
-                "source_name": metadata["name"],
-                "source_description": metadata["description"],
-                "source_version": metadata["version"],
-                "source_author": metadata["author"],
+candidates[candidate_id] = {
+    "id": candidate_id,
+    "provider": "GitHub",
+    "repository": full_name,
+    "branch": branch,
+    "path": path,
+    "source_url": raw_url,
+    "repository_url": repo.get("html_url", ""),
+    "stars": repo.get("stargazers_count", 0),
+    "description": repo.get("description") or "",
+    "source_name": metadata["name"],
+    "source_description": metadata["description"],
+    "source_version": metadata["version"],
+    "source_author": metadata["author"],
                 "source_homepage": metadata["homepage"],
                 "grade": grade,
                 "grade_reasons": reasons,
