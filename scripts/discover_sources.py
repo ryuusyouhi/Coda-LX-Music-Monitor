@@ -1,96 +1,595 @@
 #!/usr/bin/env python3
-# Apply the LX source contract-check upgrade to the existing discovery script.
+# -*- coding: utf-8 -*-
+
+"""
+Coda LX Music Monitor - safer GitHub source discovery.
+
+This tool searches public GitHub repository metadata, downloads candidate
+JavaScript files as text, and performs static inspection only.
+It NEVER executes downloaded JavaScript.
+
+A/B/C are structural confidence levels, not safety or playback ratings.
+"""
+
+import hashlib
+import json
+import os
+import re
+import sys
+import time
 from pathlib import Path
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
 
-path = Path("scripts/discover_sources.py")
-if not path.exists():
-    raise SystemExit("ERROR: run this from the Coda-LX-Music-Monitor repository root.")
 
-source = path.read_text(encoding="utf-8")
-anchor = "# ------------------------------ Static analysis ----------------------------\n"
-contract_code = r'''
-def inspect_lx_contract(content):
-    # Static check against the documented LX custom-source event contract.
-    sample = content[:200000]
+# ------------------------------ Configuration ------------------------------
+
+GITHUB_API = "https://api.github.com"
+SEARCH_QUERIES = [
+    '"LX Music" music source',
+    "lx-music-source",
+    "洛雪 音源",
+    "洛雪音乐 源码",
+    "LX 音源 latest.js",
+]
+MAX_REPOS_PER_QUERY = 15
+MAX_TOTAL_REPOS = 40
+MAX_FILE_SIZE = 500 * 1024
+REQUEST_TIMEOUT = 25
+OUTPUT_FILE = Path("web/data/candidates.json")
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+
+KNOWN_SOURCE_IDS = {
+    "changqing", "feichangdao", "fish", "flower", "grass",
+    "helloworld", "huanyin", "huibq", "hyw", "jiexiang",
+    "juhe", "qdy", "qingliang", "suyin", "xinghai",
+    "xinglan", "yuningxi",
+}
+
+# Exclude paths that are commonly not installable source entry points.
+EXCLUDED_DIRS = {
+    "test", "tests", "__tests__", "fixture", "fixtures",
+    "node_modules", "vendor", "dist", "build", "coverage",
+    "examples", "example", "demo", "sdk", "archive", "archives",
+    "backup", "backups", "deprecated", "legacy", "old",
+    ".github", ".git", "docs", "documentation",
+}
+TARGET_FILENAMES = {"latest.js", "source.js", "index.js"}
+
+# Strong signals for dangerous or opaque code. These are review flags only.
+SECURITY_PATTERNS = [
+    ("dynamic_code_execution", "critical",
+     r"\beval\s*\(|\bnew\s+Function\s*\("),
+    ("node_process_access", "high",
+     r"\brequire\s*\(\s*['\"](?:child_process|worker_threads|fs)['\"]\s*\)"),
+    ("remote_script_injection", "high",
+     r"(?:createElement\s*\(\s*['\"]script['\"]\s*\)|\.src\s*=.{0,200}(?:https?:|//)|appendChild\s*\()"),
+    ("dynamic_remote_import", "high",
+     r"\bimport\s*\(\s*(?!['\"])[^)]{1,200}\)"),
+    ("encoded_payload_decode", "medium",
+     r"\batob\s*\(|\bfromCharCode\s*\("),
+    ("browser_storage_access", "medium",
+     r"\b(?:localStorage|sessionStorage|document\.cookie)\b"),
+    ("websocket_usage", "info",
+     r"\bnew\s+WebSocket\s*\("),
+]
+OBFUSCATION_PATTERNS = [
+    r"\\x[0-9a-fA-F]{2}",
+    r"\\u[0-9a-fA-F]{4}",
+    r"\b(?:_0x[0-9a-f]{3,}|webpackJsonp)\b",
+]
+
+
+# ------------------------------ HTTP helpers -------------------------------
+
+def github_headers():
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "Coda-LX-Music-Monitor",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    return headers
+
+
+def fetch_bytes(url, headers=None):
+    request = Request(
+        url,
+        headers=headers or {"User-Agent": "Coda-LX-Music-Monitor"},
+    )
+    with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+        return response.read()
+
+
+def fetch_json(url):
+    return json.loads(fetch_bytes(url, github_headers()).decode("utf-8"))
+
+
+def fetch_text(url):
+    data = fetch_bytes(url)
+    if len(data) > MAX_FILE_SIZE:
+        return None
+    return data.decode("utf-8", errors="replace")
+
+
+# ------------------------------ GitHub search -------------------------------
+
+def search_repositories(query, errors):
+    url = f"{GITHUB_API}/search/repositories?{urlencode({
+        'q': query, 'sort': 'updated', 'order': 'desc',
+        'per_page': MAX_REPOS_PER_QUERY,
+    })}"
+    try:
+        return fetch_json(url).get("items", [])
+    except Exception as exc:
+        errors.append(f"repository_search: {query}: {exc}")
+        return []
+
+
+def collect_repositories(errors):
+    repositories = {}
+    for query in SEARCH_QUERIES:
+        print(f"[SEARCH] {query}")
+        for repo in search_repositories(query, errors):
+            name = repo.get("full_name")
+            if name:
+                repositories[name.lower()] = repo
+        time.sleep(1)
+
+    result = list(repositories.values())
+    result.sort(
+        key=lambda item: item.get("stargazers_count", 0),
+        reverse=True,
+    )
+    return result[:MAX_TOTAL_REPOS]
+
+
+# ------------------------------ Path filtering ------------------------------
+
+def is_candidate_path(path):
+    parts = [part.lower() for part in Path(path).parts]
+    if not parts:
+        return False
+    if any(part in EXCLUDED_DIRS for part in parts[:-1]):
+        return False
+    if parts[-1] not in TARGET_FILENAMES:
+        return False
+    # Ignore generated/minified bundles; prefer source entry files.
+    if parts[-1].endswith(".min.js"):
+        return False
+    return True
+
+
+def get_repository_files(repo, errors):
+    full_name = repo["full_name"]
+    branch = repo.get("default_branch") or "main"
+    url = (
+        f"{GITHUB_API}/repos/{full_name}/git/trees/"
+        f"{quote(branch, safe='')}?recursive=1"
+    )
+    try:
+        result = fetch_json(url)
+    except Exception as exc:
+        errors.append(f"repository_tree: {full_name}: {exc}")
+        return [], branch
+
+    if result.get("truncated"):
+        errors.append(
+            f"tree_truncated: {full_name}; some files may not have been scanned"
+        )
+
+    files = []
+    for item in result.get("tree", []):
+        if item.get("type") != "blob":
+            continue
+        path = item.get("path", "")
+        if not is_candidate_path(path):
+            continue
+        size = item.get("size", 0)
+        if size and size > MAX_FILE_SIZE:
+            continue
+        files.append(path)
+    return files, branch
+
+
+# ------------------------------ Metadata ------------------------------------
+
+def extract_metadata(content):
+    header = content[:30000]
+
+    def value(pattern):
+        match = re.search(
+            pattern, header, re.IGNORECASE | re.MULTILINE
+        )
+        return match.group(1).strip() if match else ""
+
+    return {
+        "name": value(r"@name\s+([^\r\n*]+)"),
+        "description": value(r"@description\s+([^\r\n*]+)"),
+        "version": value(r"@version\s+([^\r\n*]+)"),
+        "author": value(r"@author\s+([^\r\n*]+)"),
+        "homepage": value(r"@homepage\s+([^\r\n*]+)"),
+    }
+
+
+def find_known_source_id(path):
+    parts = [part.lower() for part in Path(path).parts[:-1]]
+    for part in parts:
+        if part in KNOWN_SOURCE_IDS:
+            return part
+    return None
+
+
+# ------------------------------ Static analysis ----------------------------
+
+def classify_source(path, content):
+    metadata = extract_metadata(content)
+    sample = content[:100000]
+    reasons = []
+
+    # More specific API/structure signals than the former generic "request".
     checks = {
-        "lx_host_api": bool(re.search(
-            r"(?:globalThis|window)\s*\.\s*lx\b|"
-            r"(?:const|let|var)\s*\{[^}]{0,600}\}\s*=\s*(?:globalThis\s*\.\s*)?lx\b",
-            sample, re.IGNORECASE | re.DOTALL,
+        "metadata_name": bool(metadata["name"]),
+        "lx_global": bool(re.search(
+            r"(?:globalThis|window)\s*\.\s*lx\b|\blx\s*=\s*\{",
+            sample,
         )),
         "inited_event": bool(re.search(
-            r"\bsend\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*inited|['\"]inited['\"])",
+            r"\binited\b", sample, re.IGNORECASE
+        )),
+        "request_api": bool(re.search(
+            r"\brequest\s*[:=(]", sample, re.IGNORECASE
+        )),
+        "music_api": bool(re.search(
+            r"\b(?:musicUrl|music_url|qualitys|musicInfo|searchMusic|"
+            r"getMusicUrl|lyric)\b",
             sample, re.IGNORECASE,
         )),
-        "request_handler": bool(re.search(
-            r"\bon\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*request|['\"]request['\"])",
-            sample, re.IGNORECASE,
+        "source_metadata": bool(re.search(
+            r"@(?:name|description|version)\b", sample
         )),
-        "sources_declaration": bool(re.search(r"\bsources\s*:\s*\{", sample, re.IGNORECASE)),
-        "music_url_action": bool(re.search(
-            r"['\"]musicUrl['\"]|\bmusicUrl\s*[:(]", sample, re.IGNORECASE
-        )),
-        "qualitys_descriptor": bool(re.search(r"\bqualitys\b", sample, re.IGNORECASE)),
-    }
-    required = ("lx_host_api", "inited_event", "request_handler",
-                "sources_declaration", "music_url_action")
-    missing = [name for name in required if not checks[name]]
-    return {
-        "complete": not missing,
-        "checks": checks,
-        "missing": missing,
-        "warnings": [] if checks["qualitys_descriptor"] else ["qualitys_descriptor_not_detected"],
     }
 
+    score = 0
+    weights = {
+        "metadata_name": 2,
+        "lx_global": 3,
+        "inited_event": 2,
+        "request_api": 2,
+        "music_api": 2,
+        "source_metadata": 1,
+    }
+    for key, found in checks.items():
+        if found:
+            score += weights[key]
+            reasons.append(f"signal:{key}")
 
-'''
-def replace_once(old, new, label):
-    global source
-    count = source.count(old)
-    if count != 1:
-        raise SystemExit(f"ERROR: expected exactly one {label} anchor, found {count}; no file written.")
-    source = source.replace(old, new, 1)
+    # Index files are common SDK/module files; require stronger evidence.
+    filename = Path(path).name.lower()
+    if filename == "index.js" and score < 8:
+        return "D", score, reasons + ["index_file_insufficient_evidence"], metadata
 
-replace_once(anchor, anchor + contract_code, "static-analysis insertion")
+    if checks["metadata_name"] and checks["lx_global"] and (
+        checks["inited_event"] or checks["request_api"]
+    ) and score >= 9:
+        grade = "A"
+    elif score >= 6 and (
+        checks["lx_global"] or checks["music_api"]
+    ):
+        grade = "B"
+    elif score >= 3 and (
+        checks["lx_global"] or checks["music_api"] or checks["inited_event"]
+    ):
+        grade = "C"
+    else:
+        grade = "D"
+        reasons.append("insufficient_lx_source_evidence")
 
-replace_once(
-    "def inspect_repository(repo, errors, grade_counts, security_counts):",
-    "def inspect_repository(repo, errors, grade_counts, security_counts, completeness_counts, incomplete_candidates):",
-    "inspect_repository signature",
-)
+    return grade, score, reasons, metadata
 
-old_block = '''        grade, score, reasons, metadata = classify_source(path, content)
-        grade_counts[grade] += 1
-        if grade == "D":
-            continue
 
-        known_id = find_known_source_id(path)
-'''
-new_block = '''        contract = inspect_lx_contract(content)
-        if not contract["complete"]:
-            completeness_counts["INCOMPLETE"] += 1
-            incomplete_candidates.append({
-                "repository": full_name,
-                "path": path,
-                "source_url": raw_url,
-                "metadata": extract_metadata(content),
-                "contract_checks": contract["checks"],
-                "missing_contract_parts": contract["missing"],
-                "warnings": contract["warnings"],
-                "status": "INCOMPLETE",
+def inspect_security(content):
+    findings = []
+    sample = content[:200000]
+
+    for rule, severity, pattern in SECURITY_PATTERNS:
+        if re.search(pattern, sample, re.IGNORECASE | re.DOTALL):
+            findings.append({
+                "rule": rule,
+                "severity": severity,
             })
+
+    obfuscation_hits = sum(
+        1 for pattern in OBFUSCATION_PATTERNS
+        if re.search(pattern, sample, re.IGNORECASE)
+    )
+    if obfuscation_hits >= 2:
+        findings.append({
+            "rule": "multiple_obfuscation_indicators",
+            "severity": "medium",
+        })
+
+    severities = {item["severity"] for item in findings}
+    if "critical" in severities or "high" in severities:
+        risk = "high"
+    elif "medium" in severities:
+        risk = "medium"
+    elif findings:
+        risk = "review"
+    else:
+        risk = "no_obvious_static_flags"
+
+    return risk, findings
+
+
+def content_sha256(content):
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def valid_metadata_homepage(value):
+    # Do not treat placeholder/example URLs as trusted project links.
+    if not value:
+        return ""
+    if re.search(r"your[-_ ]?repo|example\.com|placeholder", value, re.I):
+        return ""
+    if not value.startswith(("https://", "http://")):
+        return ""
+    return value
+
+
+# ------------------------------ Candidate scan ------------------------------
+
+def inspect_repository(repo, errors, grade_counts, security_counts):
+    full_name = repo["full_name"]
+    files, branch = get_repository_files(repo, errors)
+    results = []
+
+    for path in files:
+        raw_url = (
+            "https://raw.githubusercontent.com/"
+            f"{full_name}/{quote(branch, safe='')}/"
+            f"{quote(path, safe='/')}"
+        )
+        try:
+            content = fetch_text(raw_url)
+            if content is None:
+                errors.append(f"file_too_large: {full_name}/{path}")
+                continue
+        except Exception as exc:
+            errors.append(f"file_download: {full_name}/{path}: {exc}")
             continue
 
-        completeness_counts["COMPLETE"] += 1
         grade, score, reasons, metadata = classify_source(path, content)
         grade_counts[grade] += 1
         if grade == "D":
             continue
 
         known_id = find_known_source_id(path)
-'''
-replace_once(old_block, new_block, "candidate scan block")
+        if known_id:
+            reasons.append("already_in_approved_17_sources")
 
-replace_once(
-    '''    grade_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
+        security_risk, security_findings = inspect_security(content)
+        security_counts[security_risk] = security_counts.get(security_risk, 0) + 1
+
+        digest = content_sha256(content)
+        candidate_id = f"github:{full_name}:{path}"
+        source_name = metadata["name"] or Path(path).parent.name or Path(path).stem
+
+        if known_id:
+            review_status = "known"
+        elif security_risk == "high":
+            review_status = "blocked_pending_security_review"
+        else:
+            review_status = "pending_manual_review"
+
+        results.append({
+            "id": candidate_id,
+            "provider": "GitHub",
+            "repository": full_name,
+            "branch": branch,
+            "path": path,
+            "source_url": raw_url,
+            "repository_url": repo.get("html_url", ""),
+            "stars": repo.get("stargazers_count", 0),
+            "repository_description": repo.get("description") or "",
+            "source_name": source_name,
+            "source_description": metadata["description"],
+            "source_version": metadata["version"],
+            "source_author": metadata["author"],
+            "source_homepage": valid_metadata_homepage(metadata["homepage"]),
+            "grade": grade,
+            "structural_score": score,
+            "grade_reasons": reasons,
+            "known_source_id": known_id or "",
+            "review_status": review_status,
+            "security": {
+                "risk": security_risk,
+                "findings": security_findings,
+                "static_only": True,
+            },
+            "content_sha256": digest,
+            "duplicate_count": 0,
+            "duplicate_locations": [],
+            "manual_security_review": False,
+            "manual_playback_test": False,
+            "mainland_china_test": False,
+            "executable": False,
+        })
+
+    return results, len(files)
+
+
+# ------------------------------ Deduplication -------------------------------
+
+def deduplicate_candidates(items):
+    """
+    Merge byte-identical files only. Same-name sources are not merged because
+    unrelated projects can legitimately use the same display name.
+    """
+    groups = {}
+    for item in items:
+        groups.setdefault(item["content_sha256"], []).append(item)
+
+    unique = []
+    duplicate_groups = 0
+
+    for digest, group in groups.items():
+        group.sort(
+            key=lambda item: (
+                item["known_source_id"] == "",
+                -item["stars"],
+                item["repository"].lower(),
+            )
+        )
+        primary = dict(group[0])
+        if len(group) > 1:
+            duplicate_groups += 1
+            primary["duplicate_count"] = len(group) - 1
+            primary["duplicate_locations"] = [
+                {
+                    "repository": item["repository"],
+                    "path": item["path"],
+                    "source_url": item["source_url"],
+                }
+                for item in group[1:]
+            ]
+        unique.append(primary)
+
+    unique.sort(
+        key=lambda item: (
+            item["known_source_id"] != "",
+            item["security"]["risk"] == "high",
+            item["grade"] not in ("A", "B"),
+            -item["structural_score"],
+            -item["stars"],
+            item["source_name"].lower(),
+        )
+    )
+    return unique, duplicate_groups
+
+
+# -------------------------------- Main ---------------------------------------
+
+def main():
+    print("=" * 64)
+    print("Coda LX Music Source Discovery - upgraded filter")
+    print("=" * 64)
+
+    errors = []
+    grade_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
     security_counts = {}
+
+    print("\n[1/4] Searching GitHub repositories...")
+    repositories = collect_repositories(errors)
+    print(f"Repositories found: {len(repositories)}")
+
+    all_candidates = []
+    repositories_scanned = 0
+    files_scanned = 0
+
+    print("\n[2/4] Static inspection (no JavaScript execution)...")
+    for repo in repositories:
+        full_name = repo.get("full_name")
+        if not full_name:
+            continue
+        print(f"[SCAN] {full_name}")
+        try:
+            found, file_count = inspect_repository(
+                repo, errors, grade_counts, security_counts
+            )
+            repositories_scanned += 1
+            files_scanned += file_count
+            all_candidates.extend(found)
+        except Exception as exc:
+            errors.append(f"repository_inspection: {full_name}: {exc}")
+
+    print("\n[3/4] Deduplicating identical source files...")
+    candidates, duplicate_groups = deduplicate_candidates(all_candidates)
+
+    known_count = sum(
+        1 for item in candidates if item["known_source_id"]
+    )
+    new_ab_count = sum(
+        1 for item in candidates
+        if not item["known_source_id"]
+        and item["grade"] in ("A", "B")
+    )
+    pending_security = sum(
+        1 for item in candidates
+        if not item["known_source_id"]
+        and item["security"]["risk"] in ("high", "medium", "review")
+    )
+    pending_playback = sum(
+        1 for item in candidates
+        if not item["known_source_id"]
+        and item["security"]["risk"] != "high"
+    )
+
+    output = {
+        "schema_version": 2,
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "provider": "GitHub",
+        "discovery_scope": (
+            "Public repositories returned by the configured GitHub "
+            "repository metadata searches; not a complete GitHub/code-wide crawl."
+        ),
+        "repositories_found": len(repositories),
+        "repositories_scanned": repositories_scanned,
+        "files_scanned": files_scanned,
+        "raw_candidate_count": len(all_candidates),
+        "candidate_count": len(candidates),
+        "new_candidate_count": new_ab_count,
+        "known_source_count": known_count,
+        "duplicate_content_groups": duplicate_groups,
+        "pending_security_review_count": pending_security,
+        "pending_playback_test_count": pending_playback,
+        "grade_counts": grade_counts,
+        "security_counts": security_counts,
+        "safety": {
+            "third_party_code_executed": False,
+            "security_scan_type": "static_pattern_scan_only",
+            "security_scan_is_not_a_guarantee": True,
+            "manual_security_review_required": True,
+            "manual_playback_test_required": True,
+            "mainland_china_test_separate": True,
+        },
+        "errors": errors,
+        "candidates": candidates,
+    }
+
+    print("\n[4/4] Saving results...")
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(
+        json.dumps(output, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    print("\n" + "=" * 64)
+    print("Discovery completed")
+    print("=" * 64)
+    print(f"Repositories: {repositories_scanned}/{len(repositories)}")
+    print(f"Files scanned: {files_scanned}")
+    print(f"Raw candidates: {len(all_candidates)}")
+    print(f"Unique candidates: {len(candidates)}")
+    print(f"New A/B candidates: {new_ab_count}")
+    print(f"Known sources: {known_count}")
+    print(f"Duplicate content groups: {duplicate_groups}")
+    print(f"Pending security review: {pending_security}")
+    print(f"Pending playback test: {pending_playback}")
+    print(f"Grades: {json.dumps(grade_counts, ensure_ascii=False)}")
+    print(f"Security flags: {json.dumps(security_counts, ensure_ascii=False)}")
+    print(f"Errors: {len(errors)}")
+    print(f"Output: {OUTPUT_FILE}")
+    print("\nA/B/C are structural signals only, not safety or playback ratings.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nDiscovery interrupted.")
+        sys.exit(1)
+    except Exception as exc:
+        print(f"\nFatal error: {exc}")
+        sys.exit(1)
