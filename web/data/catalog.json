@@ -1,0 +1,543 @@
+{
+  "generated_at_utc": "2026-12-11T07:50:57.838894+00:00",
+  "discovery_scope": "LX Music compatible candidates only",
+  "platform_keys_documented": {
+    "kw": "酷我音乐",
+    "kg": "酷狗音乐",
+    "tx": "QQ音乐",
+    "wy": "网易云音乐",
+    "mg": "咪咕音乐",
+    "local": "本地音乐"
+  },
+  "items": [
+    {
+      "id": "fish",
+      "name": "fish_music",
+      "version": "1.9.0",
+      "author": "大鱼吃小鱼",
+      "description": "交流群组:https://t.me/yus_share",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/fish/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/fish/latest.js",
+      "sha256": "a711e152c4f28c32fd46b38839a70f476e0b669905773a90e2ce63246136af47",
+      "synced_at_utc": "2026-12-11T07:02:30.140130+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "huibq",
+      "name": "Huibq_lxmusic源",
+      "version": "v1.2.0",
+      "author": "Huibq",
+      "description": "Github搜索“洛雪音乐音源”，禁止批量下载！",
+      "platforms": [
+        {
+          "id": "kg",
+          "name": "酷狗音乐",
+          "class": "standard"
+        },
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "音源配置对象"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huibq/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huibq/latest.js",
+      "sha256": "a9adeb456690b523008038224091cee31977606302d79082eb06adb3c75c9146",
+      "synced_at_utc": "2026-12-11T07:02:31.407893+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "hyw",
+      "name": "HYWmusic_公益版",
+      "version": "v1.2.0",
+      "author": "Ryn",
+      "description": "qq群：1094095648；965503129",
+      "platforms": [
+        {
+          "id": "kg",
+          "name": "酷狗音乐",
+          "class": "standard"
+        },
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        },
+        {
+          "id": "bili",
+          "name": "哔哩哔哩",
+          "class": "extended"
+        },
+        {
+          "id": "qs",
+          "name": "汽水音乐",
+          "class": "extended"
+        },
+        {
+          "id": "xm",
+          "name": "喜马拉雅",
+          "class": "extended"
+        },
+        {
+          "id": "ytb",
+          "name": "YouTube",
+          "class": "extended"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "MUSIC_QUALITY JSON",
+        "支持平台注释"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/hyw/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/hyw/latest.js",
+      "sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
+      "synced_at_utc": "2026-12-11T07:02:31.600692+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "yuningxi",
+      "name": "lx-玉宁熙-Pro",
+      "version": "v1.2.5",
+      "author": "ynx(2363768762)",
+      "description": "禁止批量下载 2秒内最多4次请求",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/yuningxi/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/yuningxi/latest.js",
+      "sha256": "5dd4752c16c17f7bab45dccf87dcd3f3c2a6e251e62bad68bde9554bfd275f79",
+      "synced_at_utc": "2026-12-11T07:02:33.852171+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "qdy",
+      "name": "全豆要[聚合音源]",
+      "version": "9.3 93特供版 DeepSeek优化",
+      "author": "全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理",
+      "description": "迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qdy/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qdy/latest.js",
+      "sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
+      "synced_at_utc": "2026-12-11T07:02:32.273327+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "huanyin",
+      "name": "幻音音源",
+      "version": "v3",
+      "author": "竹佀",
+      "description": "",
+      "platforms": [
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "音源配置对象"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huanyin/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huanyin/latest.js",
+      "sha256": "4a81129240ecae3ebf6b42f28c73e2d37bbcb6fccac9a73a401d90cdd36bee5f",
+      "synced_at_utc": "2026-12-11T07:02:31.060063+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "xinghai",
+      "name": "星海音乐源",
+      "version": "v3.2.23",
+      "author": "万去了了 / 科学大魔王",
+      "description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy.kxwa.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinghai/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinghai/latest.js",
+      "sha256": "32354bd9c539e15c96cf3c3bbeff862ea446b17097eb40730ed0a14b3f400cee",
+      "synced_at_utc": "2026-12-11T07:02:33.382217+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "xinglan",
+      "name": "星澜聚合音源 (StellarWave)",
+      "version": "v4.0.2",
+      "author": "星澜团队",
+      "description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
+      "platforms": [
+        {
+          "id": "kg",
+          "name": "酷狗音乐",
+          "class": "standard"
+        },
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        },
+        {
+          "id": "qs",
+          "name": "汽水音乐",
+          "class": "extended"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "音源配置对象"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinglan/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinglan/latest.js",
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "synced_at_utc": "2026-12-11T07:02:33.621134+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "jiexiang",
+      "name": "杰翔聚合音源",
+      "version": "2.3.0",
+      "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi",
+      "description": "全平台支持flac，wy，qq，kw，kg支持母带",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/jiexiang/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/jiexiang/latest.js",
+      "sha256": "a4f25710ea8c993e20626df2345fb933607eb4b91b794bd323f954e7085b94df",
+      "synced_at_utc": "2026-12-11T07:02:31.802379+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "suyin",
+      "name": "溯音音源",
+      "version": "v1",
+      "author": "竹佀",
+      "description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
+      "platforms": [
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "音源配置对象"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/suyin/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/suyin/latest.js",
+      "sha256": "d10c9c28823b5c2ce4e3fef3b25b8ff16d2d165bd0883e2b866900ef7c0dc0ee",
+      "synced_at_utc": "2026-12-11T07:02:32.717012+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "juhe",
+      "name": "聚合API接口 (CF)",
+      "version": "3",
+      "author": "lerd",
+      "description": "v3",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/juhe/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/juhe/latest.js",
+      "sha256": "f7a661f01af7ea23035d5fac3b89d7c756372fc8a64bbfd649918f8a101cbf33",
+      "synced_at_utc": "2026-12-11T07:02:32.060300+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "qingliang",
+      "name": "轻量音源（四平台多源并行）",
+      "version": "2.1.0",
+      "author": "本地定制",
+      "description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qingliang/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qingliang/latest.js",
+      "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
+      "synced_at_utc": "2026-12-11T07:02:32.508934+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "flower",
+      "name": "野花🌷",
+      "version": "1",
+      "author": "未声明",
+      "description": "",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": false,
+      "compatibility": "unknown",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/flower/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/flower/latest.js",
+      "sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
+      "synced_at_utc": "2026-12-11T07:02:30.365229+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "grass",
+      "name": "野草🌾",
+      "version": "1",
+      "author": "未声明",
+      "description": "",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": false,
+      "compatibility": "unknown",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/grass/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/grass/latest.js",
+      "sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
+      "synced_at_utc": "2026-12-11T07:02:30.603168+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "changqing",
+      "name": "长青SVIP音源",
+      "version": "1.3.0",
+      "author": "SVIP",
+      "description": "音源更新，关注微信公众号: 元力菌",
+      "platforms": [
+        {
+          "id": "kg",
+          "name": "酷狗音乐",
+          "class": "standard"
+        },
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "音源配置对象"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/changqing/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/changqing/latest.js",
+      "sha256": "6a942987c1e111a113376fbf8ff9fb677c487058f16ce792779c72f69c4ed6de",
+      "synced_at_utc": "2026-12-11T07:02:29.522694+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "feichangdao",
+      "name": "非常刀",
+      "version": "v5",
+      "author": "群主要进去",
+      "description": "聚合音源，进群链接 https://t.me/gydjlfk",
+      "platforms": [
+        {
+          "id": "kg",
+          "name": "酷狗音乐",
+          "class": "standard"
+        },
+        {
+          "id": "kw",
+          "name": "酷我音乐",
+          "class": "standard"
+        },
+        {
+          "id": "mg",
+          "name": "咪咕音乐",
+          "class": "standard"
+        },
+        {
+          "id": "tx",
+          "name": "QQ音乐",
+          "class": "standard"
+        },
+        {
+          "id": "wy",
+          "name": "网易云音乐",
+          "class": "standard"
+        },
+        {
+          "id": "qs",
+          "name": "汽水音乐",
+          "class": "extended"
+        }
+      ],
+      "platform_detection": "identified",
+      "platform_evidence": [
+        "音源配置对象"
+      ],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/feichangdao/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/feichangdao/latest.js",
+      "sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
+      "synced_at_utc": "2026-12-11T07:02:29.751053+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    },
+    {
+      "id": "helloworld",
+      "name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "version": "260925",
+      "author": "hello world",
+      "description": "每天都要开心哦,无论如何...",
+      "platforms": [],
+      "platform_detection": "needs_review",
+      "platform_evidence": [],
+      "lx_api_marker": true,
+      "compatibility": "candidate",
+      "tested": false,
+      "import_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/helloworld/latest.js",
+      "upstream_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/helloworld/latest.js",
+      "sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
+      "synced_at_utc": "2026-12-11T07:02:30.837160+00:00",
+      "note": "静态识别结果；未执行脚本，未验证 Coda 导入或实际播放。"
+    }
+  ],
+  "summary": {
+    "count": 17,
+    "platform_identified": 7,
+    "needs_review": 10,
+    "tested": 0
+  }
+}
