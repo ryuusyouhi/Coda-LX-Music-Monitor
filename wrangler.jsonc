@@ -1,0 +1,15 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coda-lx-music-monitor",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "triggers": {
+    "crons": ["0 17 * * *"]
+  }
+}
