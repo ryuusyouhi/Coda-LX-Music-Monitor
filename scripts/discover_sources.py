@@ -223,9 +223,54 @@ def find_known_source_id(path):
 
 # ------------------------------ Static analysis ----------------------------
 
+def strip_js_comments(content):
+    """Remove JavaScript line/block comments while preserving quoted strings."""
+    result = []
+    i = 0
+    quote = None
+
+    while i < len(content):
+        ch = content[i]
+
+        if quote:
+            result.append(ch)
+            if ch == "\\" and i + 1 < len(content):
+                i += 1
+                result.append(content[i])
+            elif ch == quote:
+                quote = None
+            i += 1
+            continue
+
+        if ch in ("'", '"', "`"):
+            quote = ch
+            result.append(ch)
+            i += 1
+            continue
+
+        if content.startswith("//", i):
+            while i < len(content) and content[i] not in "\r\n":
+                i += 1
+            continue
+
+        if content.startswith("/*", i):
+            i += 2
+            while i < len(content) and not content.startswith("*/", i):
+                if content[i] in "\r\n":
+                    result.append(content[i])
+                i += 1
+            i = min(i + 2, len(content))
+            continue
+
+        result.append(ch)
+        i += 1
+
+    return "".join(result)
+
+
 def inspect_lx_contract(content):
-    # Static check against the documented LX custom-source event contract.
-    sample = content[:200000]
+    # Static heuristic only; comments are excluded before checking.
+    sample = strip_js_comments(content[:200000])
     checks = {
         "lx_host_api": bool(re.search(
             r"(?:globalThis|window)\s*\.\s*lx\b|"
@@ -240,22 +285,28 @@ def inspect_lx_contract(content):
             r"\bon\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*request|['\"]request['\"])",
             sample, re.IGNORECASE,
         )),
-        "sources_declaration": bool(re.search(r"\bsources\s*:\s*\{", sample, re.IGNORECASE)),
+        "sources_declaration": bool(re.search(
+            r"\bsources\s*:\s*\{", sample, re.IGNORECASE
+        )),
         "music_url_action": bool(re.search(
             r"['\"]musicUrl['\"]|\bmusicUrl\s*[:(]", sample, re.IGNORECASE
         )),
-        "qualitys_descriptor": bool(re.search(r"\bqualitys\b", sample, re.IGNORECASE)),
+        "qualitys_descriptor": bool(re.search(
+            r"\bqualitys\b", sample, re.IGNORECASE
+        )),
     }
-    required = ("lx_host_api", "inited_event", "request_handler",
-                "sources_declaration", "music_url_action")
+    required = (
+        "lx_host_api", "inited_event", "request_handler",
+        "sources_declaration", "music_url_action",
+    )
     missing = [name for name in required if not checks[name]]
     return {
         "complete": not missing,
         "checks": checks,
         "missing": missing,
-        "warnings": [] if checks["qualitys_descriptor"] else ["qualitys_descriptor_not_detected"],
+        "warnings": [] if checks["qualitys_descriptor"]
+        else ["qualitys_descriptor_not_detected"],
     }
-
 
 
 def classify_source(path, content):
