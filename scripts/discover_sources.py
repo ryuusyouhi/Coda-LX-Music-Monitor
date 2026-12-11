@@ -1,20 +1,33 @@
 
 #!/usr/bin/env python3
-# LX Music source discovery and static classification.
-# Never execute third-party JavaScript.
+# -*- coding: utf-8 -*-
+
+"""
+Coda LX Music Monitor
+GitHub public repository source discovery.
+
+Safety:
+- Never executes third-party JavaScript.
+- Only downloads and statically inspects source files.
+- Discovery results are candidates, not verified playable sources.
+"""
 
 import json
 import os
 import re
+import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
-from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "web" / "data" / "candidates.json"
+
+# --------------------------------------------------
+# Configuration
+# --------------------------------------------------
+
+GITHUB_API = "https://api.github.com"
 
 SEARCH_QUERIES = [
     '"LX Music" music source',
@@ -25,19 +38,11 @@ SEARCH_QUERIES = [
 ]
 
 MAX_REPOS_PER_QUERY = 15
-MAX_REPOS_TOTAL = 40
-MAX_FILES_PER_REPO = 30
-MAX_FILE_BYTES = 500_000
+MAX_TOTAL_REPOS = 40
+MAX_FILE_SIZE = 500 * 1024
+REQUEST_TIMEOUT = 25
 
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
-
-HEADERS = {
-    "Accept": "application/vnd.github+json",
-    "User-Agent": "Coda-LX-Music-Monitor",
-    "X-GitHub-Api-Version": "2022-11-28",
-}
-if TOKEN:
-    HEADERS["Authorization"] = f"Bearer {TOKEN}"
+OUTPUT_FILE = Path("web/data/candidates.json")
 
 KNOWN_SOURCE_IDS = {
     "changqing",
@@ -59,275 +64,610 @@ KNOWN_SOURCE_IDS = {
     "yuningxi",
 }
 
+EXCLUDED_DIRS = {
+    "test",
+    "tests",
+    "fixture",
+    "fixtures",
+    "node_modules",
+    "vendor",
+    "dist",
+    "build",
+    "coverage",
+    "examples",
+    "example",
+    "demo",
+    "sdk",
+}
 
-def now():
-    return datetime.now(timezone.utc).isoformat()
+TARGET_FILENAMES = {
+    "latest.js",
+    "index.js",
+    "source.js",
+}
 
 
-def request_json(url):
-    req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=25) as response:
-        return json.loads(response.read().decode("utf-8"))
+# --------------------------------------------------
+# HTTP helpers
+# --------------------------------------------------
+
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 
 
-def request_text(url):
-    req = Request(
+def github_headers():
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "Coda-LX-Music-Monitor",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+
+    return headers
+
+
+def fetch_bytes(url, headers=None):
+    request = Request(
         url,
-        headers={"User-Agent": "Coda-LX-Music-Monitor"},
+        headers=headers or {
+            "User-Agent": "Coda-LX-Music-Monitor"
+        },
     )
-    with urlopen(req, timeout=25) as response:
-        data = response.read(MAX_FILE_BYTES + 1)
 
-    if len(data) > MAX_FILE_BYTES:
-        return ""
+    with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+        return response.read()
+
+
+def fetch_json(url):
+    data = fetch_bytes(url, github_headers())
+    return json.loads(data.decode("utf-8"))
+
+
+def fetch_text(url):
+    data = fetch_bytes(url)
+
+    if len(data) > MAX_FILE_SIZE:
+        return None
 
     return data.decode("utf-8", errors="replace")
 
 
-def is_excluded_path(path):
-    parts = [p.lower() for p in Path(path).parts]
+# --------------------------------------------------
+# GitHub repository search
+# --------------------------------------------------
 
-    excluded = {
-        "test", "tests", "__tests__", "fixtures",
-        "fixture", "node_modules", "vendor",
-        "dist", "build", "coverage", "examples",
-        "example", "demo", "sdk",
-    }
+def search_repositories(query, errors):
+    params = urlencode({
+        "q": query,
+        "sort": "updated",
+        "order": "desc",
+        "per_page": MAX_REPOS_PER_QUERY,
+    })
 
-    return any(part in excluded for part in parts)
+    url = f"{GITHUB_API}/search/repositories?{params}"
 
+    try:
+        result = fetch_json(url)
+        return result.get("items", [])
+
+    except Exception as exc:
+        errors.append(
+            f"Repository search failed: {query}: {exc}"
+        )
+        return []
+
+
+def collect_repositories(errors):
+    repositories = {}
+
+    for query in SEARCH_QUERIES:
+        print(f"[SEARCH] {query}")
+
+        items = search_repositories(query, errors)
+
+        for repo in items:
+            full_name = repo.get("full_name")
+
+            if not full_name:
+                continue
+
+            repositories[full_name] = repo
+
+        time.sleep(1)
+
+    result = list(repositories.values())
+
+    result.sort(
+        key=lambda item: item.get("stargazers_count", 0),
+        reverse=True,
+    )
+
+    return result[:MAX_TOTAL_REPOS]
+
+
+# --------------------------------------------------
+# Repository file discovery
+# --------------------------------------------------
+
+def is_candidate_path(path):
+    parts = Path(path).parts
+
+    if not parts:
+        return False
+
+    if any(
+        part.lower() in EXCLUDED_DIRS
+        for part in parts[:-1]
+    ):
+        return False
+
+    filename = parts[-1].lower()
+
+    return filename in TARGET_FILENAMES
+
+
+def get_repository_files(repo, errors):
+    full_name = repo["full_name"]
+    branch = repo.get("default_branch") or "main"
+
+    url = (
+        f"{GITHUB_API}/repos/{full_name}"
+        f"/git/trees/{quote(branch, safe='')}?recursive=1"
+    )
+
+    try:
+        result = fetch_json(url)
+
+    except Exception as exc:
+        errors.append(
+            f"Tree request failed: {full_name}: {exc}"
+        )
+        return [], branch
+
+    if result.get("truncated"):
+        errors.append(
+            f"Tree was truncated: {full_name}"
+        )
+
+    files = []
+
+    for item in result.get("tree", []):
+        if item.get("type") != "blob":
+            continue
+
+        path = item.get("path", "")
+
+        if not is_candidate_path(path):
+            continue
+
+        size = item.get("size", 0)
+
+        if size and size > MAX_FILE_SIZE:
+            continue
+
+        files.append(path)
+
+    return files, branch
+
+
+# --------------------------------------------------
+# Metadata extraction
+# --------------------------------------------------
 
 def extract_metadata(content):
-    # Only inspect the initial comment block.
-    header = content[:12000]
-
-    def get_tag(tag):
+    def get_value(pattern):
         match = re.search(
-            rf"^[ \t/*#]*@{tag}[ \t]+(.+?)\s*(?:\*/)?$",
-            header,
-            re.MULTILINE | re.IGNORECASE,
+            pattern,
+            content[:20000],
+            re.IGNORECASE | re.MULTILINE,
         )
-        return match.group(1).strip() if match else ""
+
+        if not match:
+            return ""
+
+        return match.group(1).strip()
 
     return {
-        "name": get_tag("name"),
-        "description": get_tag("description"),
-        "version": get_tag("version"),
-        "author": get_tag("author"),
-        "homepage": get_tag("homepage"),
+        "name": get_value(
+            r"@name\s+([^\r\n*]+)"
+        ),
+        "description": get_value(
+            r"@description\s+([^\r\n*]+)"
+        ),
+        "version": get_value(
+            r"@version\s+([^\r\n*]+)"
+        ),
+        "author": get_value(
+            r"@author\s+([^\r\n*]+)"
+        ),
+        "homepage": get_value(
+            r"@homepage\s+([^\r\n*]+)"
+        ),
     }
 
 
+# --------------------------------------------------
+# Static source classification
+# --------------------------------------------------
+
 def classify_source(path, content):
-    if is_excluded_path(path):
-        return "C", ["excluded_test_or_sdk_path"]
+    reasons = []
+
+    sample = content[:50000]
 
     metadata = extract_metadata(content)
 
     has_name = bool(metadata["name"])
-    has_lx_api = bool(
-        re.search(r"globalThis\s*\.\s*lx|window\s*\.\s*lx", content)
+
+    has_lx_global = bool(
+        re.search(
+            r"(globalThis|window)\s*\.\s*lx",
+            sample,
+        )
     )
+
     has_inited = bool(
-        re.search(r"EVENT_NAMES\s*\.\s*inited|['\"]inited['\"]", content)
+        re.search(
+            r"\binited\b",
+            sample,
+            re.IGNORECASE,
+        )
     )
+
     has_request = bool(
-        re.search(r"EVENT_NAMES\s*\.\s*request|['\"]request['\"]", content)
+        re.search(
+            r"\brequest\b",
+            sample,
+            re.IGNORECASE,
+        )
     )
-    has_send = bool(
-        re.search(r"\b(send|lx\.send)\s*\(", content)
+
+    has_music_api = bool(
+        re.search(
+            r"musicUrl|music_url|qualitys|musicInfo",
+            sample,
+            re.IGNORECASE,
+        )
     )
 
-    # Strong evidence: source metadata plus LX initialization and
-    # request/event interface. Still requires manual playback review.
-    if has_name and has_lx_api and has_inited and has_request:
-        return "A", ["metadata", "lx_api", "inited", "request"]
+    if has_name:
+        reasons.append("metadata_name_found")
 
-    # Partial evidence: likely source, but interface is incomplete.
-    if has_name and (has_lx_api or has_inited or has_request):
-        return "B", ["partial_lx_source_structure"]
+    if has_lx_global:
+        reasons.append("lx_global_found")
 
-    # Contains relevant concepts but not enough to identify a source.
+    if has_inited:
+        reasons.append("inited_marker_found")
+
+    if has_request:
+        reasons.append("request_marker_found")
+
+    if has_music_api:
+        reasons.append("music_api_marker_found")
+
     if (
-        has_lx_api or has_inited or has_request or has_send
-        or re.search(r"musicUrl|qualitys|sources\s*:", content)
+        has_name
+        and has_lx_global
+        and has_inited
+        and has_request
     ):
-        return "C", ["possible_sdk_or_incomplete_source"]
+        grade = "A"
 
-    return "D", ["insufficient_source_evidence"]
+    elif (
+        has_name
+        and (
+            has_lx_global
+            or has_inited
+            or has_request
+            or has_music_api
+        )
+    ):
+        grade = "B"
+
+    elif (
+        has_lx_global
+        or has_music_api
+        or has_inited
+    ):
+        grade = "C"
+
+    else:
+        grade = "D"
+        reasons.append("insufficient_lx_structure")
+
+    return grade, reasons, metadata
 
 
-def main():
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+# --------------------------------------------------
+# Known source detection
+# --------------------------------------------------
 
-    old = {}
-    if OUTPUT.exists():
-        try:
-            old_data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-            old = {
-                item["id"]: item
-                for item in old_data.get("candidates", [])
-                if item.get("id")
-            }
-        except (ValueError, OSError):
-            pass
+def find_known_source_id(path):
+    parts = [
+        part.lower()
+        for part in Path(path).parts[:-1]
+    ]
 
-    repositories = {}
-    errors = []
+    for part in parts:
+        if part in KNOWN_SOURCE_IDS:
+            return part
 
-    for query in SEARCH_QUERIES:
-        url = (
-            "https://api.github.com/search/repositories?q="
-            + quote(query)
-            + f"&per_page={MAX_REPOS_PER_QUERY}&sort=updated"
+    return None
+
+
+# --------------------------------------------------
+# Candidate inspection
+# --------------------------------------------------
+
+def inspect_repository(repo, errors, grade_counts):
+    full_name = repo["full_name"]
+
+    files, branch = get_repository_files(
+        repo,
+        errors,
+    )
+
+    results = []
+
+    for path in files:
+        raw_url = (
+            "https://raw.githubusercontent.com/"
+            f"{full_name}/"
+            f"{quote(branch, safe='')}/"
+            f"{quote(path, safe='/')}"
         )
 
         try:
-            result = request_json(url)
-            for repo in result.get("items", []):
-                repositories[repo["full_name"]] = repo
-        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-            errors.append(f"Repository search: {exc}")
+            content = fetch_text(raw_url)
 
-        time.sleep(2)
+            if content is None:
+                continue
 
-    candidates = dict(old)
-    scanned = 0
-    current_time = now()
-
-    for full_name, repo in list(repositories.items())[:MAX_REPOS_TOTAL]:
-        if scanned >= MAX_REPOS_TOTAL:
-            break
-
-        scanned += 1
-        branch = repo.get("default_branch") or "main"
-
-        tree_url = (
-            f"https://api.github.com/repos/{full_name}"
-            f"/git/trees/{quote(branch, safe='')}?recursive=1"
-        )
-
-        try:
-            tree = request_json(tree_url)
-        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
-            errors.append(f"{full_name}: {exc}")
+        except Exception as exc:
+            errors.append(
+                f"File download failed: "
+                f"{full_name}/{path}: {exc}"
+            )
             continue
 
-        files = [
-            item for item in tree.get("tree", [])
-            if item.get("type") == "blob"
-            and item.get("path", "").lower().endswith(".js")
-            and Path(item.get("path", "")).name.lower()
-            in {"latest.js", "index.js", "source.js"}
-            and not is_excluded_path(item.get("path", ""))
-        ][:MAX_FILES_PER_REPO]
+        grade, reasons, metadata = classify_source(
+            path,
+            content,
+        )
 
-        for item in files:
-            path = item["path"]
+        grade_counts[grade] += 1
 
-            raw_url = (
-                f"https://raw.githubusercontent.com/{full_name}/"
-                f"{quote(branch, safe='')}/{quote(path, safe='/')}"
+        known_id = find_known_source_id(path)
+
+        if known_id:
+            grade = "KNOWN"
+            reasons.append(
+                "already_in_approved_17_sources"
             )
 
-            try:
-                content = request_text(raw_url)
-            except (HTTPError, URLError, TimeoutError, ValueError):
-                continue
+        if grade == "D":
+            continue
 
-            if not content:
-                continue
+        candidate_id = (
+            f"github:{full_name}:{path}"
+        )
 
-            grade, reasons = classify_source(path, content)
-            
-source_folder = Path(path).parts[0].lower()
-
-if source_folder in KNOWN_SOURCE_IDS:
-    grade = "KNOWN"
-    reasons.append("already_in_approved_17_sources")
-
-metadata = extract_metadata(content)
-
-if grade == "D":
-    continue
-
-candidate_id = f"github:{full_name}:{path}"
-previous = candidates.get(candidate_id, {})
-
-candidates[candidate_id] = {
-    "id": candidate_id,
-    "provider": "GitHub",
-    "repository": full_name,
-    "branch": branch,
-    "path": path,
-    "source_url": raw_url,
-    "repository_url": repo.get("html_url", ""),
-    "stars": repo.get("stargazers_count", 0),
-    "description": repo.get("description") or "",
-    "source_name": metadata["name"],
-    "source_description": metadata["description"],
-    "source_version": metadata["version"],
-    "source_author": metadata["author"],
-                "source_homepage": metadata["homepage"],
-                "grade": grade,
-                "grade_reasons": reasons,
-                "first_seen": previous.get("first_seen", current_time),
-                "last_seen": current_time,
-                "review_status": previous.get(
-                    "review_status", "candidate"
-                ),
-                "static_check": "lx_structure_inspection",
-                "executable": False,
-                "manual_playback_test": False,
-            }
-
-        time.sleep(1)
-
-    # Recalculate grade totals.
-grade_counts = {
-    grade: sum(
-        1 for item in candidates.values()
-        if item.get("grade") == grade
-    )
-    for grade in ("A", "B", "C", "D", "KNOWN")
-}
-
-new_candidate_count = sum(
-    1 for item in candidates.values()
-    if item.get("grade") in ("A", "B")
-    and item.get("review_status") == "candidate"
-)
-
-
-    output = {
-        "generated_at": current_time,
-        "discovery_scope": "GitHub public repository search",
-        "repositories_found": len(repositories),
-        "repositories_scanned": scanned,
-        "candidate_count": len(candidates),
-        "new_candidate_count": new_candidate_count,
-        "grade_counts": grade_counts,
-        "errors": errors,
-        "candidates": sorted(
-            candidates.values(),
-            key=lambda item: (
-                item.get("grade", "Z"),
-                item.get("last_seen", ""),
+        results.append({
+            "id": candidate_id,
+            "provider": "GitHub",
+            "repository": full_name,
+            "branch": branch,
+            "path": path,
+            "source_url": raw_url,
+            "repository_url": repo.get(
+                "html_url", ""
             ),
-        ),
+            "stars": repo.get(
+                "stargazers_count", 0
+            ),
+            "description": repo.get(
+                "description"
+            ) or "",
+            "source_name": metadata["name"],
+            "source_description": metadata[
+                "description"
+            ],
+            "source_version": metadata["version"],
+            "source_author": metadata["author"],
+            "source_homepage": metadata["homepage"],
+            "grade": grade,
+            "grade_reasons": reasons,
+            "known_source_id": known_id or "",
+            "review_status": (
+                "known" if known_id else "candidate"
+            ),
+            "manual_playback_test": False,
+            "executable": False,
+        })
+
+    return results, len(files)
+
+
+# --------------------------------------------------
+# Main
+# --------------------------------------------------
+
+def main():
+    print("=" * 60)
+    print("Coda LX Music Source Discovery")
+    print("=" * 60)
+
+    errors = []
+
+    grade_counts = {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
     }
 
-    OUTPUT.write_text(
-        json.dumps(output, ensure_ascii=False, indent=2),
+    print("\n[1/3] Searching GitHub repositories...")
+
+    repositories = collect_repositories(errors)
+
+    print(
+        f"Repositories found: {len(repositories)}"
+    )
+
+    candidates = {}
+    repositories_scanned = 0
+    files_scanned = 0
+
+    print("\n[2/3] Inspecting repository files...")
+
+    for repo in repositories:
+        full_name = repo.get("full_name")
+
+        if not full_name:
+            continue
+
+        print(f"[SCAN] {full_name}")
+
+        try:
+            results, file_count = inspect_repository(
+                repo,
+                errors,
+                grade_counts,
+            )
+
+            repositories_scanned += 1
+            files_scanned += file_count
+
+            for item in results:
+                candidates[item["id"]] = item
+
+        except Exception as exc:
+            errors.append(
+                f"Repository inspection failed: "
+                f"{full_name}: {exc}"
+            )
+
+    candidate_list = list(candidates.values())
+
+    candidate_list.sort(
+        key=lambda item: (
+            item["grade"] not in ("A", "B"),
+            -item["stars"],
+            item["source_name"].lower(),
+        )
+    )
+
+    new_candidate_count = sum(
+        1
+        for item in candidate_list
+        if item["grade"] in ("A", "B")
+        and item["review_status"] == "candidate"
+    )
+
+    known_count = sum(
+        1
+        for item in candidate_list
+        if item["grade"] == "KNOWN"
+    )
+
+    output = {
+        "generated_at": time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ",
+            time.gmtime(),
+        ),
+        "provider": "GitHub",
+        "repositories_found": len(repositories),
+        "repositories_scanned": repositories_scanned,
+        "files_scanned": files_scanned,
+        "candidate_count": len(candidate_list),
+        "new_candidate_count": new_candidate_count,
+        "known_source_count": known_count,
+        "grade_counts": {
+            **grade_counts,
+            "KNOWN": known_count,
+        },
+        "safety": {
+            "third_party_code_executed": False,
+            "manual_playback_test_required": True,
+        },
+        "errors": errors,
+        "candidates": candidate_list,
+    }
+
+    print("\n[3/3] Saving discovery results...")
+
+    OUTPUT_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    OUTPUT_FILE.write_text(
+        json.dumps(
+            output,
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
 
-    print(f"Repositories found: {len(repositories)}")
-    print(f"Repositories scanned: {scanned}")
-    print(f"Candidates saved: {len(candidates)}")
-    print(f"Grade counts: {grade_counts}")
-    print(f"Output: {OUTPUT}")
+    print("\n" + "=" * 60)
+    print("Discovery completed")
+    print("=" * 60)
+
+    print(
+        f"Repositories found: "
+        f"{output['repositories_found']}"
+    )
+
+    print(
+        f"Repositories scanned: "
+        f"{output['repositories_scanned']}"
+    )
+
+    print(
+        f"Files scanned: "
+        f"{output['files_scanned']}"
+    )
+
+    print(
+        f"Candidates: "
+        f"{output['candidate_count']}"
+    )
+
+    print(
+        f"New A/B candidates: "
+        f"{output['new_candidate_count']}"
+    )
+
+    print(
+        f"Known sources: "
+        f"{output['known_source_count']}"
+    )
+
+    print(
+        f"Grade counts: "
+        f"{json.dumps(output['grade_counts'], ensure_ascii=False)}"
+    )
+
+    print(
+        f"Errors: {len(errors)}"
+    )
+
+    print(
+        f"Output: {OUTPUT_FILE}"
+    )
+
+    print("\nNote: A/B/C are static structural classifications.")
+    print("They do not mean a source is safe or playable.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nDiscovery interrupted.")
+        sys.exit(1)
+    except Exception as exc:
+        print(f"\nFatal error: {exc}")
+        sys.exit(1)
