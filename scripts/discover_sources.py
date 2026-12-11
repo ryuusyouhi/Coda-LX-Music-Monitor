@@ -39,6 +39,26 @@ HEADERS = {
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
+KNOWN_SOURCE_IDS = {
+    "changqing",
+    "feichangdao",
+    "fish",
+    "flower",
+    "grass",
+    "helloworld",
+    "huanyin",
+    "huibq",
+    "hyw",
+    "jiexiang",
+    "juhe",
+    "qdy",
+    "qingliang",
+    "suyin",
+    "xinghai",
+    "xinglan",
+    "yuningxi",
+}
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -219,6 +239,13 @@ def main():
                 continue
 
             grade, reasons = classify_source(path, content)
+            
+source_folder = Path(path).parts[0].lower()
+
+if source_folder in KNOWN_SOURCE_IDS:
+    grade = "KNOWN"
+    reasons.append("already_in_approved_17_sources")
+
             metadata = extract_metadata(content)
 
             if grade == "D":
@@ -257,13 +284,20 @@ def main():
         time.sleep(1)
 
     # Recalculate grade totals.
-    grade_counts = {
-        grade: sum(
-            1 for item in candidates.values()
-            if item.get("grade") == grade
-        )
-        for grade in ("A", "B", "C", "D")
-    }
+grade_counts = {
+    grade: sum(
+        1 for item in candidates.values()
+        if item.get("grade") == grade
+    )
+    for grade in ("A", "B", "C", "D", "KNOWN")
+}
+
+new_candidate_count = sum(
+    1 for item in candidates.values()
+    if item.get("grade") in ("A", "B")
+    and item.get("review_status") == "candidate"
+)
+
 
     output = {
         "generated_at": current_time,
@@ -271,6 +305,7 @@ def main():
         "repositories_found": len(repositories),
         "repositories_scanned": scanned,
         "candidate_count": len(candidates),
+        "new_candidate_count": new_candidate_count,
         "grade_counts": grade_counts,
         "errors": errors,
         "candidates": sorted(
