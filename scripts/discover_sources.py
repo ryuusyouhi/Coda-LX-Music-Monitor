@@ -426,7 +426,41 @@ def valid_metadata_homepage(value):
 
 # ------------------------------ Candidate scan ------------------------------
 
-def inspect_repository(repo, errors, grade_counts, security_counts, completeness_counts, incomplete_candidates):
+def requires_manual_contract_review(content, security_findings):
+    """Return reasons why static contract detection is inconclusive."""
+    rules = {item["rule"] for item in security_findings}
+    reasons = []
+
+    if "encoded_payload_decode" in rules:
+        reasons.append("encoded_payload_decode")
+
+    if "multiple_obfuscation_indicators" in rules:
+        reasons.append("multiple_obfuscation_indicators")
+
+    if any(item["severity"] in ("high", "critical")
+           for item in security_findings):
+        reasons.append("high_or_critical_security_finding")
+
+    sample = strip_js_comments(content[:200000])
+    match = re.search(
+        r"\b(?:const|let|var)\s*\{([^}]*)\}\s*=\s*"
+        r"(?:globalThis\s*\.\s*)?lx\b",
+        sample, re.IGNORECASE | re.DOTALL,
+    )
+    if match and re.search(
+        r"\b(?:EVENT_NAMES|request|on|send)\s*:\s*[\w$]+",
+        match.group(1), re.IGNORECASE,
+    ):
+        reasons.append("aliased_lx_api_destructuring")
+
+    return list(dict.fromkeys(reasons))
+
+
+def inspect_repository(
+    repo, errors, grade_counts, security_counts,
+    completeness_counts, incomplete_candidates,
+    review_required_candidates, non_source_files,
+):
     full_name = repo["full_name"]
     files, branch = get_repository_files(repo, errors)
     results = []
@@ -446,19 +480,103 @@ def inspect_repository(repo, errors, grade_counts, security_counts, completeness
             errors.append(f"file_download: {full_name}/{path}: {exc}")
             continue
 
+        # Every downloaded file receives a security scan.
+        security_risk, security_findings = inspect_security(content)
+        security_counts[security_risk] = (
+            security_counts.get(security_risk, 0) + 1
+        )
+
         contract = inspect_lx_contract(content)
-        if not contract["complete"]:
-            completeness_counts["INCOMPLETE"] += 1
-            incomplete_candidates.append({
+        review_reasons = requires_manual_contract_review(
+            content, security_findings
+        )
+        metadata = extract_metadata(content)
+        known_id = find_known_source_id(path)
+
+        # Identity gate:
+        # known source IDs are retained for manual review because obfuscation
+        # may hide their interface; unknown files need LX-specific evidence.
+        checks = contract["checks"]
+        required_signals = (
+            "lx_host_api",
+            "inited_event",
+            "request_handler",
+            "sources_declaration",
+            "music_url_action",
+        )
+        detected_signal_count = sum(
+            bool(checks.get(name)) for name in required_signals
+        )
+        has_lx_identity = bool(
+            known_id
+            or (
+                checks.get("lx_host_api")
+                and detected_signal_count >= 3
+            )
+        )
+
+        if not has_lx_identity:
+            completeness_counts["NON_SOURCE"] += 1
+            non_source_files.append({
                 "repository": full_name,
                 "path": path,
                 "source_url": raw_url,
-                "metadata": extract_metadata(content),
-                "contract_checks": contract["checks"],
+                "metadata": metadata,
+                "contract_checks": checks,
                 "missing_contract_parts": contract["missing"],
-                "warnings": contract["warnings"],
-                "status": "INCOMPLETE",
+                "security": {
+                    "risk": security_risk,
+                    "findings": security_findings,
+                    "static_only": True,
+                },
+                "status": "NON_SOURCE",
             })
+            continue
+
+        if not contract["complete"]:
+            if review_reasons or known_id:
+                completeness_counts["REVIEW_REQUIRED"] += 1
+                review_required_candidates.append({
+                    "repository": full_name,
+                    "path": path,
+                    "source_url": raw_url,
+                    "metadata": metadata,
+                    "known_source_id": known_id or "",
+                    "contract_checks": checks,
+                    "missing_contract_parts": contract["missing"],
+                    "warnings": contract["warnings"],
+                    "review_reasons": review_reasons or [
+                        "known_source_needs_interface_review"
+                    ],
+                    "security": {
+                        "risk": security_risk,
+                        "findings": security_findings,
+                        "static_only": True,
+                    },
+                    "manual_security_review": False,
+                    "manual_playback_test": False,
+                    "mainland_china_test": False,
+                    "executable": False,
+                    "status": "REVIEW_REQUIRED",
+                })
+            else:
+                completeness_counts["INCOMPLETE"] += 1
+                incomplete_candidates.append({
+                    "repository": full_name,
+                    "path": path,
+                    "source_url": raw_url,
+                    "metadata": metadata,
+                    "known_source_id": known_id or "",
+                    "contract_checks": checks,
+                    "missing_contract_parts": contract["missing"],
+                    "warnings": contract["warnings"],
+                    "security": {
+                        "risk": security_risk,
+                        "findings": security_findings,
+                        "static_only": True,
+                    },
+                    "status": "INCOMPLETE",
+                })
             continue
 
         completeness_counts["COMPLETE"] += 1
@@ -467,16 +585,14 @@ def inspect_repository(repo, errors, grade_counts, security_counts, completeness
         if grade == "D":
             continue
 
-        known_id = find_known_source_id(path)
         if known_id:
             reasons.append("already_in_approved_17_sources")
 
-        security_risk, security_findings = inspect_security(content)
-        security_counts[security_risk] = security_counts.get(security_risk, 0) + 1
-
         digest = content_sha256(content)
         candidate_id = f"github:{full_name}:{path}"
-        source_name = metadata["name"] or Path(path).parent.name or Path(path).stem
+        source_name = (
+            metadata["name"] or Path(path).parent.name or Path(path).stem
+        )
 
         if known_id:
             review_status = "known"
@@ -581,12 +697,26 @@ def main():
     errors = []
     grade_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
     security_counts = {}
-    completeness_counts = {"COMPLETE": 0, "INCOMPLETE": 0}
+    completeness_counts = {
+        "COMPLETE": 0,
+        "INCOMPLETE": 0,
+        "REVIEW_REQUIRED": 0,
+        "NON_SOURCE": 0,
+    }
     incomplete_candidates = []
+    review_required_candidates = []
+    non_source_files = []
 
     print("\n[1/4] Searching GitHub repositories...")
     repositories = collect_repositories(errors)
+    before_filter = len(repositories)
+    repositories = [
+        repo for repo in repositories
+        if repo.get("full_name", "").lower()
+        != "ryuusyouhi/coda-lx-music-monitor"
+    ]
     print(f"Repositories found: {len(repositories)}")
+    print(f"Own repository skipped: {before_filter - len(repositories)}")
 
     all_candidates = []
     repositories_scanned = 0
@@ -601,7 +731,8 @@ def main():
         try:
             found, file_count = inspect_repository(
                 repo, errors, grade_counts, security_counts,
-                completeness_counts, incomplete_candidates
+                completeness_counts, incomplete_candidates,
+                review_required_candidates, non_source_files,
             )
             repositories_scanned += 1
             files_scanned += file_count
@@ -624,7 +755,7 @@ def main():
         1 for item in candidates
         if not item["known_source_id"]
         and item["security"]["risk"] in ("high", "medium", "review")
-    )
+    ) + len(review_required_candidates)
     pending_playback = sum(
         1 for item in candidates
         if not item["known_source_id"]
@@ -644,8 +775,12 @@ def main():
         "files_scanned": files_scanned,
         "complete_file_count": completeness_counts["COMPLETE"],
         "incomplete_file_count": completeness_counts["INCOMPLETE"],
+        "review_required_file_count": completeness_counts["REVIEW_REQUIRED"],
+        "non_source_file_count": completeness_counts["NON_SOURCE"],
         "completeness_counts": completeness_counts,
         "incomplete_candidates": incomplete_candidates,
+        "review_required_candidates": review_required_candidates,
+        "non_source_files": non_source_files,
         "raw_candidate_count": len(all_candidates),
         "candidate_count": len(candidates),
         "new_candidate_count": new_ab_count,
@@ -681,6 +816,8 @@ def main():
     print(f"Files scanned: {files_scanned}")
     print(f"Complete source files: {completeness_counts['COMPLETE']}")
     print(f"Incomplete files excluded: {completeness_counts['INCOMPLETE']}")
+    print(f"Review required files: {completeness_counts['REVIEW_REQUIRED']}")
+    print(f"Non-source files recorded: {completeness_counts['NON_SOURCE']}")
     print(f"Raw candidates: {len(all_candidates)}")
     print(f"Unique candidates: {len(candidates)}")
     print(f"New A/B candidates: {new_ab_count}")
