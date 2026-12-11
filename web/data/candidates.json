@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T12:05:03Z",
+  "generated_at": "2026-12-11T12:22:25Z",
   "provider": "GitHub",
   "discovery_scope": "Public repositories returned by the configured GitHub repository metadata searches; not a complete GitHub/code-wide crawl.",
   "repositories_found": 28,
   "repositories_scanned": 28,
-  "files_scanned": 81,
+  "files_scanned": 88,
   "complete_file_count": 2,
   "incomplete_file_count": 0,
   "review_required_file_count": 14,
-  "non_source_file_count": 65,
+  "non_source_file_count": 72,
   "completeness_counts": {
     "COMPLETE": 2,
     "INCOMPLETE": 0,
     "REVIEW_REQUIRED": 14,
-    "NON_SOURCE": 65
+    "NON_SOURCE": 72
   },
   "incomplete_candidates": [],
   "review_required_candidates": [
@@ -1177,6 +1177,610 @@
       "repository": "jiajia2222/Moumusic",
       "path": "platforms/android/src/utils/simplify-chinese-main/index.js",
       "source_url": "https://raw.githubusercontent.com/jiajia2222/Moumusic/main/platforms/android/src/utils/simplify-chinese-main/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/publish/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/publish/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "node_process_access",
+            "severity": "high"
+          }
+        ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/publish/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/publish/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "node_process_access",
+            "severity": "high"
+          }
+        ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/config/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/config/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/screens/Home/Views/Download/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/screens/Home/Views/Download/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/theme/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/theme/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/hooks/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/hooks/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/bd/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/bd/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/kg/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/kg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/kw/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/kw/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/mg/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/mg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/mg/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/mg/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/tx/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/tx/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/tx/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/tx/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/wy/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/wy/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/musicSdk/wy/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/musicSdk/wy/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "DreamDZL/iMusic",
+      "path": "platforms/android/src/utils/simplify-chinese-main/index.js",
+      "source_url": "https://raw.githubusercontent.com/DreamDZL/iMusic/main/platforms/android/src/utils/simplify-chinese-main/index.js",
       "metadata": {
         "name": "",
         "description": "",
@@ -2377,374 +2981,6 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "Ch-iVerve/music",
-      "path": "src/common/utils/lyric-font-player/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/common/utils/lyric-font-player/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/common/utils/musicMeta/flac-metadata/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/common/utils/musicMeta/flac-metadata/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/common/utils/musicMeta/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/common/utils/musicMeta/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer-lyric/components/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer-lyric/components/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/components/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/components/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/plugins/Dialog/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/plugins/Dialog/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "high",
-        "findings": [
-          {
-            "rule": "remote_script_injection",
-            "severity": "high"
-          }
-        ],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/plugins/SvgIcon/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/plugins/SvgIcon/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/utils/musicSdk/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/utils/musicSdk/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/utils/musicSdk/tx/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/utils/musicSdk/tx/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/utils/musicSdk/tx/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/utils/musicSdk/tx/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "Ch-iVerve/music",
-      "path": "src/renderer/utils/simplify-chinese-main/index.js",
-      "source_url": "https://raw.githubusercontent.com/Ch-iVerve/music/main/src/renderer/utils/simplify-chinese-main/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
       "repository": "firely26710/molan-latest",
       "path": "latest.js",
       "source_url": "https://raw.githubusercontent.com/firely26710/molan-latest/main/latest.js",
@@ -2797,8 +3033,8 @@
   },
   "security_counts": {
     "medium": 6,
-    "no_obvious_static_flags": 69,
-    "high": 6
+    "no_obvious_static_flags": 75,
+    "high": 7
   },
   "safety": {
     "third_party_code_executed": false,
@@ -2818,7 +3054,7 @@
       "path": "huanyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 12868,
+      "stars": 12869,
       "repository_description": "洛雪音乐源",
       "source_name": "幻音音源",
       "source_description": "",
@@ -2859,7 +3095,7 @@
       "path": "feichangdao/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 12868,
+      "stars": 12869,
       "repository_description": "洛雪音乐源",
       "source_name": "非常刀",
       "source_description": "聚合音源，进群链接 https://t.me/gydjlfk",
