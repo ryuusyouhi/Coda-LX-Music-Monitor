@@ -223,6 +223,41 @@ def find_known_source_id(path):
 
 # ------------------------------ Static analysis ----------------------------
 
+def inspect_lx_contract(content):
+    # Static check against the documented LX custom-source event contract.
+    sample = content[:200000]
+    checks = {
+        "lx_host_api": bool(re.search(
+            r"(?:globalThis|window)\s*\.\s*lx\b|"
+            r"(?:const|let|var)\s*\{[^}]{0,600}\}\s*=\s*(?:globalThis\s*\.\s*)?lx\b",
+            sample, re.IGNORECASE | re.DOTALL,
+        )),
+        "inited_event": bool(re.search(
+            r"\bsend\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*inited|['\"]inited['\"])",
+            sample, re.IGNORECASE,
+        )),
+        "request_handler": bool(re.search(
+            r"\bon\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*request|['\"]request['\"])",
+            sample, re.IGNORECASE,
+        )),
+        "sources_declaration": bool(re.search(r"\bsources\s*:\s*\{", sample, re.IGNORECASE)),
+        "music_url_action": bool(re.search(
+            r"['\"]musicUrl['\"]|\bmusicUrl\s*[:(]", sample, re.IGNORECASE
+        )),
+        "qualitys_descriptor": bool(re.search(r"\bqualitys\b", sample, re.IGNORECASE)),
+    }
+    required = ("lx_host_api", "inited_event", "request_handler",
+                "sources_declaration", "music_url_action")
+    missing = [name for name in required if not checks[name]]
+    return {
+        "complete": not missing,
+        "checks": checks,
+        "missing": missing,
+        "warnings": [] if checks["qualitys_descriptor"] else ["qualitys_descriptor_not_detected"],
+    }
+
+
+
 def classify_source(path, content):
     metadata = extract_metadata(content)
     sample = content[:100000]
@@ -340,7 +375,7 @@ def valid_metadata_homepage(value):
 
 # ------------------------------ Candidate scan ------------------------------
 
-def inspect_repository(repo, errors, grade_counts, security_counts):
+def inspect_repository(repo, errors, grade_counts, security_counts, completeness_counts, incomplete_candidates):
     full_name = repo["full_name"]
     files, branch = get_repository_files(repo, errors)
     results = []
@@ -360,6 +395,22 @@ def inspect_repository(repo, errors, grade_counts, security_counts):
             errors.append(f"file_download: {full_name}/{path}: {exc}")
             continue
 
+        contract = inspect_lx_contract(content)
+        if not contract["complete"]:
+            completeness_counts["INCOMPLETE"] += 1
+            incomplete_candidates.append({
+                "repository": full_name,
+                "path": path,
+                "source_url": raw_url,
+                "metadata": extract_metadata(content),
+                "contract_checks": contract["checks"],
+                "missing_contract_parts": contract["missing"],
+                "warnings": contract["warnings"],
+                "status": "INCOMPLETE",
+            })
+            continue
+
+        completeness_counts["COMPLETE"] += 1
         grade, score, reasons, metadata = classify_source(path, content)
         grade_counts[grade] += 1
         if grade == "D":
@@ -479,6 +530,8 @@ def main():
     errors = []
     grade_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
     security_counts = {}
+    completeness_counts = {"COMPLETE": 0, "INCOMPLETE": 0}
+    incomplete_candidates = []
 
     print("\n[1/4] Searching GitHub repositories...")
     repositories = collect_repositories(errors)
@@ -496,7 +549,8 @@ def main():
         print(f"[SCAN] {full_name}")
         try:
             found, file_count = inspect_repository(
-                repo, errors, grade_counts, security_counts
+                repo, errors, grade_counts, security_counts,
+                completeness_counts, incomplete_candidates
             )
             repositories_scanned += 1
             files_scanned += file_count
@@ -537,6 +591,10 @@ def main():
         "repositories_found": len(repositories),
         "repositories_scanned": repositories_scanned,
         "files_scanned": files_scanned,
+        "complete_file_count": completeness_counts["COMPLETE"],
+        "incomplete_file_count": completeness_counts["INCOMPLETE"],
+        "completeness_counts": completeness_counts,
+        "incomplete_candidates": incomplete_candidates,
         "raw_candidate_count": len(all_candidates),
         "candidate_count": len(candidates),
         "new_candidate_count": new_ab_count,
@@ -570,6 +628,8 @@ def main():
     print("=" * 64)
     print(f"Repositories: {repositories_scanned}/{len(repositories)}")
     print(f"Files scanned: {files_scanned}")
+    print(f"Complete source files: {completeness_counts['COMPLETE']}")
+    print(f"Incomplete files excluded: {completeness_counts['INCOMPLETE']}")
     print(f"Raw candidates: {len(all_candidates)}")
     print(f"Unique candidates: {len(candidates)}")
     print(f"New A/B candidates: {new_ab_count}")
