@@ -1,0 +1,202 @@
+{
+  "upstream": "https://github.com/pdone/lx-music-source",
+  "commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+  "discovered_count": 18,
+  "synced_count": 17,
+  "failed_count": 1,
+  "sources": [
+    {
+      "id": "changqing",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/changqing/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/changqing/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/changqing/latest.js",
+      "local_path": "Sources/changqing/latest.js",
+      "sha256": "6a942987c1e111a113376fbf8ff9fb677c487058f16ce792779c72f69c4ed6de",
+      "bytes": 27645,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:29.522694+00:00"
+    },
+    {
+      "id": "feichangdao",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/feichangdao/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/feichangdao/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/feichangdao/latest.js",
+      "local_path": "Sources/feichangdao/latest.js",
+      "sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
+      "bytes": 17846,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:29.751053+00:00"
+    },
+    {
+      "id": "fish",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/fish/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/fish/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/fish/latest.js",
+      "local_path": "Sources/fish/latest.js",
+      "sha256": "a711e152c4f28c32fd46b38839a70f476e0b669905773a90e2ce63246136af47",
+      "bytes": 639619,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:30.140130+00:00"
+    },
+    {
+      "id": "flower",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/flower/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/flower/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/flower/latest.js",
+      "local_path": "Sources/flower/latest.js",
+      "sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
+      "bytes": 10057,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:30.365229+00:00"
+    },
+    {
+      "id": "grass",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/grass/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/grass/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/grass/latest.js",
+      "local_path": "Sources/grass/latest.js",
+      "sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
+      "bytes": 9176,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:30.603168+00:00"
+    },
+    {
+      "id": "helloworld",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/helloworld/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/helloworld/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/helloworld/latest.js",
+      "local_path": "Sources/helloworld/latest.js",
+      "sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
+      "bytes": 21421,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:30.837160+00:00"
+    },
+    {
+      "id": "huanyin",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huanyin/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huanyin/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huanyin/latest.js",
+      "local_path": "Sources/huanyin/latest.js",
+      "sha256": "4a81129240ecae3ebf6b42f28c73e2d37bbcb6fccac9a73a401d90cdd36bee5f",
+      "bytes": 7316,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:31.060063+00:00"
+    },
+    {
+      "id": "huibq",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huibq/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huibq/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/huibq/latest.js",
+      "local_path": "Sources/huibq/latest.js",
+      "sha256": "a9adeb456690b523008038224091cee31977606302d79082eb06adb3c75c9146",
+      "bytes": 2727,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:31.407893+00:00"
+    },
+    {
+      "id": "hyw",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/hyw/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/hyw/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/hyw/latest.js",
+      "local_path": "Sources/hyw/latest.js",
+      "sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
+      "bytes": 12082,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:31.600692+00:00"
+    },
+    {
+      "id": "jiexiang",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/jiexiang/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/jiexiang/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/jiexiang/latest.js",
+      "local_path": "Sources/jiexiang/latest.js",
+      "sha256": "a4f25710ea8c993e20626df2345fb933607eb4b91b794bd323f954e7085b94df",
+      "bytes": 91493,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:31.802379+00:00"
+    },
+    {
+      "id": "juhe",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/juhe/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/juhe/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/juhe/latest.js",
+      "local_path": "Sources/juhe/latest.js",
+      "sha256": "f7a661f01af7ea23035d5fac3b89d7c756372fc8a64bbfd649918f8a101cbf33",
+      "bytes": 994,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:32.060300+00:00"
+    },
+    {
+      "id": "qdy",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qdy/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qdy/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qdy/latest.js",
+      "local_path": "Sources/qdy/latest.js",
+      "sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
+      "bytes": 31090,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:32.273327+00:00"
+    },
+    {
+      "id": "qingliang",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qingliang/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qingliang/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/qingliang/latest.js",
+      "local_path": "Sources/qingliang/latest.js",
+      "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
+      "bytes": 26416,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:32.508934+00:00"
+    },
+    {
+      "id": "suyin",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/suyin/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/suyin/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/suyin/latest.js",
+      "local_path": "Sources/suyin/latest.js",
+      "sha256": "d10c9c28823b5c2ce4e3fef3b25b8ff16d2d165bd0883e2b866900ef7c0dc0ee",
+      "bytes": 17656,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:32.717012+00:00"
+    },
+    {
+      "id": "xinghai",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinghai/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinghai/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinghai/latest.js",
+      "local_path": "Sources/xinghai/latest.js",
+      "sha256": "32354bd9c539e15c96cf3c3bbeff862ea446b17097eb40730ed0a14b3f400cee",
+      "bytes": 25535,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:33.382217+00:00"
+    },
+    {
+      "id": "xinglan",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinglan/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinglan/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/xinglan/latest.js",
+      "local_path": "Sources/xinglan/latest.js",
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "bytes": 74386,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:33.621134+00:00"
+    },
+    {
+      "id": "yuningxi",
+      "raw_url": "https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/yuningxi/latest.js",
+      "proxy_url": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/yuningxi/latest.js",
+      "downloaded_from": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/yuningxi/latest.js",
+      "local_path": "Sources/yuningxi/latest.js",
+      "sha256": "5dd4752c16c17f7bab45dccf87dcd3f3c2a6e251e62bad68bde9554bfd275f79",
+      "bytes": 144621,
+      "upstream_commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "synced_at_utc": "2026-12-11T07:02:33.852171+00:00"
+    }
+  ],
+  "failures": [
+    {
+      "id": "tests",
+      "error": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/tests/latest.js: HTTP Error 404: Not Found | https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/tests/latest.js: HTTP Error 404: Not Found"
+    }
+  ]
+}

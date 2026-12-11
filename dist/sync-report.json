@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-11T07:02:33.852738+00:00",
+  "discovered": 18,
+  "synced": 17,
+  "failed": [
+    {
+      "id": "tests",
+      "error": "https://gh-proxy.org/https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/tests/latest.js: HTTP Error 404: Not Found | https://raw.githubusercontent.com/pdone/lx-music-source/2792bff97ef92fbc8239e1a46d782f71a646ed2e/tests/latest.js: HTTP Error 404: Not Found"
+    }
+  ]
+}
