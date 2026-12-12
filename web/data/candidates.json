@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-11T12:22:25Z",
+  "generated_at": "2026-12-12T09:44:13Z",
   "provider": "GitHub",
   "discovery_scope": "Public repositories returned by the configured GitHub repository metadata searches; not a complete GitHub/code-wide crawl.",
-  "repositories_found": 28,
-  "repositories_scanned": 28,
-  "files_scanned": 88,
-  "complete_file_count": 2,
+  "repositories_found": 25,
+  "repositories_scanned": 25,
+  "files_scanned": 120,
+  "complete_file_count": 4,
   "incomplete_file_count": 0,
-  "review_required_file_count": 14,
-  "non_source_file_count": 72,
+  "review_required_file_count": 28,
+  "non_source_file_count": 88,
   "completeness_counts": {
-    "COMPLETE": 2,
+    "COMPLETE": 4,
     "INCOMPLETE": 0,
-    "REVIEW_REQUIRED": 14,
-    "NON_SOURCE": 72
+    "REVIEW_REQUIRED": 28,
+    "NON_SOURCE": 88
   },
   "incomplete_candidates": [],
   "review_required_candidates": [
@@ -560,6 +560,588 @@
       "repository": "pdone/lx-music-source",
       "path": "yuningxi/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js",
+      "metadata": {
+        "name": "lx-玉宁熙-Pro",
+        "description": "禁止批量下载 2秒内最多4次请求",
+        "version": "v1.2.5",
+        "author": "ynx(2363768762)",
+        "homepage": ""
+      },
+      "known_source_id": "yuningxi",
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "warnings": [
+        "qualitys_descriptor_not_detected"
+      ],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/changqing/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/changqing/latest.js",
+      "metadata": {
+        "name": "长青SVIP音源",
+        "description": "音源更新，关注微信公众号: 元力菌",
+        "version": "1.3.0",
+        "author": "SVIP",
+        "homepage": "微信公众号: 元力菌"
+      },
+      "known_source_id": "changqing",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": true,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "inited_event",
+        "request_handler"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "encoded_payload_decode",
+        "aliased_lx_api_destructuring"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "encoded_payload_decode",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/flower/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/flower/latest.js",
+      "metadata": {
+        "name": "野花🌷",
+        "description": "",
+        "version": "1",
+        "author": "",
+        "homepage": ""
+      },
+      "known_source_id": "flower",
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "warnings": [
+        "qualitys_descriptor_not_detected"
+      ],
+      "review_reasons": [
+        "multiple_obfuscation_indicators"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "multiple_obfuscation_indicators",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/grass/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/grass/latest.js",
+      "metadata": {
+        "name": "野草🌾",
+        "description": "",
+        "version": "1",
+        "author": "",
+        "homepage": ""
+      },
+      "known_source_id": "grass",
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "warnings": [
+        "qualitys_descriptor_not_detected"
+      ],
+      "review_reasons": [
+        "multiple_obfuscation_indicators"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "multiple_obfuscation_indicators",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/helloworld/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/helloworld/latest.js",
+      "metadata": {
+        "name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+        "description": "每天都要开心哦,无论如何...",
+        "version": "260925",
+        "author": "hello world",
+        "homepage": ""
+      },
+      "known_source_id": "helloworld",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/huibq/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/huibq/latest.js",
+      "metadata": {
+        "name": "Huibq_lxmusic源",
+        "description": "Github搜索“洛雪音乐音源”，禁止批量下载！",
+        "version": "v1.2.0",
+        "author": "Huibq",
+        "homepage": ""
+      },
+      "known_source_id": "huibq",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/hyw/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/hyw/latest.js",
+      "metadata": {
+        "name": "HYWmusic_公益版",
+        "description": "qq群：1094095648；965503129",
+        "version": "v1.2.0",
+        "author": "Ryn",
+        "homepage": "https://github.com/Macrohard0001/HYWmusic_source"
+      },
+      "known_source_id": "hyw",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/jiexiang/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/jiexiang/latest.js",
+      "metadata": {
+        "name": "杰翔聚合音源",
+        "description": "全平台支持flac，wy，qq，kw，kg支持母带",
+        "version": "2.3.0",
+        "author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi",
+        "homepage": "https://github.com/haonanren118/jiexiang-Music-Source"
+      },
+      "known_source_id": "jiexiang",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/juhe/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/juhe/latest.js",
+      "metadata": {
+        "name": "聚合API接口 (CF)",
+        "description": "v3",
+        "version": "3",
+        "author": "lerd",
+        "homepage": ""
+      },
+      "known_source_id": "juhe",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "warnings": [
+        "qualitys_descriptor_not_detected"
+      ],
+      "review_reasons": [
+        "aliased_lx_api_destructuring"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/qdy/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/qdy/latest.js",
+      "metadata": {
+        "name": "全豆要[聚合音源]",
+        "description": "迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
+        "version": "9.3 93特供版 DeepSeek优化",
+        "author": "全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理",
+        "homepage": ""
+      },
+      "known_source_id": "qdy",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/qingliang/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/qingliang/latest.js",
+      "metadata": {
+        "name": "轻量音源（四平台多源并行）",
+        "description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
+        "version": "2.1.0",
+        "author": "本地定制",
+        "homepage": ""
+      },
+      "known_source_id": "qingliang",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "encoded_payload_decode"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "encoded_payload_decode",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/suyin/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/suyin/latest.js",
+      "metadata": {
+        "name": "溯音音源",
+        "description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
+        "version": "v1",
+        "author": "竹佀",
+        "homepage": ""
+      },
+      "known_source_id": "suyin",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/xinghai/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/xinghai/latest.js",
+      "metadata": {
+        "name": "星海音乐源",
+        "description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy.kxwa.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
+        "version": "v3.2.23",
+        "author": "万去了了 / 科学大魔王",
+        "homepage": "https://zddyr.top/"
+      },
+      "known_source_id": "xinghai",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "known_source_needs_interface_review"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/xinglan/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/xinglan/latest.js",
+      "metadata": {
+        "name": "星澜聚合音源 (StellarWave)",
+        "description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
+        "version": "v4.0.2",
+        "author": "星澜团队",
+        "homepage": "https://github.com/your-repo/StellarWave"
+      },
+      "known_source_id": "xinglan",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": false,
+        "music_url_action": true,
+        "qualitys_descriptor": true
+      },
+      "missing_contract_parts": [
+        "sources_declaration"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "encoded_payload_decode"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "encoded_payload_decode",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "hopol/lxmusic-source-Bak",
+      "path": "upstream/yuningxi/latest.js",
+      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/yuningxi/latest.js",
       "metadata": {
         "name": "lx-玉宁熙-Pro",
         "description": "禁止批量下载 2秒内最多4次请求",
@@ -2910,77 +3492,6 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "zues0077/lx-hunter",
-      "path": "src/core/services/index.js",
-      "source_url": "https://raw.githubusercontent.com/zues0077/lx-hunter/main/src/core/services/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "zues0077/lx-hunter",
-      "path": "src/main/index.js",
-      "source_url": "https://raw.githubusercontent.com/zues0077/lx-hunter/main/src/main/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "high",
-        "findings": [
-          {
-            "rule": "node_process_access",
-            "severity": "high"
-          }
-        ],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
       "repository": "firely26710/molan-latest",
       "path": "latest.js",
       "source_url": "https://raw.githubusercontent.com/firely26710/molan-latest/main/latest.js",
@@ -3016,25 +3527,629 @@
         "static_only": true
       },
       "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "publish/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/publish/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "node_process_access",
+            "severity": "high"
+          }
+        ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "publish/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/publish/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "node_process_access",
+            "severity": "high"
+          }
+        ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/config/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/config/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/screens/Home/Views/Download/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/screens/Home/Views/Download/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/theme/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/theme/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/hooks/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/hooks/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/bd/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/bd/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/kg/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/kg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/kw/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/kw/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/mg/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/mg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/mg/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/mg/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/tx/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/tx/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/tx/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/tx/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/wy/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/wy/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/musicSdk/wy/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/musicSdk/wy/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "isAnnie/lx-music-ios",
+      "path": "src/utils/simplify-chinese-main/index.js",
+      "source_url": "https://raw.githubusercontent.com/isAnnie/lx-music-ios/main/src/utils/simplify-chinese-main/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
     }
   ],
-  "raw_candidate_count": 2,
+  "raw_candidate_count": 4,
   "candidate_count": 2,
   "new_candidate_count": 0,
   "known_source_count": 2,
-  "duplicate_content_groups": 0,
-  "pending_security_review_count": 14,
+  "duplicate_content_groups": 2,
+  "pending_security_review_count": 28,
   "pending_playback_test_count": 0,
   "grade_counts": {
-    "A": 2,
+    "A": 4,
     "B": 0,
     "C": 0,
     "D": 0
   },
   "security_counts": {
-    "medium": 6,
-    "no_obvious_static_flags": 75,
-    "high": 7
+    "medium": 11,
+    "no_obvious_static_flags": 101,
+    "high": 8
   },
   "safety": {
     "third_party_code_executed": false,
@@ -3054,7 +4169,7 @@
       "path": "huanyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 12869,
+      "stars": 12986,
       "repository_description": "洛雪音乐源",
       "source_name": "幻音音源",
       "source_description": "",
@@ -3080,8 +4195,14 @@
         "static_only": true
       },
       "content_sha256": "4a81129240ecae3ebf6b42f28c73e2d37bbcb6fccac9a73a401d90cdd36bee5f",
-      "duplicate_count": 0,
-      "duplicate_locations": [],
+      "duplicate_count": 1,
+      "duplicate_locations": [
+        {
+          "repository": "hopol/lxmusic-source-Bak",
+          "path": "upstream/huanyin/latest.js",
+          "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/huanyin/latest.js"
+        }
+      ],
       "manual_security_review": false,
       "manual_playback_test": false,
       "mainland_china_test": false,
@@ -3095,7 +4216,7 @@
       "path": "feichangdao/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 12869,
+      "stars": 12986,
       "repository_description": "洛雪音乐源",
       "source_name": "非常刀",
       "source_description": "聚合音源，进群链接 https://t.me/gydjlfk",
@@ -3121,8 +4242,14 @@
         "static_only": true
       },
       "content_sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
-      "duplicate_count": 0,
-      "duplicate_locations": [],
+      "duplicate_count": 1,
+      "duplicate_locations": [
+        {
+          "repository": "hopol/lxmusic-source-Bak",
+          "path": "upstream/feichangdao/latest.js",
+          "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/feichangdao/latest.js"
+        }
+      ],
       "manual_security_review": false,
       "manual_playback_test": false,
       "mainland_china_test": false,
