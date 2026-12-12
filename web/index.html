@@ -4,32 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Coda LX 音源检测中心</title>
+  <title>Coda LX 自动音源检测中心</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand"><div class="logo">LX</div><div><h1>Coda 音源检测中心</h1><p>仅收录 LX Music 兼容候选 · 私人使用</p></div></div>
-    <div class="updated" id="updated">正在读取目录…</div>
+    <div class="brand">
+      <div class="logo">LX</div>
+      <div>
+        <h1>Coda LX 自动音源检测中心</h1>
+        <p>自动发现、检测、排序，保留所有音源记录</p>
+      </div>
+    </div>
+    <div class="updated" id="scan-time">正在读取数据时间…</div>
   </header>
+
+  <nav class="site-nav">
+    <a href="./index.html">可用音源首页</a>
+    <a href="./review.html">人工审核中心</a>
+    <a href="./monitor.html">发现与监测</a>
+  </nav>
+
   <main>
+    <section class="auto-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">AUTOMATIC AVAILABILITY</span>
+          <h2>自动检测音源</h2>
+          <p>按自动检测结果排序。静态检查通过不代表 Coda 已实际播放，导入前请留意安全提示。</p>
+        </div>
+        <div class="section-count">
+          <strong id="auto-count">—</strong><span>条音源</span>
+        </div>
+      </div>
+      <div class="auto-summary" id="auto-summary">正在读取检测结果…</div>
+      <div class="refresh-progress" id="refresh-progress" hidden>
+        <progress id="refresh-progress-bar" max="100" value="0"></progress><span id="refresh-progress-label">正在云端检测…</span>
+      </div>
+      <section id="auto-cards" class="cards">
+        <div class="loading">正在读取自动检测音源…</div>
+      </section>
+    </section>
+
     <section class="intro">
-      <div><span class="eyebrow">SOURCE CATALOG</span><h2>音源目录</h2><p>自动整理音源名称、版本、平台声明与 Coda 导入地址。未经过实测的项目不会标记为可用。</p></div>
+      <div>
+        <span class="eyebrow">VERIFIED SOURCES</span>
+        <h2>已验证可用音源</h2>
+        <p>仅收录接口、安全、Coda 实际导入播放、中国大陆普通网络四项测试全部通过，且内容指纹一致的音源。</p>
+      </div>
       <div class="stats">
-        <div><strong id="total">—</strong><span>候选音源</span></div>
-        <div><strong id="identified">—</strong><span>识别到平台</span></div>
-        <div><strong id="tested">0</strong><span>实测可用</span></div>
+        <div><strong id="available-count">—</strong><span>已验证可用</span></div>
       </div>
     </section>
-    <section class="toolbar">
-      <input id="search" type="search" placeholder="搜索音源名称、作者或平台…">
-      <select id="platform"><option value="">全部平台</option></select>
-      <select id="status"><option value="">全部状态</option><option value="identified">已识别平台</option><option value="needs_review">待人工识别</option></select>
+
+    <div class="notice">
+      <b>收录规则：</b>平台识别或静态扫描通过不代表音源可用。必须完成四阶段人工验证，且上游文件内容与审核时一致，才会显示在这里。
+    </div>
+
+    <section id="available-cards" class="cards">
+      <div class="loading">正在读取已验证音源…</div>
     </section>
-    <div class="notice"><b>检测说明：</b>当前版本只做静态目录展示，不执行第三方脚本。平台识别不等于接口可用；Coda 导入、搜索、解析和播放测试将在后续阶段逐项加入。</div>
-    <section id="cards" class="cards"><div class="loading">正在加载音源目录…</div></section>
-    <footer>私人检测面板 · 请勿将未经授权的第三方音源脚本公开再分发。</footer>
+
+    <section class="identified-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PLATFORM IDENTIFIED</span>
+          <h2>已识别平台音源</h2>
+          <p>以下音源已识别出支持的音乐平台，但不代表已经完成安全检查和实际播放测试。</p>
+        </div>
+        <div class="section-count"><strong id="identified-count">—</strong><span>条已识别</span></div>
+      </div>
+      <div id="identified-cards" class="cards">
+        <div class="loading">正在读取已识别音源…</div>
+      </div>
+    </section>
+
+    <footer>私人检测面板 · 请勿公开再分发未经授权的第三方音源脚本。</footer>
   </main>
-  <script src="./app.js"></script>
+
+  <script src="./home.js"></script>
 </body>
 </html>

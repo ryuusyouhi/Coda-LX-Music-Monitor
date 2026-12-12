@@ -270,44 +270,197 @@ def strip_js_comments(content):
 
 def inspect_lx_contract(content):
     # Static heuristic only; comments are excluded before checking.
-    sample = strip_js_comments(content[:200000])
+    sample = strip_js_comments(content[:2 * 1024 * 1024])
+
+    # Support both renamed and shorthand destructuring:
+    # { EVENT_NAMES: events, request: req, on: subscribe, send: emit }
+    # { EVENT_NAMES: n, request: b, on, send: y }
+    aliases = {}
+    destructuring = re.search(
+        r"\{([^}]*)\}\s*=\s*(?:globalThis\s*\.\s*)?lx\b",
+        sample, re.IGNORECASE | re.DOTALL,
+    )
+    if destructuring:
+        for part in destructuring.group(1).split(","):
+            pair = re.fullmatch(
+                r"\s*(EVENT_NAMES|request|on|send)"
+                r"\s*(?::\s*([\w$]+))?\s*",
+                part,
+                re.IGNORECASE,
+            )
+            if pair:
+                original = pair.group(1).lower()
+                aliases[original] = pair.group(2) or pair.group(1)
+
+    event_alias = aliases.get("event_names", "EVENT_NAMES")
+    send_alias = aliases.get("send", "send")
+    on_alias = aliases.get("on", "on")
+
+    event_ref = rf"{re.escape(event_alias)}\s*\.\s*inited"
+    request_ref = rf"{re.escape(event_alias)}\s*\.\s*request"
+
+    inited_call = re.search(
+        rf"\b{re.escape(send_alias)}\s*\(\s*"
+        rf"{event_ref}\s*,\s*([^,)]+)",
+        sample,
+        re.IGNORECASE,
+    )
+
+    direct_inited = re.search(
+        r"\bsend\s*\(\s*"
+        r"(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*inited|['\"]inited['\"])",
+        sample,
+        re.IGNORECASE,
+    )
+    direct_request = re.search(
+        r"\bon\s*\(\s*"
+        r"(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*request|['\"]request['\"])",
+        sample,
+        re.IGNORECASE,
+    )
+
+    inited_event = bool(direct_inited or inited_call)
+    request_handler = bool(
+        direct_request or re.search(
+            rf"\b{re.escape(on_alias)}\s*\(\s*{request_ref}",
+            sample,
+            re.IGNORECASE,
+        )
+    )
+
+    # Static source-map declarations. Remote payloads are deliberately
+    # not treated as statically verified source declarations.
+    source_map_names = re.findall(
+        r"\b(?:const|let|var)\s+([\w$]+)\s*=\s*"
+        r"(?:\{|Object\.create\(\s*null\s*\))",
+        sample,
+        re.IGNORECASE,
+    )
+    source_map_passed = any(
+        re.search(
+            rf"\bsources\s*:\s*{re.escape(name)}\b",
+            sample,
+            re.IGNORECASE,
+        )
+        for name in source_map_names
+    )
+    sources_shorthand_passed = (
+        "sources" in source_map_names
+        and bool(re.search(
+            r"\binited\b[\s\S]{0,3000}\bsources\b",
+            sample,
+            re.IGNORECASE,
+        ))
+    )
+    sources_declared = (
+        bool(re.search(r"\bsources\s*:\s*\{", sample, re.IGNORECASE))
+        or source_map_passed
+        or sources_shorthand_passed
+    )
+
+    # Dynamic initialization requires both a non-literal init payload
+    # and explicit evidence of a remote initialization configuration.
+    init_payload = inited_call.group(1).strip() if inited_call else ""
+    remote_init_config = bool(re.search(
+        r"""(?:init\.conf|['"][^'"]*init(?:ial)?\.json['"]|"""
+        r"""['"][^'"]*/init(?:ial)?['"])""",
+        sample,
+        re.IGNORECASE,
+    ))
+    dynamic_init_payload = bool(
+        inited_event
+        and init_payload
+        and not init_payload.startswith("{")
+        and remote_init_config
+    )
+
     checks = {
         "lx_host_api": bool(re.search(
             r"(?:globalThis|window)\s*\.\s*lx\b|"
-            r"(?:const|let|var)\s*\{[^}]{0,600}\}\s*=\s*(?:globalThis\s*\.\s*)?lx\b",
-            sample, re.IGNORECASE | re.DOTALL,
+            r"(?:const|let|var)\s*\{[^}]{0,600}\}\s*=\s*"
+            r"(?:globalThis\s*\.\s*)?lx\b",
+            sample,
+            re.IGNORECASE | re.DOTALL,
         )),
-        "inited_event": bool(re.search(
-            r"\bsend\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*inited|['\"]inited['\"])",
-            sample, re.IGNORECASE,
-        )),
-        "request_handler": bool(re.search(
-            r"\bon\s*\(\s*(?:(?:[\w$]+\s*\.\s*)?EVENT_NAMES\s*\.\s*request|['\"]request['\"])",
-            sample, re.IGNORECASE,
-        )),
-        "sources_declaration": bool(re.search(
-            r"\bsources\s*:\s*\{", sample, re.IGNORECASE
-        )),
+        "inited_event": inited_event,
+        "request_handler": request_handler,
+        "sources_declaration": sources_declared,
         "music_url_action": bool(re.search(
-            r"['\"]musicUrl['\"]|\bmusicUrl\s*[:(]", sample, re.IGNORECASE
+            r"['\"]musicUrl['\"]|\bmusicUrl\s*[:(]",
+            sample,
+            re.IGNORECASE,
         )),
         "qualitys_descriptor": bool(re.search(
             r"\bqualitys\b", sample, re.IGNORECASE
         )),
     }
+
+    # Obfuscated LX sources: identify structural clues without
+    # treating computed or encoded properties as verified contract fields.
+    # Use raw source for obfuscation clues. The comment stripper is
+    # intentionally conservative and may alter heavily obfuscated syntax.
+    obfuscated_sample = content[:2 * 1024 * 1024]
+    obfuscated_signals = {
+        "bracket_lx_host": bool(re.search(
+            r"""globalThis\s*\[\s*['"]lx['"]\s*\]""",
+            obfuscated_sample, re.IGNORECASE,
+        )),
+        "event_names": bool(re.search(
+            r"\bEVENT_NAMES\b", obfuscated_sample, re.IGNORECASE
+        )),
+        "computed_event_listener": bool(re.search(
+            r"\bon\s*\(\s*EVENT_NAMES\s*\[",
+            obfuscated_sample, re.IGNORECASE,
+        )),
+        "sources_object": bool(re.search(
+            r"\bSOURCES\b", obfuscated_sample
+        )),
+        "inited_data": bool(re.search(
+            r"\binitedData\b", obfuscated_sample
+        )),
+        "music_url_resolver": bool(re.search(
+            r"\bresolveMusicUrl\b", obfuscated_sample
+        )),
+    }
+
+    obfuscated_count = sum(obfuscated_signals.values())
+    obfuscated_contract = (
+        obfuscated_count >= 4
+        and obfuscated_signals["bracket_lx_host"]
+        and obfuscated_signals["event_names"]
+        and obfuscated_signals["computed_event_listener"]
+        and obfuscated_signals["music_url_resolver"]
+        and (
+            obfuscated_signals["sources_object"]
+            or obfuscated_signals["inited_data"]
+        )
+    )
+
     required = (
         "lx_host_api", "inited_event", "request_handler",
         "sources_declaration", "music_url_action",
     )
     missing = [name for name in required if not checks[name]]
+
+    if not missing:
+        contract_type = "static_complete"
+    elif dynamic_init_payload:
+        contract_type = "dynamic_unverified"
+    elif obfuscated_contract:
+        contract_type = "obfuscated_unverified"
+    else:
+        contract_type = "incomplete"
+
     return {
         "complete": not missing,
+        "contract_type": contract_type,
+        "dynamic_init_payload": dynamic_init_payload,
+        "obfuscated_signals": obfuscated_signals,
         "checks": checks,
         "missing": missing,
         "warnings": [] if checks["qualitys_descriptor"]
         else ["qualitys_descriptor_not_detected"],
     }
-
 
 def classify_source(path, content):
     metadata = extract_metadata(content)
@@ -480,6 +633,9 @@ def inspect_repository(
             errors.append(f"file_download: {full_name}/{path}: {exc}")
             continue
 
+        # Fingerprint every downloaded file for review history.
+        digest = content_sha256(content)
+
         # Every downloaded file receives a security scan.
         security_risk, security_findings = inspect_security(content)
         security_counts[security_risk] = (
@@ -490,6 +646,8 @@ def inspect_repository(
         review_reasons = requires_manual_contract_review(
             content, security_findings
         )
+        if contract.get("dynamic_init_payload"):
+            review_reasons.append("dynamic_init_payload")
         metadata = extract_metadata(content)
         known_id = find_known_source_id(path)
 
@@ -540,9 +698,12 @@ def inspect_repository(
                     "repository": full_name,
                     "path": path,
                     "source_url": raw_url,
+                    "content_sha256": digest,
                     "metadata": metadata,
                     "known_source_id": known_id or "",
                     "contract_checks": checks,
+                    "contract_type": contract.get("contract_type", "incomplete"),
+                    "dynamic_init_payload": bool(contract.get("dynamic_init_payload")),
                     "missing_contract_parts": contract["missing"],
                     "warnings": contract["warnings"],
                     "review_reasons": review_reasons or [
@@ -568,6 +729,8 @@ def inspect_repository(
                     "metadata": metadata,
                     "known_source_id": known_id or "",
                     "contract_checks": checks,
+                    "contract_type": contract.get("contract_type", "incomplete"),
+                    "dynamic_init_payload": bool(contract.get("dynamic_init_payload")),
                     "missing_contract_parts": contract["missing"],
                     "warnings": contract["warnings"],
                     "security": {
@@ -588,7 +751,6 @@ def inspect_repository(
         if known_id:
             reasons.append("already_in_approved_17_sources")
 
-        digest = content_sha256(content)
         candidate_id = f"github:{full_name}:{path}"
         source_name = (
             metadata["name"] or Path(path).parent.name or Path(path).stem
@@ -619,6 +781,8 @@ def inspect_repository(
             "grade": grade,
             "structural_score": score,
             "grade_reasons": reasons,
+            "contract_type": contract.get("contract_type", "incomplete"),
+            "dynamic_init_payload": bool(contract.get("dynamic_init_payload")),
             "known_source_id": known_id or "",
             "review_status": review_status,
             "security": {
@@ -685,6 +849,135 @@ def deduplicate_candidates(items):
         )
     )
     return unique, duplicate_groups
+
+
+
+def update_review_records(candidates, review_required_candidates):
+    """Maintain independent manual review records without losing human decisions."""
+    review_file = Path("web/data/review_records.json")
+    if review_file.exists():
+        archive = json.loads(review_file.read_text(encoding="utf-8"))
+    else:
+        archive = {
+            "schema_version": 1,
+            "updated_at": None,
+            "records": {},
+        }
+
+    if not isinstance(archive.get("records"), dict):
+        raise ValueError("Invalid review_records.json: records must be an object")
+
+    records = archive["records"]
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+    stages = {
+        "interface": "PENDING",
+        "security": "PENDING",
+        "playback": "NOT_TESTED",
+        "mainland_china": "NOT_TESTED",
+    }
+
+    for item in candidates + review_required_candidates:
+        known_id = item.get("known_source_id") or ""
+        repository = item.get("repository", "")
+        path = item.get("path", "")
+        source_id = known_id or item.get("id") or f"github:{repository}:{path}"
+
+        metadata = item.get("metadata") or {}
+        fingerprint = item.get("content_sha256")
+
+        record = records.get(source_id)
+
+        if record is None:
+            record = {
+                "source_id": source_id,
+                "source_name": (
+                    item.get("source_name")
+                    or metadata.get("name")
+                    or Path(path).parent.name
+                    or Path(path).stem
+                ),
+                "repository": repository,
+                "path": path,
+                "source_url": item.get("source_url", ""),
+                "source_version": (
+                    item.get("source_version")
+                    or metadata.get("version")
+                    or ""
+                ),
+                "content_sha256": fingerprint,
+                "status": "PENDING",
+                "review": {
+                    name: {
+                        "status": status,
+                        "reviewer": None,
+                        "reviewed_at": None,
+                        "notes": "",
+                    }
+                    for name, status in stages.items()
+                },
+                "history": [],
+                "created_at": now,
+                "updated_at": now,
+            }
+            records[source_id] = record
+
+        else:
+            previous_fingerprint = record.get("content_sha256")
+
+            if (
+                previous_fingerprint
+                and fingerprint
+                and previous_fingerprint != fingerprint
+            ):
+                record.setdefault("history", []).append({
+                    "content_sha256": previous_fingerprint,
+                    "archived_at": now,
+                    "status": record.get("status", "PENDING"),
+                    "review": record.get("review", {}),
+                })
+
+                record["status"] = "PENDING"
+                record["review"] = {
+                    name: {
+                        "status": status,
+                        "reviewer": None,
+                        "reviewed_at": None,
+                        "notes": "",
+                    }
+                    for name, status in stages.items()
+                }
+
+            record.update({
+                "source_name": (
+                    item.get("source_name")
+                    or metadata.get("name")
+                    or record.get("source_name", "")
+                ),
+                "repository": repository,
+                "path": path,
+                "source_url": item.get("source_url", ""),
+                "source_version": (
+                    item.get("source_version")
+                    or metadata.get("version")
+                    or record.get("source_version", "")
+                ),
+                "content_sha256": fingerprint or previous_fingerprint,
+                "updated_at": now,
+            })
+
+    archive["schema_version"] = 1
+    archive["updated_at"] = now
+
+    review_file.parent.mkdir(parents=True, exist_ok=True)
+    temporary_file = review_file.with_suffix(".json.tmp")
+    temporary_file.write_text(
+        json.dumps(archive, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    temporary_file.replace(review_file)
+
+    print(f"Manual review records maintained: {len(records)}")
 
 
 # -------------------------------- Main ---------------------------------------
@@ -801,6 +1094,8 @@ def main():
         "errors": errors,
         "candidates": candidates,
     }
+
+    update_review_records(candidates, review_required_candidates)
 
     print("\n[4/4] Saving results...")
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)

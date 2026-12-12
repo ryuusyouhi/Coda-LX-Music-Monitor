@@ -1,0 +1,69 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Coda LX 音源审核中心</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">LX</div>
+      <div>
+        <h1>Coda 音源人工审核中心</h1>
+        <p>仅收录 LX Music 兼容候选 · 私人使用</p>
+      </div>
+    </div>
+    <div class="updated" id="updated">正在读取目录…</div>
+  </header>
+  <nav class="site-nav">
+    <a href="./index.html">可用音源首页</a>
+    <a href="./review.html">人工审核中心</a>
+    <a href="./monitor.html">发现与监测</a>
+  </nav>
+  <main>
+    <section class="review-section">
+      <div class="review-heading">
+        <div>
+          <span class="eyebrow">MANUAL SECURITY REVIEW</span>
+          <h2>音源人工复核</h2>
+          <p>依次完成接口、安全、Coda 播放和中国大陆普通网络测试。</p>
+        </div>
+        <button id="export-review" class="primary-button" type="button">导出审核档案 JSON</button>
+      </div>
+
+      <div class="review-stats">
+        <div><strong id="review-total">—</strong><span>审核记录</span></div>
+        <div><strong id="review-pending">—</strong><span>待复核</span></div>
+        <div><strong id="review-approved">—</strong><span>全部通过</span></div>
+        <div><strong id="review-rejected">—</strong><span>未通过</span></div>
+      </div>
+
+      <div class="notice">
+        <b>审核规则：</b>必须按顺序通过四个阶段才能批准音源。任一阶段失败即标记为拒绝。审核结果先保存在当前浏览器页面中；点击导出后，仍需将 JSON 文件放回仓库并提交，才会持久保存。
+      </div>
+
+      <div class="toolbar review-toolbar">
+        <input id="review-search" type="search" placeholder="搜索音源名称、ID 或仓库…">
+        <select id="review-filter">
+          <option value="">全部审核状态</option>
+          <option value="PENDING">待复核</option>
+          <option value="APPROVED">全部通过</option>
+          <option value="REJECTED">未通过</option>
+        </select>
+      </div>
+
+      <section id="review-cards" class="review-cards">
+        <div class="loading">正在加载审核档案…</div>
+      </section>
+      <div id="review-message" class="review-message" aria-live="polite"></div>
+    </section>
+
+    <footer>私人检测面板 · 请勿公开再分发未经授权的第三方音源脚本。</footer>
+  </main>
+<script src="./review.js"></script>
+</body>
+</html>

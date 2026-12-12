@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-11T12:42:37Z",
+  "records": {
+    "huanyin": {
+      "source_id": "huanyin",
+      "source_name": "幻音音源",
+      "repository": "pdone/lx-music-source",
+      "path": "huanyin/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
+      "source_version": "v3",
+      "content_sha256": "4a81129240ecae3ebf6b42f28c73e2d37bbcb6fccac9a73a401d90cdd36bee5f",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "feichangdao": {
+      "source_id": "feichangdao",
+      "source_name": "非常刀",
+      "repository": "pdone/lx-music-source",
+      "path": "feichangdao/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
+      "source_version": "v5",
+      "content_sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "changqing": {
+      "source_id": "changqing",
+      "source_name": "长青SVIP音源",
+      "repository": "pdone/lx-music-source",
+      "path": "changqing/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
+      "source_version": "1.3.0",
+      "content_sha256": "6a942987c1e111a113376fbf8ff9fb677c487058f16ce792779c72f69c4ed6de",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "flower": {
+      "source_id": "flower",
+      "source_name": "野花🌷",
+      "repository": "pdone/lx-music-source",
+      "path": "flower/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/flower/latest.js",
+      "source_version": "1",
+      "content_sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "grass": {
+      "source_id": "grass",
+      "source_name": "野草🌾",
+      "repository": "pdone/lx-music-source",
+      "path": "grass/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/grass/latest.js",
+      "source_version": "1",
+      "content_sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "helloworld": {
+      "source_id": "helloworld",
+      "source_name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "repository": "pdone/lx-music-source",
+      "path": "helloworld/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
+      "source_version": "260925",
+      "content_sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "huibq": {
+      "source_id": "huibq",
+      "source_name": "Huibq_lxmusic源",
+      "repository": "pdone/lx-music-source",
+      "path": "huibq/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
+      "source_version": "v1.2.0",
+      "content_sha256": "a9adeb456690b523008038224091cee31977606302d79082eb06adb3c75c9146",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "hyw": {
+      "source_id": "hyw",
+      "source_name": "HYWmusic_公益版",
+      "repository": "pdone/lx-music-source",
+      "path": "hyw/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
+      "source_version": "v1.2.0",
+      "content_sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "jiexiang": {
+      "source_id": "jiexiang",
+      "source_name": "杰翔聚合音源",
+      "repository": "pdone/lx-music-source",
+      "path": "jiexiang/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
+      "source_version": "2.3.0",
+      "content_sha256": "a4f25710ea8c993e20626df2345fb933607eb4b91b794bd323f954e7085b94df",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "juhe": {
+      "source_id": "juhe",
+      "source_name": "聚合API接口 (CF)",
+      "repository": "pdone/lx-music-source",
+      "path": "juhe/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/juhe/latest.js",
+      "source_version": "3",
+      "content_sha256": "f7a661f01af7ea23035d5fac3b89d7c756372fc8a64bbfd649918f8a101cbf33",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "qdy": {
+      "source_id": "qdy",
+      "source_name": "全豆要[聚合音源]",
+      "repository": "pdone/lx-music-source",
+      "path": "qdy/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js",
+      "source_version": "9.3 93特供版 DeepSeek优化",
+      "content_sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "qingliang": {
+      "source_id": "qingliang",
+      "source_name": "轻量音源（四平台多源并行）",
+      "repository": "pdone/lx-music-source",
+      "path": "qingliang/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
+      "source_version": "2.1.0",
+      "content_sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "suyin": {
+      "source_id": "suyin",
+      "source_name": "溯音音源",
+      "repository": "pdone/lx-music-source",
+      "path": "suyin/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
+      "source_version": "v1",
+      "content_sha256": "d10c9c28823b5c2ce4e3fef3b25b8ff16d2d165bd0883e2b866900ef7c0dc0ee",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "xinghai": {
+      "source_id": "xinghai",
+      "source_name": "星海音乐源",
+      "repository": "pdone/lx-music-source",
+      "path": "xinghai/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
+      "source_version": "v3.2.23",
+      "content_sha256": "32354bd9c539e15c96cf3c3bbeff862ea446b17097eb40730ed0a14b3f400cee",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "xinglan": {
+      "source_id": "xinglan",
+      "source_name": "星澜聚合音源 (StellarWave)",
+      "repository": "pdone/lx-music-source",
+      "path": "xinglan/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
+      "source_version": "v4.0.2",
+      "content_sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    },
+    "yuningxi": {
+      "source_id": "yuningxi",
+      "source_name": "lx-玉宁熙-Pro",
+      "repository": "pdone/lx-music-source",
+      "path": "yuningxi/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js",
+      "source_version": "v1.2.5",
+      "content_sha256": "5dd4752c16c17f7bab45dccf87dcd3f3c2a6e251e62bad68bde9554bfd275f79",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-11T12:42:37Z",
+      "updated_at": "2026-12-11T12:42:37Z"
+    }
+  }
+}
