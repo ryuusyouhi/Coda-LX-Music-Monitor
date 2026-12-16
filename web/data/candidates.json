@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T14:06:49Z",
+  "generated_at": "2026-12-16T08:41:01Z",
   "provider": "GitHub",
   "discovery_scope": "Public repositories returned by the configured GitHub repository metadata searches; not a complete GitHub/code-wide crawl.",
-  "repositories_found": 27,
-  "repositories_scanned": 27,
-  "files_scanned": 67,
-  "complete_file_count": 12,
+  "repositories_found": 29,
+  "repositories_scanned": 29,
+  "files_scanned": 79,
+  "complete_file_count": 13,
   "incomplete_file_count": 0,
   "review_required_file_count": 6,
-  "non_source_file_count": 49,
+  "non_source_file_count": 60,
   "completeness_counts": {
-    "COMPLETE": 12,
+    "COMPLETE": 13,
     "INCOMPLETE": 0,
     "REVIEW_REQUIRED": 6,
-    "NON_SOURCE": 49
+    "NON_SOURCE": 60
   },
   "incomplete_candidates": [],
   "review_required_candidates": [
@@ -956,14 +956,14 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "jiaru1/yinyueyuan",
-      "path": "latest.js",
-      "source_url": "https://raw.githubusercontent.com/jiaru1/yinyueyuan/main/latest.js",
+      "repository": "zues0077/lx-hunter",
+      "path": "src/core/services/index.js",
+      "source_url": "https://raw.githubusercontent.com/zues0077/lx-hunter/main/src/core/services/index.js",
       "metadata": {
-        "name": "音乐源",
-        "description": "由 pdone/lx-music-source 17 个音源按后端去重合并，仅含协议已明确的后端",
-        "version": "1.0.5",
-        "author": "jiaru1（合并整理）",
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
         "homepage": ""
       },
       "contract_checks": {
@@ -972,7 +972,7 @@
         "request_handler": false,
         "sources_declaration": false,
         "music_url_action": false,
-        "qualitys_descriptor": true
+        "qualitys_descriptor": false
       },
       "missing_contract_parts": [
         "lx_host_api",
@@ -982,13 +982,376 @@
         "music_url_action"
       ],
       "security": {
-        "risk": "medium",
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "zues0077/lx-hunter",
+      "path": "src/main/index.js",
+      "source_url": "https://raw.githubusercontent.com/zues0077/lx-hunter/main/src/main/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
         "findings": [
           {
-            "rule": "multiple_obfuscation_indicators",
-            "severity": "medium"
+            "rule": "node_process_access",
+            "severity": "high"
           }
         ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/kg/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/kg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/kw/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/kw/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/mg/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/mg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/mg/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/mg/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/tx/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/tx/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/tx/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/tx/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/wy/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/wy/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "aileboeth/Veya-Music",
+      "path": "src/main/lx/utils/musicSdk/wy/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/aileboeth/Veya-Music/main/src/main/lx/utils/musicSdk/wy/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
         "static_only": true
       },
       "status": "NON_SOURCE"
@@ -1966,23 +2329,23 @@
       "status": "NON_SOURCE"
     }
   ],
-  "raw_candidate_count": 12,
-  "candidate_count": 12,
-  "new_candidate_count": 0,
+  "raw_candidate_count": 13,
+  "candidate_count": 13,
+  "new_candidate_count": 1,
   "known_source_count": 12,
   "duplicate_content_groups": 0,
   "pending_security_review_count": 6,
-  "pending_playback_test_count": 0,
+  "pending_playback_test_count": 1,
   "grade_counts": {
-    "A": 12,
+    "A": 13,
     "B": 0,
     "C": 0,
     "D": 0
   },
   "security_counts": {
-    "medium": 7,
-    "no_obvious_static_flags": 53,
-    "high": 7
+    "medium": 6,
+    "no_obvious_static_flags": 65,
+    "high": 8
   },
   "safety": {
     "third_party_code_executed": false,
@@ -1995,6 +2358,48 @@
   "errors": [],
   "candidates": [
     {
+      "id": "github:kevin168-xie/banyin-source:latest.js",
+      "provider": "GitHub",
+      "repository": "kevin168-xie/banyin-source",
+      "branch": "main",
+      "path": "latest.js",
+      "source_url": "https://raw.githubusercontent.com/kevin168-xie/banyin-source/main/latest.js",
+      "repository_url": "https://github.com/kevin168-xie/banyin-source",
+      "stars": 0,
+      "repository_description": "半音 Banyin / 洛雪 自定义音源（专属订阅）",
+      "source_name": "半音专属聚合音源",
+      "source_description": "酷我 / 网易云完整音频取址：多上游回退 + 试听片段拦截；仅供个人学习研究使用",
+      "source_version": "1.1.2",
+      "source_author": "kevin",
+      "source_homepage": "https://github.com/kevin168-xie/banyin-source",
+      "grade": "A",
+      "structural_score": 12,
+      "grade_reasons": [
+        "signal:metadata_name",
+        "signal:lx_global",
+        "signal:inited_event",
+        "signal:request_api",
+        "signal:music_api",
+        "signal:source_metadata"
+      ],
+      "contract_type": "static_complete",
+      "dynamic_init_payload": false,
+      "known_source_id": "",
+      "review_status": "pending_manual_review",
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "content_sha256": "e0dd31011adee0c893bc73c551242957abb1abd0401906c9ac48ea37d798b7f3",
+      "duplicate_count": 0,
+      "duplicate_locations": [],
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false
+    },
+    {
       "id": "github:pdone/lx-music-source:huibq/latest.js",
       "provider": "GitHub",
       "repository": "pdone/lx-music-source",
@@ -2002,7 +2407,7 @@
       "path": "huibq/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "Huibq_lxmusic源",
       "source_description": "Github搜索“洛雪音乐音源”，禁止批量下载！",
@@ -2045,7 +2450,7 @@
       "path": "hyw/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "HYWmusic_公益版",
       "source_description": "qq群：1094095648；965503129",
@@ -2088,7 +2493,7 @@
       "path": "qdy/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "全豆要[聚合音源]",
       "source_description": "迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
@@ -2131,7 +2536,7 @@
       "path": "huanyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "幻音音源",
       "source_description": "",
@@ -2174,7 +2579,7 @@
       "path": "xinghai/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "星海音乐源",
       "source_description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy.kxwa.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
@@ -2217,7 +2622,7 @@
       "path": "xinglan/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "星澜聚合音源 (StellarWave)",
       "source_description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
@@ -2265,7 +2670,7 @@
       "path": "jiexiang/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "杰翔聚合音源",
       "source_description": "全平台支持flac，wy，qq，kw，kg支持母带",
@@ -2308,7 +2713,7 @@
       "path": "suyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "溯音音源",
       "source_description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
@@ -2351,7 +2756,7 @@
       "path": "qingliang/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "轻量音源（四平台多源并行）",
       "source_description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
@@ -2399,7 +2804,7 @@
       "path": "changqing/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "长青SVIP音源",
       "source_description": "音源更新，关注微信公众号: 元力菌",
@@ -2447,7 +2852,7 @@
       "path": "feichangdao/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "非常刀",
       "source_description": "聚合音源，进群链接 https://t.me/gydjlfk",
@@ -2490,7 +2895,7 @@
       "path": "helloworld/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13223,
+      "stars": 13267,
       "repository_description": "洛雪音乐源",
       "source_name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
       "source_description": "每天都要开心哦,无论如何...",

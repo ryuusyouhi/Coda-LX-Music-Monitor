@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:06:49Z",
+  "updated_at": "2026-12-16T08:41:01Z",
   "records": {
     "huanyin": {
       "source_id": "huanyin",
@@ -39,7 +39,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "feichangdao": {
       "source_id": "feichangdao",
@@ -78,7 +78,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "changqing": {
       "source_id": "changqing",
@@ -117,7 +117,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "flower": {
       "source_id": "flower",
@@ -156,7 +156,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "grass": {
       "source_id": "grass",
@@ -195,7 +195,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "helloworld": {
       "source_id": "helloworld",
@@ -234,7 +234,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "huibq": {
       "source_id": "huibq",
@@ -273,7 +273,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "hyw": {
       "source_id": "hyw",
@@ -312,7 +312,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "jiexiang": {
       "source_id": "jiexiang",
@@ -351,7 +351,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "juhe": {
       "source_id": "juhe",
@@ -390,7 +390,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "qdy": {
       "source_id": "qdy",
@@ -429,7 +429,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "qingliang": {
       "source_id": "qingliang",
@@ -468,7 +468,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "suyin": {
       "source_id": "suyin",
@@ -507,7 +507,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "xinghai": {
       "source_id": "xinghai",
@@ -546,7 +546,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "xinglan": {
       "source_id": "xinglan",
@@ -585,7 +585,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "yuningxi": {
       "source_id": "yuningxi",
@@ -624,7 +624,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "github:firely26710/molan-latest:latest.js": {
       "source_id": "github:firely26710/molan-latest:latest.js",
@@ -663,7 +663,7 @@
       },
       "history": [],
       "created_at": "2026-12-13T07:37:44Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
     },
     "github:redcatH/HollyMusic:lx-env-simulator/index.js": {
       "source_id": "github:redcatH/HollyMusic:lx-env-simulator/index.js",
@@ -702,7 +702,46 @@
       },
       "history": [],
       "created_at": "2026-12-14T08:00:48Z",
-      "updated_at": "2026-12-15T14:06:49Z"
+      "updated_at": "2026-12-16T08:41:01Z"
+    },
+    "github:kevin168-xie/banyin-source:latest.js": {
+      "source_id": "github:kevin168-xie/banyin-source:latest.js",
+      "source_name": "半音专属聚合音源",
+      "repository": "kevin168-xie/banyin-source",
+      "path": "latest.js",
+      "source_url": "https://raw.githubusercontent.com/kevin168-xie/banyin-source/main/latest.js",
+      "source_version": "1.1.2",
+      "content_sha256": "e0dd31011adee0c893bc73c551242957abb1abd0401906c9ac48ea37d798b7f3",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-16T08:41:01Z",
+      "updated_at": "2026-12-16T08:41:01Z"
     }
   }
 }
