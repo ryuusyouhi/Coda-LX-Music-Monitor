@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T21:27:55Z",
+  "generated_at": "2026-12-20T21:44:16Z",
   "provider": "GitHub",
   "discovery_scope": "Public repositories returned by the configured GitHub repository metadata searches; not a complete GitHub/code-wide crawl.",
-  "repositories_found": 29,
-  "repositories_scanned": 29,
-  "files_scanned": 36,
-  "complete_file_count": 12,
+  "repositories_found": 28,
+  "repositories_scanned": 28,
+  "files_scanned": 37,
+  "complete_file_count": 13,
   "incomplete_file_count": 0,
   "review_required_file_count": 5,
   "non_source_file_count": 19,
   "completeness_counts": {
-    "COMPLETE": 12,
+    "COMPLETE": 13,
     "INCOMPLETE": 0,
     "REVIEW_REQUIRED": 5,
     "NON_SOURCE": 19
@@ -264,577 +264,6 @@
   ],
   "non_source_files": [
     {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "publish/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/publish/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "high",
-        "findings": [
-          {
-            "rule": "node_process_access",
-            "severity": "high"
-          }
-        ],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "publish/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/publish/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "high",
-        "findings": [
-          {
-            "rule": "node_process_access",
-            "severity": "high"
-          }
-        ],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/config/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/config/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/theme/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/theme/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/hooks/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/hooks/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/bd/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/bd/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/kg/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/kg/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/kw/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/kw/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/mg/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/mg/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/mg/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/mg/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/tx/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/tx/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/tx/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/tx/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/wy/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/wy/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/musicSdk/wy/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/musicSdk/wy/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "HFPlayAI/LX-N-MUSIC-PLUS",
-      "path": "src/utils/simplify-chinese-main/index.js",
-      "source_url": "https://raw.githubusercontent.com/HFPlayAI/LX-N-MUSIC-PLUS/main/src/utils/simplify-chinese-main/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
       "repository": "gangz1o/mireo-source-bridge",
       "path": "esa/index.js",
       "source_url": "https://raw.githubusercontent.com/gangz1o/mireo-source-bridge/main/esa/index.js",
@@ -868,9 +297,580 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "yjwffgsfm/lx-source-builder",
-      "path": "lib/index.js",
-      "source_url": "https://raw.githubusercontent.com/yjwffgsfm/lx-source-builder/main/lib/index.js",
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "publish/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/publish/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "node_process_access",
+            "severity": "high"
+          }
+        ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "publish/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/publish/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "node_process_access",
+            "severity": "high"
+          }
+        ],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/config/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/config/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/screens/Home/Views/Download/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/screens/Home/Views/Download/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/theme/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/theme/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/hooks/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/hooks/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/bd/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/bd/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/kg/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/kg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/kw/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/kw/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/mg/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/mg/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/mg/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/mg/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/tx/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/tx/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/tx/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/tx/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/wy/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/wy/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/musicSdk/wy/utils/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/musicSdk/wy/utils/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "qualified12/lx-music-ktv-ios",
+      "path": "src/utils/simplify-chinese-main/index.js",
+      "source_url": "https://raw.githubusercontent.com/qualified12/lx-music-ktv-ios/main/src/utils/simplify-chinese-main/index.js",
       "metadata": {
         "name": "",
         "description": "",
@@ -901,23 +901,23 @@
       "status": "NON_SOURCE"
     }
   ],
-  "raw_candidate_count": 12,
-  "candidate_count": 12,
-  "new_candidate_count": 0,
+  "raw_candidate_count": 13,
+  "candidate_count": 13,
+  "new_candidate_count": 1,
   "known_source_count": 12,
   "duplicate_content_groups": 0,
-  "pending_security_review_count": 5,
-  "pending_playback_test_count": 0,
+  "pending_security_review_count": 6,
+  "pending_playback_test_count": 1,
   "grade_counts": {
-    "A": 12,
+    "A": 13,
     "B": 0,
     "C": 0,
     "D": 0
   },
   "security_counts": {
-    "medium": 6,
-    "no_obvious_static_flags": 28,
-    "high": 2
+    "medium": 7,
+    "no_obvious_static_flags": 27,
+    "high": 3
   },
   "safety": {
     "third_party_code_executed": false,
@@ -930,6 +930,53 @@
   "errors": [],
   "candidates": [
     {
+      "id": "github:pdone/lx-music-source:doubao/latest.js",
+      "provider": "GitHub",
+      "repository": "pdone/lx-music-source",
+      "branch": "main",
+      "path": "doubao/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js",
+      "repository_url": "https://github.com/pdone/lx-music-source",
+      "stars": 13521,
+      "repository_description": "洛雪音乐源",
+      "source_name": "豆包定制[聚合音源]",
+      "source_description": "v11.11接口满编版：溯音酷我128k恢复(10-15实测Range 206可播)，kw 128k五路兜底(溯音酷我/星海后端/酷我官方/长青/念心)满编；探测歌曲池轮换(晴天/海阔天空/稻香)防单曲被风控误判；v11.10双音质分域探测/音质校验/音质优先保持",
+      "source_version": "11.11 接口满编版",
+      "source_author": "豆包定制",
+      "source_homepage": "",
+      "grade": "A",
+      "structural_score": 12,
+      "grade_reasons": [
+        "signal:metadata_name",
+        "signal:lx_global",
+        "signal:inited_event",
+        "signal:request_api",
+        "signal:music_api",
+        "signal:source_metadata"
+      ],
+      "contract_type": "static_complete",
+      "dynamic_init_payload": false,
+      "known_source_id": "",
+      "review_status": "pending_manual_review",
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "encoded_payload_decode",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "content_sha256": "c630fa29c6f7f1b7edd6b7a17b0e122cae475161d1e055d5082a8a250197f1c2",
+      "duplicate_count": 0,
+      "duplicate_locations": [],
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false
+    },
+    {
       "id": "github:pdone/lx-music-source:huibq/latest.js",
       "provider": "GitHub",
       "repository": "pdone/lx-music-source",
@@ -937,7 +984,7 @@
       "path": "huibq/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "Huibq_lxmusic源",
       "source_description": "Github搜索“洛雪音乐音源”，禁止批量下载！",
@@ -973,49 +1020,6 @@
       "executable": false
     },
     {
-      "id": "github:pdone/lx-music-source:hyw/latest.js",
-      "provider": "GitHub",
-      "repository": "pdone/lx-music-source",
-      "branch": "main",
-      "path": "hyw/latest.js",
-      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
-      "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
-      "repository_description": "洛雪音乐源",
-      "source_name": "HYWmusic_公益版",
-      "source_description": "qq群：1094095648；965503129",
-      "source_version": "v1.2.0",
-      "source_author": "Ryn",
-      "source_homepage": "https://github.com/Macrohard0001/HYWmusic_source",
-      "grade": "A",
-      "structural_score": 12,
-      "grade_reasons": [
-        "signal:metadata_name",
-        "signal:lx_global",
-        "signal:inited_event",
-        "signal:request_api",
-        "signal:music_api",
-        "signal:source_metadata",
-        "already_in_approved_17_sources"
-      ],
-      "contract_type": "static_complete",
-      "dynamic_init_payload": false,
-      "known_source_id": "hyw",
-      "review_status": "known",
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "content_sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
-      "duplicate_count": 0,
-      "duplicate_locations": [],
-      "manual_security_review": false,
-      "manual_playback_test": false,
-      "mainland_china_test": false,
-      "executable": false
-    },
-    {
       "id": "github:pdone/lx-music-source:qdy/latest.js",
       "provider": "GitHub",
       "repository": "pdone/lx-music-source",
@@ -1023,12 +1027,12 @@
       "path": "qdy/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "全豆要[聚合音源]",
-      "source_description": "迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
-      "source_version": "9.3 93特供版 DeepSeek优化",
-      "source_author": "全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理",
+      "source_description": "迭代9.7版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
+      "source_version": "9.7 修复优化版",
+      "source_author": "全豆要 & Gemini & Toskysun & TZB679 & DeepSeek优化",
       "source_homepage": "",
       "grade": "A",
       "structural_score": 12,
@@ -1050,7 +1054,7 @@
         "findings": [],
         "static_only": true
       },
-      "content_sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
+      "content_sha256": "ee8470a3752be598b1215209b6f4ffd7fd53af67d54a8b458cebe110e5610911",
       "duplicate_count": 0,
       "duplicate_locations": [],
       "manual_security_review": false,
@@ -1066,7 +1070,7 @@
       "path": "huanyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "幻音音源",
       "source_description": "",
@@ -1109,7 +1113,7 @@
       "path": "xinghai/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "星海音乐源",
       "source_description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy.kxwa.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
@@ -1152,7 +1156,7 @@
       "path": "xinglan/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "星澜聚合音源 (StellarWave)",
       "source_description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
@@ -1200,13 +1204,13 @@
       "path": "jiexiang/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "杰翔聚合音源",
-      "source_description": "全平台支持flac，wy，qq，kw，kg支持母带",
-      "source_version": "2.3.0",
+      "source_description": "全平台支持flac，wy，qq，kg支持母带；kw 仅保留官方后端，且最高 320k mp3（官方无损档文件坏帧）；kg 无损档同样锁 320k mp3；2.4.4 起 kw/wy 直链自动走 https 并带后端熔断，弱网更稳",
+      "source_version": "2.4.8",
       "source_author": "https://qm.qq.com/cgi-bin/qm/qr?k=dEBGYbmu1lIRp7bAgHFim0W1uDsYl9v5&jump_from=webapi&authKey=fmTG96MhfqDQ5KARA/OvnuWAigCAloClvYhtSiEQd0jQneXmGons54BwlAh1+bUi",
-      "source_homepage": "https://github.com/haonanren118/jiexiang-Music-Source",
+      "source_homepage": "https://github.com/baiji6/molanyinyueyuan",
       "grade": "A",
       "structural_score": 12,
       "grade_reasons": [
@@ -1227,7 +1231,7 @@
         "findings": [],
         "static_only": true
       },
-      "content_sha256": "a4f25710ea8c993e20626df2345fb933607eb4b91b794bd323f954e7085b94df",
+      "content_sha256": "088bb5d6daf0b416c01e90fe6ba011936f141ee90f11fe7aed0fd3c5b00ef563",
       "duplicate_count": 0,
       "duplicate_locations": [],
       "manual_security_review": false,
@@ -1243,7 +1247,7 @@
       "path": "suyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "溯音音源",
       "source_description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
@@ -1286,7 +1290,7 @@
       "path": "qingliang/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "轻量音源（四平台多源并行）",
       "source_description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
@@ -1334,7 +1338,7 @@
       "path": "changqing/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "长青SVIP音源",
       "source_description": "音源更新，关注微信公众号: 元力菌",
@@ -1382,7 +1386,7 @@
       "path": "feichangdao/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "非常刀",
       "source_description": "聚合音源，进群链接 https://t.me/gydjlfk",
@@ -1425,7 +1429,7 @@
       "path": "helloworld/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 13467,
+      "stars": 13521,
       "repository_description": "洛雪音乐源",
       "source_name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
       "source_description": "每天都要开心哦,无论如何...",
@@ -1453,6 +1457,54 @@
         "static_only": true
       },
       "content_sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
+      "duplicate_count": 0,
+      "duplicate_locations": [],
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false
+    },
+    {
+      "id": "github:pdone/lx-music-source:hyw/latest.js",
+      "provider": "GitHub",
+      "repository": "pdone/lx-music-source",
+      "branch": "main",
+      "path": "hyw/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
+      "repository_url": "https://github.com/pdone/lx-music-source",
+      "stars": 13521,
+      "repository_description": "洛雪音乐源",
+      "source_name": "HYWmusic_公益版",
+      "source_description": "qq群：1094095648；965503129",
+      "source_version": "v1.3.2",
+      "source_author": "Ryn",
+      "source_homepage": "https://github.com/Macrohard0001/HYWmusic_source",
+      "grade": "A",
+      "structural_score": 12,
+      "grade_reasons": [
+        "signal:metadata_name",
+        "signal:lx_global",
+        "signal:inited_event",
+        "signal:request_api",
+        "signal:music_api",
+        "signal:source_metadata",
+        "already_in_approved_17_sources"
+      ],
+      "contract_type": "static_complete",
+      "dynamic_init_payload": false,
+      "known_source_id": "hyw",
+      "review_status": "known",
+      "security": {
+        "risk": "high",
+        "findings": [
+          {
+            "rule": "dynamic_code_execution",
+            "severity": "critical"
+          }
+        ],
+        "static_only": true
+      },
+      "content_sha256": "aed5c0cf66239f76781a68c03958bb940ba0c73b896f52c1a1b80b5c27b3a8ba",
       "duplicate_count": 0,
       "duplicate_locations": [],
       "manual_security_review": false,
