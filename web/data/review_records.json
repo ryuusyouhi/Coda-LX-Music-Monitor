@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T23:03:08Z",
+  "updated_at": "2026-12-25T23:02:03Z",
   "records": {
     "huanyin": {
       "source_id": "huanyin",
@@ -39,7 +39,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "feichangdao": {
       "source_id": "feichangdao",
@@ -78,7 +78,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "changqing": {
       "source_id": "changqing",
@@ -117,14 +117,14 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "flower": {
       "source_id": "flower",
       "source_name": "野花🌷",
-      "repository": "hopol/lxmusic-source-Bak",
-      "path": "upstream/flower/latest.js",
-      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/flower/latest.js",
+      "repository": "pdone/lx-music-source",
+      "path": "site/src/flower/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/flower/latest.js",
       "source_version": "1",
       "content_sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
       "status": "PENDING",
@@ -156,14 +156,14 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "grass": {
       "source_id": "grass",
       "source_name": "野草🌾",
-      "repository": "hopol/lxmusic-source-Bak",
-      "path": "upstream/grass/latest.js",
-      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/grass/latest.js",
+      "repository": "pdone/lx-music-source",
+      "path": "site/src/grass/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/grass/latest.js",
       "source_version": "1",
       "content_sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
       "status": "PENDING",
@@ -195,7 +195,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "helloworld": {
       "source_id": "helloworld",
@@ -234,7 +234,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "huibq": {
       "source_id": "huibq",
@@ -273,7 +273,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "hyw": {
       "source_id": "hyw",
@@ -344,7 +344,7 @@
         }
       ],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "jiexiang": {
       "source_id": "jiexiang",
@@ -415,14 +415,14 @@
         }
       ],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "juhe": {
       "source_id": "juhe",
       "source_name": "聚合API接口 (CF)",
-      "repository": "hopol/lxmusic-source-Bak",
-      "path": "upstream/juhe/latest.js",
-      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/juhe/latest.js",
+      "repository": "pdone/lx-music-source",
+      "path": "site/src/juhe/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/juhe/latest.js",
       "source_version": "3",
       "content_sha256": "f7a661f01af7ea23035d5fac3b89d7c756372fc8a64bbfd649918f8a101cbf33",
       "status": "PENDING",
@@ -454,7 +454,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "qdy": {
       "source_id": "qdy",
@@ -525,7 +525,7 @@
         }
       ],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "qingliang": {
       "source_id": "qingliang",
@@ -564,7 +564,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "suyin": {
       "source_id": "suyin",
@@ -603,7 +603,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "xinghai": {
       "source_id": "xinghai",
@@ -642,7 +642,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "xinglan": {
       "source_id": "xinglan",
@@ -681,14 +681,14 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "yuningxi": {
       "source_id": "yuningxi",
       "source_name": "lx-玉宁熙-Pro",
-      "repository": "hopol/lxmusic-source-Bak",
-      "path": "upstream/yuningxi/latest.js",
-      "source_url": "https://raw.githubusercontent.com/hopol/lxmusic-source-Bak/main/upstream/yuningxi/latest.js",
+      "repository": "pdone/lx-music-source",
+      "path": "yuningxi/latest.js",
+      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js",
       "source_version": "v1.2.5",
       "content_sha256": "5dd4752c16c17f7bab45dccf87dcd3f3c2a6e251e62bad68bde9554bfd275f79",
       "status": "PENDING",
@@ -720,7 +720,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "github:firely26710/molan-latest:latest.js": {
       "source_id": "github:firely26710/molan-latest:latest.js",
@@ -759,7 +759,7 @@
       },
       "history": [],
       "created_at": "2026-12-13T07:37:44Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     },
     "github:redcatH/HollyMusic:lx-env-simulator/index.js": {
       "source_id": "github:redcatH/HollyMusic:lx-env-simulator/index.js",
@@ -876,7 +876,7 @@
       },
       "history": [],
       "created_at": "2026-12-20T21:44:16Z",
-      "updated_at": "2026-12-24T23:03:08Z"
+      "updated_at": "2026-12-25T23:02:03Z"
     }
   }
 }
