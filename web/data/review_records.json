@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:59:16Z",
+  "updated_at": "2026-12-29T23:45:29Z",
   "records": {
     "huanyin": {
       "source_id": "huanyin",
@@ -39,7 +39,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "feichangdao": {
       "source_id": "feichangdao",
@@ -78,7 +78,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "changqing": {
       "source_id": "changqing",
@@ -117,14 +117,14 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "flower": {
       "source_id": "flower",
       "source_name": "野花🌷",
-      "repository": "pdone/lx-music-source",
-      "path": "site/src/flower/latest.js",
-      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/flower/latest.js",
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/flower/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/flower/latest.js",
       "source_version": "1",
       "content_sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
       "status": "PENDING",
@@ -156,14 +156,14 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "grass": {
       "source_id": "grass",
       "source_name": "野草🌾",
-      "repository": "pdone/lx-music-source",
-      "path": "site/src/grass/latest.js",
-      "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/grass/latest.js",
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/grass/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/grass/latest.js",
       "source_version": "1",
       "content_sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
       "status": "PENDING",
@@ -195,7 +195,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "helloworld": {
       "source_id": "helloworld",
@@ -234,7 +234,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "huibq": {
       "source_id": "huibq",
@@ -273,7 +273,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "hyw": {
       "source_id": "hyw",
@@ -344,7 +344,7 @@
         }
       ],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "jiexiang": {
       "source_id": "jiexiang",
@@ -415,7 +415,7 @@
         }
       ],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "juhe": {
       "source_id": "juhe",
@@ -454,7 +454,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "qdy": {
       "source_id": "qdy",
@@ -525,7 +525,7 @@
         }
       ],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "qingliang": {
       "source_id": "qingliang",
@@ -564,7 +564,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "suyin": {
       "source_id": "suyin",
@@ -603,7 +603,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "xinghai": {
       "source_id": "xinghai",
@@ -642,7 +642,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "xinglan": {
       "source_id": "xinglan",
@@ -681,7 +681,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "yuningxi": {
       "source_id": "yuningxi",
@@ -720,7 +720,7 @@
       },
       "history": [],
       "created_at": "2026-12-11T12:42:37Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "github:firely26710/molan-latest:latest.js": {
       "source_id": "github:firely26710/molan-latest:latest.js",
@@ -759,7 +759,7 @@
       },
       "history": [],
       "created_at": "2026-12-13T07:37:44Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "github:redcatH/HollyMusic:lx-env-simulator/index.js": {
       "source_id": "github:redcatH/HollyMusic:lx-env-simulator/index.js",
@@ -876,7 +876,7 @@
       },
       "history": [],
       "created_at": "2026-12-20T21:44:16Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "github:pdone/lx-music-source:allinone/latest.js": {
       "source_id": "github:pdone/lx-music-source:allinone/latest.js",
@@ -915,7 +915,7 @@
       },
       "history": [],
       "created_at": "2026-12-26T21:59:39Z",
-      "updated_at": "2026-12-29T01:59:16Z"
+      "updated_at": "2026-12-29T23:45:29Z"
     },
     "github:hopol/lxmusic-source-Bak:upstream/allinone/latest.js": {
       "source_id": "github:hopol/lxmusic-source-Bak:upstream/allinone/latest.js",
@@ -955,6 +955,84 @@
       "history": [],
       "created_at": "2026-12-26T21:59:39Z",
       "updated_at": "2026-12-27T22:25:58Z"
+    },
+    "github:ryxiang/music-source-hub:lx/cosmos/latest.js": {
+      "source_id": "github:ryxiang/music-source-hub:lx/cosmos/latest.js",
+      "source_name": "宇宙音源",
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/cosmos/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/cosmos/latest.js",
+      "source_version": "1.0.3",
+      "content_sha256": "6361ffca64b5b427007f65069e62720820337cd5aa250d9906b8ea1cc100154e",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-29T23:45:29Z",
+      "updated_at": "2026-12-29T23:45:29Z"
+    },
+    "github:ryxiang/music-source-hub:lx/molan/latest.js": {
+      "source_id": "github:ryxiang/music-source-hub:lx/molan/latest.js",
+      "source_name": "墨澜聚合音源",
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/molan/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/molan/latest.js",
+      "source_version": "2.4.0",
+      "content_sha256": "0caf26e8d20b6546c0487c7f69701926b52140f3c0be5138580d7ceddfc8cc2e",
+      "status": "PENDING",
+      "review": {
+        "interface": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "security": {
+          "status": "PENDING",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "playback": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        },
+        "mainland_china": {
+          "status": "NOT_TESTED",
+          "reviewer": null,
+          "reviewed_at": null,
+          "notes": ""
+        }
+      },
+      "history": [],
+      "created_at": "2026-12-29T23:45:29Z",
+      "updated_at": "2026-12-29T23:45:29Z"
     }
   }
 }

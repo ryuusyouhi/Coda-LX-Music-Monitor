@@ -1,20 +1,20 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T01:59:16Z",
+  "generated_at": "2026-12-29T23:45:29Z",
   "provider": "GitHub",
   "discovery_scope": "Public repositories returned by the configured GitHub repository metadata searches; not a complete GitHub/code-wide crawl.",
-  "repositories_found": 27,
-  "repositories_scanned": 27,
-  "files_scanned": 59,
-  "complete_file_count": 28,
+  "repositories_found": 29,
+  "repositories_scanned": 29,
+  "files_scanned": 50,
+  "complete_file_count": 31,
   "incomplete_file_count": 0,
-  "review_required_file_count": 9,
-  "non_source_file_count": 22,
+  "review_required_file_count": 12,
+  "non_source_file_count": 7,
   "completeness_counts": {
-    "COMPLETE": 28,
+    "COMPLETE": 31,
     "INCOMPLETE": 0,
-    "REVIEW_REQUIRED": 9,
-    "NON_SOURCE": 22
+    "REVIEW_REQUIRED": 12,
+    "NON_SOURCE": 7
   },
   "incomplete_candidates": [],
   "review_required_candidates": [
@@ -456,6 +456,157 @@
       "mainland_china_test": false,
       "executable": false,
       "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/flower/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/flower/latest.js",
+      "content_sha256": "15c166987edde41cf5917b3160c0ab253ff17e5e6bc6765c9eaa11a822c4aa97",
+      "metadata": {
+        "name": "野花🌷",
+        "description": "",
+        "version": "1",
+        "author": "",
+        "homepage": ""
+      },
+      "known_source_id": "flower",
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "contract_type": "incomplete",
+      "dynamic_init_payload": false,
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "warnings": [
+        "qualitys_descriptor_not_detected"
+      ],
+      "review_reasons": [
+        "multiple_obfuscation_indicators"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "multiple_obfuscation_indicators",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/grass/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/grass/latest.js",
+      "content_sha256": "d694275f382427d3fef809fc77338ef014dc330af710cca6b3233ece8740510f",
+      "metadata": {
+        "name": "野草🌾",
+        "description": "",
+        "version": "1",
+        "author": "",
+        "homepage": ""
+      },
+      "known_source_id": "grass",
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "contract_type": "incomplete",
+      "dynamic_init_payload": false,
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "warnings": [
+        "qualitys_descriptor_not_detected"
+      ],
+      "review_reasons": [
+        "multiple_obfuscation_indicators"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "multiple_obfuscation_indicators",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "repository": "ryxiang/music-source-hub",
+      "path": "lx/molan/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/molan/latest.js",
+      "content_sha256": "0caf26e8d20b6546c0487c7f69701926b52140f3c0be5138580d7ceddfc8cc2e",
+      "metadata": {
+        "name": "墨澜聚合音源",
+        "description": "全平台支持flac，qq/wy/kw/kg/mg支持母带，新增汽水音乐",
+        "version": "2.4.0",
+        "author": "白姬9527(2449067834)",
+        "homepage": "https://github.com/baiji6/molanyinyueyuan"
+      },
+      "known_source_id": "",
+      "contract_checks": {
+        "lx_host_api": true,
+        "inited_event": true,
+        "request_handler": true,
+        "sources_declaration": true,
+        "music_url_action": false,
+        "qualitys_descriptor": true
+      },
+      "contract_type": "incomplete",
+      "dynamic_init_payload": false,
+      "missing_contract_parts": [
+        "music_url_action"
+      ],
+      "warnings": [],
+      "review_reasons": [
+        "encoded_payload_decode",
+        "aliased_lx_api_destructuring"
+      ],
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "encoded_payload_decode",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false,
+      "status": "REVIEW_REQUIRED"
     }
   ],
   "non_source_files": [
@@ -525,9 +676,9 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/index.js",
+      "repository": "Miaoyww/nons-adapter-lxmusic",
+      "path": "src/index.js",
+      "source_url": "https://raw.githubusercontent.com/Miaoyww/nons-adapter-lxmusic/main/src/index.js",
       "metadata": {
         "name": "",
         "description": "",
@@ -558,9 +709,75 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "publish/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/publish/index.js",
+      "repository": "joysuff/lx-music-dl",
+      "path": "src/index.js",
+      "source_url": "https://raw.githubusercontent.com/joysuff/lx-music-dl/main/src/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "joysuff/lx-music-dl",
+      "path": "src/lyric/index.js",
+      "source_url": "https://raw.githubusercontent.com/joysuff/lx-music-dl/main/src/lyric/index.js",
+      "metadata": {
+        "name": "",
+        "description": "",
+        "version": "",
+        "author": "",
+        "homepage": ""
+      },
+      "contract_checks": {
+        "lx_host_api": false,
+        "inited_event": false,
+        "request_handler": false,
+        "sources_declaration": false,
+        "music_url_action": false,
+        "qualitys_descriptor": false
+      },
+      "missing_contract_parts": [
+        "lx_host_api",
+        "inited_event",
+        "request_handler",
+        "sources_declaration",
+        "music_url_action"
+      ],
+      "security": {
+        "risk": "no_obvious_static_flags",
+        "findings": [],
+        "static_only": true
+      },
+      "status": "NON_SOURCE"
+    },
+    {
+      "repository": "joysuff/lx-music-dl",
+      "path": "src/pic/index.js",
+      "source_url": "https://raw.githubusercontent.com/joysuff/lx-music-dl/main/src/pic/index.js",
       "metadata": {
         "name": "",
         "description": "",
@@ -596,575 +813,9 @@
       "status": "NON_SOURCE"
     },
     {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "publish/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/publish/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "high",
-        "findings": [
-          {
-            "rule": "node_process_access",
-            "severity": "high"
-          }
-        ],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/config/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/config/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/screens/Home/Views/Download/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/screens/Home/Views/Download/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/theme/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/theme/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/hooks/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/hooks/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/bilibili/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/bilibili/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/git/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/git/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/kg/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/kg/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/kw/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/kw/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/mg/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/mg/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/mg/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/mg/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/qishui/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/qishui/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/tx/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/tx/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/tx/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/tx/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/wy/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/wy/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/musicSdk/wy/utils/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/musicSdk/wy/utils/index.js",
-      "metadata": {
-        "name": "",
-        "description": "",
-        "version": "",
-        "author": "",
-        "homepage": ""
-      },
-      "contract_checks": {
-        "lx_host_api": false,
-        "inited_event": false,
-        "request_handler": false,
-        "sources_declaration": false,
-        "music_url_action": false,
-        "qualitys_descriptor": false
-      },
-      "missing_contract_parts": [
-        "lx_host_api",
-        "inited_event",
-        "request_handler",
-        "sources_declaration",
-        "music_url_action"
-      ],
-      "security": {
-        "risk": "no_obvious_static_flags",
-        "findings": [],
-        "static_only": true
-      },
-      "status": "NON_SOURCE"
-    },
-    {
-      "repository": "wopanyia/LX-Y-Music-IOS",
-      "path": "src/utils/simplify-chinese-main/index.js",
-      "source_url": "https://raw.githubusercontent.com/wopanyia/LX-Y-Music-IOS/ios-adaptation/src/utils/simplify-chinese-main/index.js",
+      "repository": "joysuff/lx-music-dl",
+      "path": "src/search/index.js",
+      "source_url": "https://raw.githubusercontent.com/joysuff/lx-music-dl/main/src/search/index.js",
       "metadata": {
         "name": "",
         "description": "",
@@ -1195,23 +846,23 @@
       "status": "NON_SOURCE"
     }
   ],
-  "raw_candidate_count": 28,
-  "candidate_count": 14,
-  "new_candidate_count": 2,
+  "raw_candidate_count": 31,
+  "candidate_count": 15,
+  "new_candidate_count": 3,
   "known_source_count": 12,
   "duplicate_content_groups": 14,
-  "pending_security_review_count": 10,
-  "pending_playback_test_count": 2,
+  "pending_security_review_count": 14,
+  "pending_playback_test_count": 3,
   "grade_counts": {
-    "A": 28,
+    "A": 31,
     "B": 0,
     "C": 0,
     "D": 0
   },
   "security_counts": {
-    "no_obvious_static_flags": 42,
-    "medium": 13,
-    "high": 4
+    "no_obvious_static_flags": 30,
+    "medium": 17,
+    "high": 3
   },
   "safety": {
     "third_party_code_executed": false,
@@ -1231,7 +882,7 @@
       "path": "allinone/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "仓库音源整合",
       "source_description": "把本仓库可用的多个音源合成一个，装一个就行，不用再装一堆音源逐个试。",
@@ -1279,7 +930,7 @@
       "path": "doubao/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/doubao/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "豆包定制[聚合音源]",
       "source_description": "v11.11接口满编版：溯音酷我128k恢复(10-15实测Range 206可播)，kw 128k五路兜底(溯音酷我/星海后端/酷我官方/长青/念心)满编；探测歌曲池轮换(晴天/海阔天空/稻香)防单曲被风控误判；v11.10双音质分域探测/音质校验/音质优先保持",
@@ -1325,6 +976,53 @@
       "executable": false
     },
     {
+      "id": "github:ryxiang/music-source-hub:lx/cosmos/latest.js",
+      "provider": "GitHub",
+      "repository": "ryxiang/music-source-hub",
+      "branch": "main",
+      "path": "lx/cosmos/latest.js",
+      "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/cosmos/latest.js",
+      "repository_url": "https://github.com/ryxiang/music-source-hub",
+      "stars": 0,
+      "repository_description": "洛雪 LX 音源聚合：六源合一/墨澜/拾光/宇宙/野花/野草，每日自动同步上游",
+      "source_name": "宇宙音源",
+      "source_description": "超级无敌究极至尊拼好源！交流群：1064805856。",
+      "source_version": "1.0.3",
+      "source_author": "Toskysun",
+      "source_homepage": "",
+      "grade": "A",
+      "structural_score": 12,
+      "grade_reasons": [
+        "signal:metadata_name",
+        "signal:lx_global",
+        "signal:inited_event",
+        "signal:request_api",
+        "signal:music_api",
+        "signal:source_metadata"
+      ],
+      "contract_type": "static_complete",
+      "dynamic_init_payload": false,
+      "known_source_id": "",
+      "review_status": "pending_manual_review",
+      "security": {
+        "risk": "medium",
+        "findings": [
+          {
+            "rule": "encoded_payload_decode",
+            "severity": "medium"
+          }
+        ],
+        "static_only": true
+      },
+      "content_sha256": "6361ffca64b5b427007f65069e62720820337cd5aa250d9906b8ea1cc100154e",
+      "duplicate_count": 0,
+      "duplicate_locations": [],
+      "manual_security_review": false,
+      "manual_playback_test": false,
+      "mainland_china_test": false,
+      "executable": false
+    },
+    {
       "id": "github:pdone/lx-music-source:huibq/latest.js",
       "provider": "GitHub",
       "repository": "pdone/lx-music-source",
@@ -1332,7 +1030,7 @@
       "path": "huibq/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huibq/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "Huibq_lxmusic源",
       "source_description": "Github搜索“洛雪音乐音源”，禁止批量下载！",
@@ -1381,7 +1079,7 @@
       "path": "qdy/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qdy/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "全豆要[聚合音源]",
       "source_description": "迭代9.7版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退",
@@ -1430,7 +1128,7 @@
       "path": "huanyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "幻音音源",
       "source_description": "",
@@ -1479,7 +1177,7 @@
       "path": "site/src/xinghai/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/xinghai/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "星海音乐源",
       "source_description": "GDAPI | 聚合 | ChKSz API | 全平台支持 24bit FLAC；QQ 音源部分时段不可用（会尽量维持）｜建议与反馈：https://yy.kxwa.top/survey.php?k=192ee708d4721bc9077f8f1738296c1b",
@@ -1507,12 +1205,17 @@
         "static_only": true
       },
       "content_sha256": "32354bd9c539e15c96cf3c3bbeff862ea446b17097eb40730ed0a14b3f400cee",
-      "duplicate_count": 1,
+      "duplicate_count": 2,
       "duplicate_locations": [
         {
           "repository": "pdone/lx-music-source",
           "path": "xinghai/latest.js",
           "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js"
+        },
+        {
+          "repository": "ryxiang/music-source-hub",
+          "path": "lx/xinghai/latest.js",
+          "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/xinghai/latest.js"
         }
       ],
       "manual_security_review": false,
@@ -1528,7 +1231,7 @@
       "path": "site/src/xinglan/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/xinglan/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "星澜聚合音源 (StellarWave)",
       "source_description": "星澜 v4.0.2 与墨澜 v2.3.6 融合版：落月 QQ 主线路 + 云记（海堂）/HYWmusic/星海/念心等备用后端，支持母带/全景声/汽水音乐",
@@ -1582,7 +1285,7 @@
       "path": "jiexiang/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/jiexiang/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "杰翔聚合音源",
       "source_description": "全平台支持flac，wy，qq，kg支持母带；kw 仅保留官方后端，且最高 320k mp3（官方无损档文件坏帧）；kg 无损档同样锁 320k mp3；2.4.4 起 kw/wy 直链自动走 https 并带后端熔断，弱网更稳",
@@ -1631,7 +1334,7 @@
       "path": "site/src/suyin/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/suyin/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "溯音音源",
       "source_description": "集成QQ、网易、酷我、咪咕音乐平台 ，QQ群1078955749",
@@ -1680,7 +1383,7 @@
       "path": "qingliang/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "轻量音源（四平台多源并行）",
       "source_description": "QQ/网易/酷狗/酷我多线路并发取链，谁先通过音频头校验用谁；含超时取消与冷却。",
@@ -1734,7 +1437,7 @@
       "path": "changqing/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "长青SVIP音源",
       "source_description": "音源更新，关注微信公众号: 元力菌",
@@ -1788,7 +1491,7 @@
       "path": "feichangdao/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/feichangdao/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "非常刀",
       "source_description": "聚合音源，进群链接 https://t.me/gydjlfk",
@@ -1816,12 +1519,17 @@
         "static_only": true
       },
       "content_sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
-      "duplicate_count": 1,
+      "duplicate_count": 2,
       "duplicate_locations": [
         {
           "repository": "pdone/lx-music-source",
           "path": "site/src/feichangdao/latest.js",
           "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/site/src/feichangdao/latest.js"
+        },
+        {
+          "repository": "ryxiang/music-source-hub",
+          "path": "lx/feichangdao/latest.js",
+          "source_url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/feichangdao/latest.js"
         }
       ],
       "manual_security_review": false,
@@ -1837,7 +1545,7 @@
       "path": "helloworld/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/helloworld/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
       "source_description": "每天都要开心哦,无论如何...",
@@ -1886,7 +1594,7 @@
       "path": "hyw/latest.js",
       "source_url": "https://raw.githubusercontent.com/pdone/lx-music-source/main/hyw/latest.js",
       "repository_url": "https://github.com/pdone/lx-music-source",
-      "stars": 14028,
+      "stars": 14104,
       "repository_description": "洛雪音乐源",
       "source_name": "HYWmusic_公益版",
       "source_description": "qq群：1094095648；965503129",
