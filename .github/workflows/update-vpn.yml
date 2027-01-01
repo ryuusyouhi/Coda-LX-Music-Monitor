@@ -1,0 +1,68 @@
+name: VPN public catalog (staging)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 20 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: vpn-catalog
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch && vars.VPN_DAILY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Restore private checkpoint on default branch
+        if: github.ref_name == github.event.repository.default_branch && vars.VPN_PRIVATE_STAGE == 'enabled'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.VPN_STAGE_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.VPN_STAGE_SECRET }}
+          AWS_DEFAULT_REGION: auto
+          ENDPOINT: ${{ vars.VPN_STAGE_ENDPOINT }}
+          BUCKET: ${{ vars.VPN_STAGE_BUCKET }}
+        run: |
+          set -euo pipefail
+          [[ "$ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com$ ]]
+          mkdir -p .wrangler
+          key=$(aws --endpoint-url "$ENDPOINT" s3api list-objects-v2 --bucket "$BUCKET" --prefix vpn/ --query 'Contents[].Key' --output text | tr '\t' '\n' | sort | tail -1)
+          if [[ "$key" != "None" && -n "$key" ]]; then
+            [[ "$key" =~ ^vpn/[0-9]+\.sqlite$ ]]
+            aws --endpoint-url "$ENDPOINT" s3 cp "s3://$BUCKET/$key" .wrangler/vpn-stage.sqlite --only-show-errors
+            python -c "import sqlite3; assert sqlite3.connect('file:.wrangler/vpn-stage.sqlite?mode=ro',uri=True).execute('pragma integrity_check').fetchone()==('ok',)"
+          fi
+      - name: Isolated collection without D1 credentials
+        shell: bash
+        run: |
+          python tests/vpn_catalog_test.py
+          python -u scripts/update_vpn.py > /dev/null
+          python scripts/vpn_sync.py
+          python - <<'PY'
+          import json,collections
+          r=json.load(open('.wrangler/vpn-report.json'))
+          out={k:r[k] for k in ('checked','ok','channels','pending','delta','rates_as_of','classes','queue','allocation','automatic_services','automatic_benefits','requests','day_requests','bodies')}
+          out['failures']=dict(collections.Counter(r['errors'].values()))
+          print(out)
+          json.dump(out,open('vpn-report.json','w'))
+          PY
+      - name: Save immutable private checkpoint
+        if: github.ref_name == github.event.repository.default_branch && vars.VPN_PRIVATE_STAGE == 'enabled'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.VPN_STAGE_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.VPN_STAGE_SECRET }}
+          AWS_DEFAULT_REGION: auto
+          ENDPOINT: ${{ vars.VPN_STAGE_ENDPOINT }}
+          BUCKET: ${{ vars.VPN_STAGE_BUCKET }}
+        run: |
+          [[ "$ENDPOINT" =~ ^https://[a-f0-9]{32}\.r2\.cloudflarestorage\.com$ ]]
+          aws --endpoint-url "$ENDPOINT" s3 cp .wrangler/vpn-stage.sqlite "s3://$BUCKET/vpn/$(date +%s).sqlite" --only-show-errors
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vpn-report
+          path: vpn-report.json
+          retention-days: 30

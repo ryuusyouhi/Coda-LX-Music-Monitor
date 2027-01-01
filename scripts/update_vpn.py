@@ -1,0 +1,383 @@
+"""Public text only. Writes a local D1 SQLite file while Wrangler is stopped, or a disposable staging DB."""
+import argparse, hashlib, json, re, sqlite3, socket
+from datetime import datetime, timezone
+from pathlib import Path
+from html import unescape
+from urllib.parse import urljoin, urlsplit
+from movie_http import Client, Reply
+import vpn_pipeline as pipeline
+import vpn_jobs as jobs
+from public_report import safe
+from vpn_discovery import public_link, signals, structured
+
+ROOT = Path(__file__).resolve().parents[1]
+CAT = json.loads((ROOT/'scripts/vpn_verified.json').read_text(encoding='utf8'))
+FEEDS = {
+    'https://github.com/topics/vpn': 'community',
+    'https://protonvpn.com/blog/feed': 'rss',
+    'https://mullvad.net/en/blog/feed/atom': 'rss',
+    'https://www.justmysocks.net/members/announcements': 'announcement',
+    'https://www.reddit.com/r/VPN/new.rss': 'community',
+}
+def now():
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+def pack(x):
+    return json.dumps(x,ensure_ascii=False,sort_keys=True)
+
+def save(db, table, row, keys):
+    columns = list(row)
+    updates = ','.join(f'{c}=excluded.{c}' for c in columns if c not in keys and c!='first_seen')
+    db.execute(f"INSERT INTO vpn_{table}({','.join(columns)}) VALUES({','.join('?'*len(columns))}) ON CONFLICT({','.join(keys)}) DO UPDATE SET {updates}",list(row.values()))
+
+def snapshot(db, table, row):
+    save(db,table,row,['id'])
+    data = dict(db.execute('select * from vpn_'+table+' where id=?',(row['id'],)).fetchone())
+    stamp=data.pop('checked_at')
+    for key in ('fx_date','fx_source','cny'):
+        data.pop(key,None)
+    prev=db.execute('select snapshot from vpn_history where kind=? and entity=? order by seq desc limit 1',(table,row['id'])).fetchone()
+    old=json.loads(prev[0]) if prev else {}
+    for key in ('fx_date','fx_source','cny'):
+        old.pop(key,None)
+    if old!=data:
+        db.execute('INSERT INTO vpn_history(service_id,kind,entity,snapshot,recorded_at) VALUES(?,?,?,?,?)',
+                   (data['service_id'],table,row['id'],pack(data),stamp))
+
+def plan(db,sid,p,stamp):
+    fx=CAT['fx']
+    rate=fx.get(p.get('currency'))
+    row=dict(p,service_id=sid,checked_at=stamp,id=sid+':'+p['cycle']+':'+p['name'],
+             cny=round(rate*p['amount'],2) if rate else None,fx_date=fx['date'] if rate else None,
+             fx_source=fx['url'] if rate else None)
+    live=pipeline.rate(db,p.get('currency'))
+    if live:
+        row.update(cny=round(live['cny']*p['amount'],2),fx_date=live['day'],fx_source=live['source'])
+    elif p.get('currency')=='CNY':
+        row.update(cny=p['amount'])
+    snapshot(db,'plans',row)
+
+def seed(db):
+    pipeline.prepare(db)
+    stamp=CAT['verified']
+    for lead in CAT.get('leads',[]):
+        db.execute("""insert or ignore into vpn_leads(url,origin,kind,first_seen,last_seen,signals)
+                   values(?,?,?,?,?,?)""",(lead['url'],'public_search','community',stamp,stamp,pack(lead['signals'])))
+    for s in CAT['services']:
+        aliases=[s['home'],*s.get('domains',[])]
+        existing=db.execute('select id,official_url from vpn_services').fetchall()
+        sid=next((r[0] for r in existing if r[1].rstrip('/') in [v.rstrip('/') for v in aliases]),s['id'])
+        old=db.execute('select modified from vpn_profiles where service_id=?',(sid,)).fetchone()
+        if old and old[0]>=stamp:
+            continue
+        db.execute("""insert or ignore into vpn_services(id,name,service_type,official_url,status,confidence,
+                   evidence_source,checked_at,longevity_evidence) values(?,?,?,?,?,?,?,?,?)""",
+                   (sid,s['name'],s.get('type','vpn'),s['home'],'official','official',
+                    next(iter(s['evidence'])),stamp,s.get('launch')))
+        if old:
+            db.execute("update vpn_services set checked_at=?,longevity_evidence=coalesce(longevity_evidence,?) where id=?",
+                       (stamp,s.get('launch'),sid))
+        save(db,'profiles',dict(service_id=sid,english_name=s.get('english_name',s['name']),
+            domains=pack(aliases),started=s.get('started'),first_seen=stamp,modified=stamp,
+            free_plan=1 if s.get('offers') else None,has_app=s.get('app'),app_url=s.get('app_url'),
+            protocols=pack(s.get('protocols',[])),formats=pack(s.get('formats',[])),platforms=pack(s.get('platforms',[]))),['service_id'])
+        for url,summary in s['evidence'].items():
+            save(db,'evidence',dict(service_id=sid,url=url,kind='official',summary=summary,
+                 confidence='official',checked_at=stamp),['service_id','url'])
+        for client,mode,note,url in s.get('compat',[]):
+            save(db,'compat',dict(service_id=sid,client=client,mode=mode,instructions=note,source=url,
+                checked_at=stamp),['service_id','client'])
+        for p in s['plans']:
+            plan(db,sid,p,stamp)
+        for x in s.get('offers',[]):
+            snapshot(db,'benefits',dict(x,id=sid+':'+x['title'],service_id=sid,first_seen=stamp,
+                checked_at=stamp,requires_payment=0,campaign_url=x['source'],status='active'))
+
+def restore_review(db):
+    """Replay only previously reviewed facts on cold start, never advance verification dates."""
+    manifest=json.loads((ROOT/'scripts/vpn_reviewed.json').read_text())
+    for rule in pipeline.RULES.values():
+        stamp=manifest.get(hashlib.sha256(pack(rule).encode()).hexdigest())
+        if not stamp or db.execute('select 1 from vpn_services where id=? and checked_at>?',
+                                   (rule['id'],stamp)).fetchone():
+            continue
+        if not db.execute('select 1 from vpn_evidence where url=? and checked_at>=?',(rule['url'],stamp)).fetchone():
+            pipeline.publish(db,rule,stamp,plan,snapshot,save)
+
+def expire(db,stamp):
+    for r in db.execute("SELECT * FROM vpn_benefits WHERE archived_at IS NULL AND julianday(expires_at)<=julianday(?)",(stamp,)).fetchall():
+        snapshot(db,'benefits',dict(dict(r),status='expired',archived_at=stamp,checked_at=stamp))
+
+def links(body,url,kind):
+    if kind=='github':
+        raw=[x['html_url'] for x in json.loads(body)['items']]
+    else:
+        raw=re.findall(r'''(?i)(?:href=["']|<link>)([^"' <>\s]+)''',body)
+    for value in raw[:1000]:
+        link=public_link(url,value)
+        if link and link!=url and (kind in ('github','rss') or
+                (kind=='directory' and urlsplit(link).hostname!=urlsplit(url).hostname and urlsplit(link).path in ('','/')) or
+                re.search(r'(?i)vpn|trial|coupon|offer|promo|pricing|free|plans|clash|mihomo|机场|优惠|赠送',urlsplit(link).path if urlsplit(link).hostname==urlsplit(url).hostname else link)):
+            yield link
+
+def extract(db,sid,url,text,stamp):
+    # Strict positive matches only. Changes without a supported template stay pending.
+    changes=0
+    for r in db.execute("SELECT * FROM vpn_plans WHERE service_id=? AND source=? AND cycle='month'",(sid,url)).fetchall():
+        match=re.search(re.escape(r['name'])+r'\s*\$([\d.]{1,7})/mo\s*Order Now\s*([0-9]{1,5})(GB|TB)/mo',text,re.I)
+        if match and r['currency']=='USD':
+            amount=float(match[1])
+            gb=int(match[2])*(1000 if match[3].upper()=='TB' else 1)
+            if amount>0 and gb>0 and (amount,gb)!=(r['amount'],r['traffic_gb']):
+                plan(db,sid,dict(dict(r),amount=amount,traffic_gb=gb,speed=None,devices=None),stamp)
+                changes+=1
+        rules = {
+            ('mullvad','Mullvad VPN'): r'1 month\s*€\s*(\d{1,3}(?:\.\d{1,2})?)\s*per month',
+            ('tunnelbear','Unlimited'): r'\$(\d{1,3}(?:\.\d{1,2})?) billed every month',
+            ('windscribe','Pro'): r'Pro: \$(\d{1,3}(?:\.\d{1,2})?)/month',
+        }
+        rule=rules.get((sid,r['name']))
+        values=set(re.findall(rule,text,re.I)) if rule else set()
+        if len(values)==1:
+            amount=float(values.pop())
+            if amount>0 and amount!=r['amount']:
+                plan(db,sid,dict(dict(r),amount=amount),stamp)
+                changes+=1
+    for row in db.execute('select * from vpn_benefits where source=? and service_id=? and archived_at is null',(url,sid)).fetchall():
+        patterns={
+            ('windscribe','邀请奖励'):r'Give (\d+) GB, get \1 GB for every friend who signs up',
+            ('tunnelbear','长期免费套餐'):r'free TunnelBear accounts allow you to have access to (\d+)\s*GB of data per month'
+        }
+        pattern=patterns.get((sid,row['category']))
+        found=re.search(pattern,text,re.I) if pattern else None
+        if found and 0<int(found[1])<=1000:
+            quota=found[1]+' GB'
+            if quota!=row['quota']:
+                snapshot(db,'benefits',dict(dict(row),quota=quota,checked_at=stamp))
+                if sid=='tunnelbear':
+                    for free in db.execute("select * from vpn_plans where service_id=? and cycle='free'",(sid,)).fetchall():
+                        plan(db,sid,dict(dict(free),traffic_gb=int(found[1])),stamp)
+                changes+=1
+    if sid=='just-my-socks' and 'Clash-support-added' in url and re.search(
+            r'import your service directly into Mihomo-based applications such as Clash Verge',text,re.I):
+        db.execute("update vpn_compat set checked_at=? where service_id=? and source=? and mode='direct'",(stamp,sid,url))
+    if changes:
+        db.execute('update vpn_services set checked_at=? where id=?',(stamp,sid))
+    return changes
+
+def scan(db,documents=None):
+    tables=['services','plans','benefits','history','leads']
+    def counts():
+        return {t:db.execute('select count(*) from vpn_'+t).fetchone()[0] for t in tables}
+    before=counts()
+    stamp=now()
+    report={'checked':0,'ok':0,'errors':{},'leads':0,'unchanged':0,'updates':0}
+    report.update(published={},channels={},rejected={},mode='reviewed_text' if documents is not None else 'direct')
+    initial=db.execute("select count(*) from vpn_leads").fetchone()[0]
+    spent=db.execute("""select coalesce(sum(json_extract(report,'$.requests')),0) from vpn_runs
+        where substr(started,1,10)=? and json_valid(report)""",(stamp[:10],)).fetchone()[0]
+    client=Client(budget=max(0,80-spent),timeout=6,cap=2*1024*1024,retries=1)
+    sources={r[0]:(r[1],'website') for r in db.execute('select official_url,id from vpn_services where archived_at is null')}
+    sources.update({r[0]:(r[1],'official') for r in db.execute('select url,service_id from vpn_evidence')})
+    sources.update({url:(None,k) for url,k in FEEDS.items()})
+    # Only follow same-site leads of known publishers. Community links never become trusted.
+    hosts={urlsplit(domain).hostname:profile['service_id'] for profile in db.execute('select * from vpn_profiles')
+           for domain in json.loads(profile['domains'])}
+    for row in db.execute("""select l.url from vpn_leads l left join vpn_sources s on s.url=l.url
+                           where l.kind in ('website','official','related') order by s.last_attempt limit 30"""):
+        url=row[0]
+        owner=hosts.get(urlsplit(url).hostname)
+        if owner and public_link(url,url) and url not in sources:
+            sources[url]=(owner,'related')
+        if len(sources)>=35:
+            break
+    for u,entry in pipeline.queue(db,stamp).items():
+        if entry[1]!='candidate' or u not in sources:
+            sources[u]=entry
+    if documents is not None:
+        sources={u:sources.get(u,(None,'fx')) for u in documents if u in sources or u.startswith('https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/')}
+    def priority(url):
+        row=db.execute('select last_attempt from vpn_sources where url=?',(url,)).fetchone()
+        return (0 if sources[url][1] in ('fx','homepage') else 1,row[0] if row else '1970-01-01',
+                sources[url][1] in ('candidate','related'))
+    report['classes']=jobs.prepare(db)
+    ordered={u:sources[u] for u in sorted(sources,key=priority)}
+    stream=ordered if documents is not None else jobs.schedule(db,ordered,stamp,client,report)
+    report['automatic_services']=0
+    report['automatic_benefits']=0
+    for url in stream:
+        sources=ordered
+        sid,kind=sources[url]
+        if documents is None and client.used>=client.budget:
+            report['budget_exhausted']=True
+            break
+        prior=db.execute('select * from vpn_sources where url=?',(url,)).fetchone()
+        if documents is None and prior and prior['last_attempt'][:10]==stamp[:10]:
+            continue
+        report['checked']+=1
+        error=None
+        digest=prior['digest'] if prior else None
+        info={}
+        try:
+            job=db.execute('select * from vpn_jobs where url=?',(url,)).fetchone()
+            client.conditional_url=url
+            client.validators={'If-None-Match':job['etag'],'If-Modified-Since':job['modified']} if job else {}
+            res=client.get(url) if documents is None else Reply(url,documents[url],{'imported':True})
+            info=res.info
+            if info.get('http')==304 and digest and res.url==url and job and not job['reason']:
+                report['unchanged']+=1
+                info.update(etag=job['etag'],modified=job['modified'])
+            elif info.get('error') or (not info.get('imported') and info.get('http')!=200) or not res.body:
+                error=info.get('error') or str(info.get('http') or 'empty')
+            elif urlsplit(url).hostname!=urlsplit(res.url).hostname or (kind=='publisher' and urlsplit(url).path.rstrip('/')!=urlsplit(res.url).path.rstrip('/')):
+                error='redirect_host_changed'
+            else:
+                with db:
+                    clean=re.sub(r'(?is)<(script|style)\b.*?</\1>',' ',res.body)
+                    text=re.sub(r'\s+',' ',unescape(re.sub('<[^>]*>',' ',clean)))
+                    new=hashlib.sha256(res.body.encode()).hexdigest()
+                    report['channels'][kind]=report['channels'].get(kind,0)+1
+                    if kind=='fx':
+                        report['fx']=pipeline.fx(db,url,res.body,stamp)
+                    rule=pipeline.RULES.get(url)
+                    if kind=='candidate' or (kind=='official' and sid and sid.startswith('web-')):
+                        rule=pipeline.candidate(db,url,res.body)
+                    if not rule and kind in ('official','candidate','related'):
+                        rule=pipeline.official_offer(db,url,res.body)
+                    if kind=='candidate' and not rule:
+                        report['rejected'][url]='insufficient first-party evidence'
+                    if rule:
+                        corroboration=rule.get('corroboration')
+                        if corroboration:
+                            ok=db.execute("select last_success from vpn_sources where url=?",(corroboration,)).fetchone()
+                            if not ok or not ok[0] or ok[0][:10]!=stamp[:10]:
+                                raise ValueError('homepage not verified')
+                        if pipeline.validate(rule,text):
+                            was=counts()
+                            sid=pipeline.publish(db,rule,stamp,plan,snapshot,save)
+                            if documents is None and url not in pipeline.RULES:
+                                after=counts()
+                                for metric in ('services','benefits'):
+                                    report['automatic_'+metric]+=after[metric]-was[metric]
+                                if after['services']>was['services']:
+                                    db.execute('insert or ignore into vpn_auto values(?,?,?)',(sid,url,stamp))
+                            report['published'][url]=sid
+                        else:
+                            report['rejected'][url]='required evidence missing'
+                    if kind=='homepage' and 'GLaDOS' not in text:
+                        raise ValueError('brand mismatch')
+                    if digest==new:
+                        report['unchanged']+=1
+                    else:
+                        if kind in ('official','publisher') and sid and db.execute('select 1 from vpn_evidence where service_id=? and url=?',(sid,url)).fetchone():
+                            report['updates']+=extract(db,sid,url,text,stamp)
+                        extracted=signals(text)
+                        targets={target:[] for target in links(clean,url,kind)}
+                        if sid and extracted:
+                            targets[url]=extracted
+                        for target,offer in structured(res.body,url):
+                            targets.setdefault(target,[]).append(offer)
+                        if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url):
+                            for href in re.findall(r"""(?is)<a\b(?=[^>]*rel=["'][^"']*nofollow)[^>]*href=["']([^"']+)""",clean):
+                                home=public_link(url,href)
+                                if home and urlsplit(home).path in ('','/') and urlsplit(home).hostname!='github.com':
+                                    targets.setdefault(home,[])
+                        if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url):
+                            for href in re.findall(r"""(?is)<a\b(?=[^>]*rel=["'][^"']*nofollow)[^>]*href=["']([^"']+)""",clean):
+                                home=public_link(url,href)
+                                if home and urlsplit(home).path in ('','/') and urlsplit(home).hostname!='github.com':
+                                    targets.setdefault(home,[])
+                        if kind=='github':
+                            for item in json.loads(res.body).get('items',[]):
+                                home=public_link(url,item.get('homepage'))
+                                if home:
+                                    targets.setdefault(home,[])
+                                    repo=public_link(url,item.get('html_url'))
+                                    if repo and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',repo):
+                                        pipeline.observe(db,home,repo,'github_home',stamp,'reciprocal evidence required')
+                        for target,hints in targets.items():
+                            if target==url and sid:
+                                continue
+                            channel='github_home' if kind=='github' and urlsplit(target).hostname!='github.com' else kind
+                            if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url) and urlsplit(target).hostname!='github.com':
+                                channel='github_home'
+                            if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url) and urlsplit(target).hostname!='github.com':
+                                channel='github_home'
+                            pipeline.observe(db,target,url,channel,stamp,'independent evidence required')
+                            db.execute("""insert into vpn_leads(url,origin,kind,first_seen,last_seen,signals) values(?,?,?,?,?,?)
+                                on conflict(url) do update set last_seen=excluded.last_seen,
+                                signals=case when excluded.signals='[]' then vpn_leads.signals else excluded.signals end""",
+                                (target,url,kind,stamp,stamp,pack(hints)))
+                        digest=new
+                    if kind=='github':
+                        from urllib.parse import parse_qs
+                        group='benefit_queries' if parse_qs(urlsplit(url).query)['q'][0] in pipeline.LIB['benefit_queries'] else 'queries'
+                        pos=db.execute("select value from vpn_progress where key=?",(group,)).fetchone()
+                        save(db,'progress',dict(key=group,value=str((int(pos[0]) if pos else 0)+1)),['key'])
+                    report['ok']+=1
+        except Exception as ex:
+            error=str(ex) if str(ex) in ('homepage not verified','brand mismatch','identity conflict') else type(ex).__name__
+        with db:
+            if documents is None:
+                jobs.record(db,url,stamp,error or report['rejected'].get(url),info,url in report['published'])
+            if error or url in report['rejected']:
+                pipeline.observe(db,url,url,kind,stamp,error or report['rejected'][url])
+            if documents is None and kind=='website' and error not in ('non-public DNS','robots','invalid or blocked','budget'):
+                db.execute('insert into vpn_checks(service_id,kind,region,checked_at,success,latency_ms,failure) values(?,?,?,?,?,?,?)',
+                    (sid,kind,'unknown',stamp,int(not error),info.get('ms') if info.get('http') else None,error))
+            save(db,'sources',dict(url=url,digest=digest,last_attempt=stamp if documents is None else (prior['last_attempt'] if prior else '1970-01-01'),
+                last_success=(prior['last_success'] if prior else None) if error else stamp,error=error),['url'])
+        if error:
+            report['errors'][url]=error
+    report['delta']={t:n-before[t] for t,n in counts().items()}
+    report['classes']=jobs.prepare(db)
+    report['queue']=dict(db.execute('select vpn_jobs.status,count(*) from vpn_jobs join vpn_leads using(url) group by vpn_jobs.status'))
+    report['pending']=sum(report['queue'].get(k,0) for k in ('waiting','retry'))
+    report['rates_as_of']=db.execute("select max(day) from vpn_rates").fetchone()[0]
+    report['changes']=[dict(r) for r in db.execute('select kind,entity,service_id from vpn_history where seq>?',(before['history'],))]
+    report['bodies']=sum(report['channels'].values())
+    report['requests']=client.used
+    report['day_requests']=spent+client.used
+    report['leads']=db.execute('select count(*) from vpn_leads').fetchone()[0]-initial
+    with db:
+        db.execute('insert into vpn_runs(started,report) values(?,?)',(stamp,pack(safe(report))))
+    return report
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--local',action='store_true')
+    ap.add_argument('--offline',action='store_true')
+    ap.add_argument('--reviewed-text',type=Path,help='Local evidence replay, never fetched from an arbitrary URL')
+    args=ap.parse_args()
+    if args.local:
+        with socket.socket() as sock:
+            if sock.connect_ex(('127.0.0.1',8788))==0:
+                raise SystemExit('Stop Wrangler before local D1 writes')
+        path,=[p for p in ROOT.glob('.wrangler/v22/v3/d1/*/*.sqlite') if len(p.stem)==64]
+    else:
+        path=ROOT/'.wrangler/vpn-stage.sqlite'
+        path.parent.mkdir(exist_ok=True)
+    db=sqlite3.connect(path)
+    db.row_factory=sqlite3.Row
+    if not args.local:
+        db.executescript((ROOT/'migrations/0010_vpn_services.sql').read_text(encoding='utf8'))
+    db.executescript((ROOT/'migrations/0011_vpn_catalog.sql').read_text(encoding='utf8'))
+    with db:
+        cold=not db.execute("select 1 from vpn_services limit 1").fetchone()
+        seed(db)
+        if cold:
+            restore_review(db)
+        expire(db,now())
+    if not args.offline:
+        docs=json.loads(args.reviewed_text.read_text(encoding='utf-8-sig')) if args.reviewed_text else None
+        report=scan(db,docs)
+        report=safe(report)
+        print(pack(report))
+        for target in ['vpn-report.json','vpn-'+datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')+'.json']:
+            (ROOT/'.wrangler'/target).write_text(pack(report),encoding='utf8')
+    print({t:db.execute('select count(*) from vpn_'+t).fetchone()[0] for t in ['services','benefits','plans','history','evidence','compat','leads']})
+    print(db.execute('pragma integrity_check').fetchone()[0])
+    db.close()
+
+if __name__=='__main__':
+    main()

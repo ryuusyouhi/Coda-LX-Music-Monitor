@@ -1,0 +1,398 @@
+{
+  "channels": {
+    "https://github.com/topics/vpn-service": "github_navigation",
+    "https://github.com/topics/airport": "github_navigation",
+    "https://github.com/topics/vpn-provider": "github_navigation",
+    "https://t.me/s/ProtonVPN": "telegram",
+    "https://www.reddit.com/r/vpncoupons/new.rss": "community",
+    "https://www.techradar.com/vpn/vpn-deals": "deals",
+    "https://windscribe.com/blog/rss/": "rss",
+    "https://www.privacyguides.org/en/vpn/": "directory",
+    "https://windscribe.com/blog/windscribe-promo-codes/": "announcement",
+    "https://www.tunnelbear.com/blog/rss/": "rss"
+  },
+  "benefit_queries": ["机场 注册赠送","VPN free trial","机场 免费试用","VPN referral reward","机场 节日活动","机场 推荐码赠送","VPN 限时免费","机场 新开 免费流量"],
+  "queries": [
+    "机场 月付 5元",
+    "机场 10元 大流量",
+    "机场 不限时 Mihomo",
+    "机场 Shadowrocket OpenWrt",
+    "机场 导航",
+    "机场 优惠码",
+    "VPN provider pricing",
+    "VPN referral"
+  ],
+  "rules": [
+    {
+      "url": "https://windscribe.com/knowledge-base/articles/how-much-does-it-cost-to-use-windscribe",
+      "id": "windscribe",
+      "name": "Windscribe",
+      "home": "https://windscribe.com/",
+      "checks": [
+        "\\$3 minimum",
+        "couple of countries.{0,75}Unlimited Data.{0,45}\\$3 per month"
+      ],
+      "summary": "官方给出两地加不限流量的 3 美元月付组合。",
+      "plans": [
+        {
+          "name": "Build A Plan（两地＋不限流量）",
+          "cycle": "month",
+          "amount": 3,
+          "currency": "USD",
+          "unlimited": 1
+        }
+      ]
+    },
+    {
+      "url": "https://windscribe.com/blog/windscribe-turned-10/",
+      "id": "windscribe",
+      "name": "Windscribe",
+      "home": "https://windscribe.com/",
+      "checks": [
+        "April 20, 2016.{0,160}released a VPN"
+      ],
+      "summary": "官方十周年文章明确给出发布日。",
+      "since": "2016-04-20",
+      "basis": "launch"
+    },
+    {
+      "url": "https://mullvad.net/en/pricing",
+      "id": "mullvad",
+      "name": "Mullvad VPN",
+      "home": "https://mullvad.net/",
+      "checks": [
+        "Why no free plan",
+        "1 month €5 per month"
+      ],
+      "summary": "月付 5 欧元，官方价格页说明未提供免费档。",
+      "free": 0
+    },
+    {
+      "url": "https://mullvad.net/en/help/faq",
+      "id": "mullvad",
+      "name": "Mullvad VPN",
+      "home": "https://mullvad.net/",
+      "checks": [
+        "data volume\\? No\\."
+      ],
+      "summary": "FAQ 明确没有流量总量限制。",
+      "unlimitedPlan": "Mullvad VPN"
+    },
+    {
+      "url": "https://account.protonvpn.com/signup?currency=USD",
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "home": "https://protonvpn.com/",
+      "checks": [
+        "1 month US\\$9\\.99 per month",
+        "VPN Plus plan",
+        "10 devices"
+      ],
+      "summary": "美元定价页单月档，最多 10 台设备，未使用年付折算。",
+      "plans": [
+        {
+          "name": "VPN Plus",
+          "cycle": "month",
+          "amount": 9.99,
+          "currency": "USD",
+          "devices": "10"
+        }
+      ]
+    },
+    {
+      "url": "https://protonvpn.com/free-vpn/download",
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "home": "https://protonvpn.com/",
+      "checks": [
+        "unlimited",
+        "100% free"
+      ],
+      "summary": "免费版不限流量。"
+    },
+    {
+      "url": "https://www.tunnelbear.com/account/checkout",
+      "id": "tunnelbear",
+      "name": "TunnelBear",
+      "home": "https://www.tunnelbear.com/",
+      "checks": [
+        "10\\.99 billed every month",
+        "unlimited data"
+      ],
+      "summary": "官方结账页公开索引显示 Unlimited 单月 10.99 美元。",
+      "plans": [
+        {
+          "name": "Unlimited",
+          "cycle": "month",
+          "amount": 10.99,
+          "currency": "USD",
+          "unlimited": 1
+        }
+      ]
+    },
+    {
+      "url": "https://www.justmysocks.net/members/cart.php",
+      "id": "just-my-socks",
+      "name": "Just My Socks",
+      "home": "https://www.justmysocks.net/",
+      "checks": [
+        "LA 500 \\$5.88/mo.{0,40}500GB/mo"
+      ],
+      "summary": "LA 500 月付 5.88 美元，500 GB。",
+      "type": "airport"
+    },
+    {
+      "url": "https://justmysocks.net/members/index.php?rp=%2Fannouncements%2F1%2FJust-My-Socks---Main-Page.html",
+      "id": "just-my-socks",
+      "name": "Just My Socks",
+      "home": "https://www.justmysocks.net/",
+      "checks": [
+        "Just My Socks - Main Page",
+        "November 25, 2018"
+      ],
+      "summary": "最早找到的官方主页公告，非确切开业日期。",
+      "since": "2018-11-25",
+      "basis": "earliest",
+      "type": "airport"
+    },
+    {
+      "url": "https://www.justmysocks.net/members/index.php?language=english&rp=%2Fannouncements%2F34%2FClash-support-added.html",
+      "id": "just-my-socks",
+      "name": "Just My Socks",
+      "home": "https://www.justmysocks.net/",
+      "checks": [
+        "Mihomo-based applications such as Clash Verge",
+        "YAML"
+      ],
+      "summary": "官方只确认 Mihomo 系列 YAML 导入，未扩展到传统 Clash。",
+      "type": "airport"
+    },
+    {
+      "url": "https://www.cyberghostvpn.com/vpn-free-trial",
+      "id": "cyberghost",
+      "name": "CyberGhost VPN",
+      "home": "https://www.cyberghostvpn.com/",
+      "checks": [
+        "24 hours on Windows and macOS \\(no card needed\\), 7 days on iOS, and 3 days on Android",
+        "mobile requires payment details",
+        "Create an account"
+      ],
+      "summary": "官方按桌面与移动端分别规定试用时长和支付要求。",
+      "app": 1,
+      "platforms": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "offers": [
+        {
+          "title": "桌面试用",
+          "category": "免费试用",
+          "quota": "24 小时",
+          "unit": "Windows / macOS",
+          "conditions": "注册激活，桌面端无需绑卡。",
+          "access": "signup",
+          "requires_card": 0
+        },
+        {
+          "title": "iOS 试用",
+          "category": "免费试用",
+          "quota": "7 天",
+          "unit": "iOS",
+          "conditions": "注册并提供支付方式，须在试用结束前取消以免扣费。",
+          "access": "payment_method",
+          "requires_card": null
+        },
+        {
+          "title": "Android 试用",
+          "category": "免费试用",
+          "quota": "3 天",
+          "unit": "Android",
+          "conditions": "注册并提供支付方式，须在试用结束前取消以免扣费。",
+          "access": "payment_method",
+          "requires_card": null
+        }
+      ]
+    },
+    {
+      "url": "https://support.avira.com/hc/en-us/articles/360000309334-What-are-the-limitations-to-the-free-Avira-VPN-version",
+      "id": "avira",
+      "name": "Avira Phantom VPN",
+      "home": "https://www.avira.com/",
+      "checks": [
+        "500 MB of traffic every month",
+        "registered.{0,100}1 GB per month"
+      ],
+      "summary": "免费版每月 500 MB，邮箱注册后为每月 1 GB。",
+      "free": 1,
+      "plans": [
+        {
+          "name": "Free",
+          "cycle": "free",
+          "amount": 0,
+          "traffic_gb": 0.5,
+          "reset_period": "每月"
+        }
+      ],
+      "offers": [
+        {
+          "title": "邮箱注册增额",
+          "category": "注册赠送",
+          "quota": "1 GB",
+          "unit": "每月总额",
+          "conditions": "未注册每月 500 MB，邮箱注册后翻倍至 1 GB。",
+          "access": "signup"
+        }
+      ]
+    },
+    {
+      "url": "https://www.privadovpn.com/pricing/",
+      "id": "privado",
+      "name": "PrivadoVPN",
+      "home": "https://www.privadovpn.com/",
+      "checks": [
+        "sign up for PrivadoVPN for free and get 10GB of monthly usage"
+      ],
+      "summary": "免费账户每月 10 GB，不属于限时试用。",
+      "free": 1,
+      "plans": [
+        {
+          "name": "Free",
+          "cycle": "free",
+          "amount": 0,
+          "traffic_gb": 10,
+          "reset_period": "每月"
+        }
+      ],
+      "offers": [
+        {
+          "title": "免费账户",
+          "category": "长期免费套餐",
+          "quota": "10 GB",
+          "unit": "每月",
+          "conditions": "需注册免费账户。",
+          "access": "signup"
+        }
+      ]
+    },
+    {
+      "url": "https://hide.me/en/pricing",
+      "id": "hide-me",
+      "name": "hide.me VPN",
+      "home": "https://hide.me/",
+      "checks": [
+        "Billed \\$11.99 monthly",
+        "Free Plan Data Limits Unlimited data & bandwidth Unlimited data",
+        "No credit card required"
+      ],
+      "summary": "月付和免费版均不限流量，免费版限一个连接。",
+      "free": 1,
+      "plans": [
+        {
+          "name": "Premium",
+          "cycle": "month",
+          "amount": 11.99,
+          "currency": "USD",
+          "unlimited": 1,
+          "devices": "10"
+        },
+        {
+          "name": "Free",
+          "cycle": "free",
+          "amount": 0,
+          "unlimited": 1,
+          "devices": "1"
+        }
+      ],
+      "offers": [
+        {
+          "title": "免费套餐",
+          "category": "长期免费套餐",
+          "quota": "不限流量",
+          "unit": "单连接",
+          "conditions": "免费版限一个并发连接。",
+          "access": "free",
+          "requires_card": 0
+        }
+      ]
+    },
+    {
+      "url": "https://www.ivpn.net/blog/ivpn-plan-changes-new-plus-tier-increased-device-limits-additional-privacy-services/",
+      "id": "ivpn",
+      "name": "IVPN",
+      "home": "https://www.ivpn.net/",
+      "checks": [
+        "Standard Plus Pro Suite",
+        "Price / month \\$6 \\$8 \\$10",
+        "5-device limit"
+      ],
+      "summary": "官方费率表按月、按年分别列价，Standard 支持五台设备。",
+      "plans": [
+        {
+          "name": "Standard",
+          "cycle": "month",
+          "amount": 6,
+          "currency": "USD",
+          "devices": "5"
+        },
+        {
+          "name": "Standard",
+          "cycle": "year",
+          "amount": 60,
+          "currency": "USD"
+        },
+        {
+          "name": "Plus",
+          "cycle": "month",
+          "amount": 8,
+          "currency": "USD",
+          "devices": "5"
+        },
+        {
+          "name": "Plus",
+          "cycle": "year",
+          "amount": 80,
+          "currency": "USD"
+        },
+        {
+          "name": "Pro Suite",
+          "cycle": "month",
+          "amount": 10,
+          "currency": "USD",
+          "devices": "10"
+        },
+        {
+          "name": "Pro Suite",
+          "cycle": "year",
+          "amount": 100,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/glados-network/GLaDOS",
+      "id": "glados",
+      "name": "GLaDOS",
+      "home": "https://glados.one/",
+      "checks": [
+        "GLaDOS Website.{0,14}glados.one",
+        "free to students, teachers and educational applications",
+        "For Education"
+      ],
+      "summary": "官方 GitHub 项目指向 glados.one，教育计划需申请，不保证获批。",
+      "type": "airport",
+      "corroboration": "https://glados.one/",
+      "offers": [
+        {
+          "title": "教育计划",
+          "category": "教育福利",
+          "quota": "免费申请",
+          "unit": "教育用途",
+          "conditions": "学生、教师及教育项目适用。注册后查找 For Education 入口，额度与期限未说明。",
+          "access": "education"
+        }
+      ]
+    }
+  ]
+}

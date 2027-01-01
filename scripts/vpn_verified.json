@@ -1,0 +1,317 @@
+{
+  "verified": "2026-12-30T15:34:28Z",
+  "fx": {
+    "date": "2026-12-30",
+    "url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261230.pdf",
+    "EUR": 7.0598,
+    "USD": 6.662074171935453
+  },
+  "leads": [
+    {"url":"https://duyaoss.com/archives/7972/","signals":["V2Paw","社区转载，资料可能过期，缺直接官方套餐证据"]}
+  ],
+  "services": [
+    {
+      "id": "just-my-socks",
+      "name": "Just My Socks",
+      "type": "airport",
+      "home": "https://www.justmysocks.net/",
+      "evidence": {
+        "https://www.justmysocks.net/members/cart.php": "按月销售的 LA 系列，最低档 500GB，每月 5.88 美元，5 台设备。",
+        "https://www.justmysocks.net/members/index.php?language=english&rp=%2Fannouncements%2F34%2FClash-support-added.html": "官方公告说明 Mihomo YAML 订阅及适用客户端。"
+      },
+      "protocols": [
+        "Shadowsocks",
+        "VMess",
+        "VLESS Reality"
+      ],
+      "formats": [
+        "Mihomo / Clash.Meta YAML"
+      ],
+      "compat": [
+        [
+          "Mihomo",
+          "direct",
+          "导入官方 YAML 订阅",
+          "https://www.justmysocks.net/members/index.php?language=english&rp=%2Fannouncements%2F34%2FClash-support-added.html"
+        ],
+        [
+          "Clash Verge",
+          "direct",
+          "使用 Mihomo 内核导入 YAML",
+          "https://www.justmysocks.net/members/index.php?language=english&rp=%2Fannouncements%2F34%2FClash-support-added.html"
+        ]
+      ],
+      "plans": [
+        {
+          "name": "Just My Socks LA 500",
+          "cycle": "month",
+          "amount": 5.88,
+          "currency": "USD",
+          "traffic_gb": 500,
+          "reset_period": "每月",
+          "speed": "2.5 Gbps",
+          "devices": "5",
+          "source": "https://www.justmysocks.net/members/cart.php"
+        },
+        {
+          "name": "Just My Socks LA 1000",
+          "cycle": "month",
+          "amount": 9.88,
+          "currency": "USD",
+          "traffic_gb": 1000,
+          "reset_period": "每月",
+          "speed": "5 Gbps",
+          "devices": "不限",
+          "source": "https://www.justmysocks.net/members/cart.php"
+        },
+        {
+          "name": "Just My Socks LA 5000",
+          "cycle": "month",
+          "amount": 48.99,
+          "currency": "USD",
+          "traffic_gb": 5000,
+          "reset_period": "每月",
+          "speed": "5 Gbps",
+          "devices": "不限",
+          "source": "https://www.justmysocks.net/members/cart.php"
+        },
+        {
+          "name": "Just My Socks LA 10000",
+          "cycle": "month",
+          "amount": 93.99,
+          "currency": "USD",
+          "traffic_gb": 10000,
+          "reset_period": "每月",
+          "speed": "5 Gbps",
+          "devices": "不限",
+          "source": "https://www.justmysocks.net/members/cart.php"
+        }
+      ]
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad VPN",
+      "home": "https://mullvad.net/",
+      "started": "2009-03",
+      "launch": "https://mullvad.net/en/about",
+      "app": 1,
+      "protocols": [
+        "WireGuard"
+      ],
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "evidence": {
+        "https://mullvad.net/en/pricing": "一个月 5 欧元，支持 5 台设备。",
+        "https://mullvad.net/en/about": "官方时间线记载 2009 年 3 月上线。",
+        "https://mullvad.net/en/help/search?q=wireguard": "官方说明 WireGuard 配置文件及桌面应用。"
+      },
+      "compat": [
+        [
+          "WireGuard",
+          "manual",
+          "从账号下载配置文件后配置",
+          "https://mullvad.net/en/help/search?q=wireguard"
+        ]
+      ],
+      "plans": [
+        {
+          "name": "Mullvad VPN",
+          "cycle": "month",
+          "amount": 5,
+          "currency": "EUR",
+          "devices": "5",
+          "source": "https://mullvad.net/en/pricing"
+        }
+      ]
+    },
+    {
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "home": "https://protonvpn.com/",
+      "app": 1,
+      "started": "2017-06-20",
+      "launch": "https://protonvpn.com/blog/free-vpn-service-launch",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "iOS",
+        "Android"
+      ],
+      "protocols": [
+        "WireGuard",
+        "OpenVPN"
+      ],
+      "evidence": {
+        "https://protonvpn.com/free-vpn/download": "免费计划不限流量，一次可连接一台设备；官方提供多平台应用。",
+        "https://protonvpn.com/blog/free-vpn-service-launch": "官方发布于 2017 年 6 月 20 日。",
+        "https://protonvpn.com/support/wireguard-configurations": "第三方 WireGuard 客户端需单独下载配置。"
+      },
+      "plans": [
+        {
+          "name": "Proton Free",
+          "cycle": "free",
+          "amount": 0,
+          "unlimited": 1,
+          "devices": "1",
+          "source": "https://protonvpn.com/free-vpn/download"
+        }
+      ],
+      "offers": [
+        {
+          "category": "长期免费套餐",
+          "title": "Proton Free",
+          "quota": "不限流量",
+          "unit": "免费版",
+          "conditions": "使用免费账户，同时限一台设备。",
+          "source": "https://protonvpn.com/free-vpn/download"
+        }
+      ],
+      "compat": [
+        [
+          "WireGuard",
+          "manual",
+          "生成并下载配置文件",
+          "https://protonvpn.com/support/wireguard-configurations"
+        ]
+      ]
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "home": "https://windscribe.com/",
+      "app": 1,
+      "evidence": {
+        "https://windscribe.com/features/use-for-free": "无邮箱每月 2 GB，确认邮箱后每月 10 GB，邀请注册双方增加 1 GB。",
+        "https://windscribe.com/knowledge-base/articles/getting-started-with-windscribe-on-ios": "自选套餐最低每月 3 美元，可选两地加不限流量；Pro 月付 9 美元或年付 69 美元。付费用户可手动配置 OpenVPN Connect。"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "cycle": "free",
+          "amount": 0,
+          "traffic_gb": 2,
+          "devices": "不限",
+          "reset_period": "每月",
+          "source": "https://windscribe.com/features/use-for-free"
+        },
+        {
+          "name": "Build A Plan（两地＋不限流量）",
+          "cycle": "month",
+          "amount": 3,
+          "currency": "USD",
+          "unlimited": 1,
+          "source": "https://windscribe.com/knowledge-base/articles/getting-started-with-windscribe-on-ios"
+        },
+        {
+          "name": "Pro",
+          "cycle": "month",
+          "amount": 9,
+          "currency": "USD",
+          "unlimited": 1,
+          "source": "https://windscribe.com/knowledge-base/articles/getting-started-with-windscribe-on-ios"
+        },
+        {
+          "name": "Pro",
+          "cycle": "year",
+          "amount": 69,
+          "currency": "USD",
+          "unlimited": 1,
+          "source": "https://windscribe.com/knowledge-base/articles/getting-started-with-windscribe-on-ios"
+        }
+      ],
+      "offers": [
+        {
+          "category": "长期免费套餐",
+          "title": "Free",
+          "quota": "2 GB",
+          "unit": "每月",
+          "conditions": "无需邮箱即可注册免费账户。",
+          "source": "https://windscribe.com/features/use-for-free",
+          "requires_card": 0
+        },
+        {
+          "category": "免费流量活动",
+          "title": "邮箱验证增额",
+          "quota": "10 GB",
+          "unit": "每月总额",
+          "conditions": "确认邮箱后每月总额从 2 GB 提高至 10 GB。",
+          "source": "https://windscribe.com/features/use-for-free",
+          "requires_card": 0
+        },
+        {
+          "category": "邀请奖励",
+          "title": "Refer a Friend",
+          "quota": "1 GB",
+          "unit": "双方每月增额",
+          "conditions": "通过个人邀请入口邀请好友完成注册。",
+          "source": "https://windscribe.com/features/use-for-free",
+          "requires_card": 0
+        }
+      ],
+      "compat": [
+        [
+          "OpenVPN Connect",
+          "manual",
+          "iOS 付费用户导入配置文件",
+          "https://windscribe.com/knowledge-base/articles/getting-started-with-windscribe-on-ios"
+        ]
+      ],
+      "platforms": [
+        "iOS"
+      ],
+      "protocols": [
+        "OpenVPN"
+      ]
+    },
+    {
+      "id": "tunnelbear",
+      "name": "TunnelBear",
+      "home": "https://www.tunnelbear.com/",
+      "evidence": {
+        "https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account": "免费账户每月 2 GB，按注册日重置。",
+        "https://www.tunnelbear.com/welcome-checkout": "Unlimited 月付 10.99 美元或年付 69.99 美元，含官方 App。"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "cycle": "free",
+          "amount": 0,
+          "traffic_gb": 2,
+          "reset_period": "每月注册日",
+          "source": "https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account"
+        },
+        {
+          "name": "Unlimited",
+          "cycle": "month",
+          "amount": 10.99,
+          "currency": "USD",
+          "unlimited": 1,
+          "source": "https://www.tunnelbear.com/welcome-checkout"
+        },
+        {
+          "name": "Unlimited",
+          "cycle": "year",
+          "amount": 69.99,
+          "currency": "USD",
+          "unlimited": 1,
+          "source": "https://www.tunnelbear.com/welcome-checkout"
+        }
+      ],
+      "offers": [
+        {
+          "category": "长期免费套餐",
+          "title": "TunnelBear Free",
+          "quota": "2 GB",
+          "unit": "每月",
+          "conditions": "免费账户，按注册日每月重置。",
+          "source": "https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account"
+        }
+      ],
+      "app": 1
+    }
+  ]
+}
