@@ -1,87 +1,107 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Coda LX 自动音源检测中心</title>
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <header class="top">
-    <div class="brand">
-      <div class="logo">LX</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lumos Hub · 资源中心</title>
+    <link rel="icon" href="/assets/lumos-hub-icon.png" />
+    <link rel="stylesheet" href="/hub.css" />
+  </head>
+  <body>
+    <div id="shade"></div>
+    <aside>
+      <header>
+        <img src="/assets/lumos-hub-icon.png" width="49" alt="" />
+        <div>Lumos Hub<small>统一资源中心</small></div>
+      </header>
+      <button id="music" aria-label="音乐中心" data-icon="5">
+        <span>音乐中心</span></button
+      ><button id="film" aria-label="影视中心" data-icon="6">
+        <span>影视中心</span></button
+      ><button id="ai" aria-label="AI福利中心" data-icon="10">
+        <span>AI 福利中心</span></button
+      ><button id="vpn" aria-label="VPN服务中心" data-icon="10">
+        <span>VPN 服务中心</span></button
+      ><button id="fold" aria-label="折叠导航" data-icon="7">
+        <span>收起导航</span>
+      </button>
+    </aside>
+    <main>
       <div>
-        <h1>Coda LX 自动音源检测中心</h1>
-        <p>自动发现、检测、排序，保留所有音源记录</p>
-      </div>
-    </div>
-    <div class="updated" id="scan-time">正在读取数据时间…</div>
-  </header>
-
-  <nav class="site-nav">
-    <a href="./index.html">可用音源首页</a>
-    <a href="./review.html">人工审核中心</a>
-    <a href="./monitor.html">发现与监测</a>
-  </nav>
-
-  <main>
-    <section class="auto-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">AUTOMATIC AVAILABILITY</span>
-          <h2>自动检测音源</h2>
-          <p>按自动检测结果排序。静态检查通过不代表 Coda 已实际播放，导入前请留意安全提示。</p>
+        <div class="bar">
+          <button id="menu" data-icon="8" aria-label="导航"></button
+          ><span>Lumos Hub　<b id="crumb"></b></span
+          ><button id="look" data-icon="9">外观</button>
         </div>
-        <div class="section-count">
-          <strong id="auto-count">—</strong><span>条音源</span>
+        <section>
+          <canvas aria-hidden="true"></canvas>
+          <div class="eyebrow"></div>
+          <h1></h1>
+          <div id="desc"></div>
+        </section>
+        <nav>
+          <div id="tabs"></div>
+          <div id="tools" hidden>
+            <select id="sort" aria-label="音源排序">
+              <option value="status">可用性优先</option>
+              <option value="latency">延迟从低到高</option></select
+            ><button id="check">重新检测</button>
+          </div>
+          <label class="box" data-icon="10"
+            ><input
+              id="q"
+              type="search"
+              placeholder="搜索当前分类"
+              aria-label="搜索当前分类"
+            /><kbd>/</kbd></label
+          >
+        </nav>
+        <div id="movie-tools">
+          <select id="movie-filter" aria-label="影视状态">
+            <option value="all">全部状态</option>
+            <option value="passed">检测通过</option>
+            <option value="partial">部分可用</option>
+            <option value="failed">检测失败</option>
+            <option value="unknown">待确认</option>
+          </select>
+          <select id="movie-sort" aria-label="影视排序">
+            <option value="state">状态优先</option>
+            <option value="risk">风险从低到高</option>
+            <option value="latency">延迟从低到高</option>
+            <option value="rate">通过率从高到低</option>
+          </select>
+          <select id="movie-platform" aria-label="兼容平台"><option value="all">全部平台</option><option>Windows</option><option>Android</option><option>Android TV</option><option>iOS</option><option>macOS</option><option>Apple TV</option></select>
+          <select id="movie-client" aria-label="播放器"><option value="all">全部播放器</option></select>
         </div>
+        <h2 class="title" aria-live="polite"></h2>
+        <div id="grid" class="grid"></div>
+        <section id="ai-panel" hidden><div id="ai-filters"><input id="ai-q" placeholder="搜索平台、福利或额度" aria-label="搜索AI福利"><select id="ai-cat"><option value="">全部分类</option></select><select id="ai-status"><option value="">全部状态</option></select><select id="ai-region"><option value="">全部地区</option><option value="global">全球</option><option value="region_limited">地区受限</option></select><button id="ai-clear">清除筛选</button></div><div id="ai-cards" class="grid"></div></section>
+        <details>
+          <summary></summary>
+          <div id="risk" class="grid"></div>
+        </details>
+        <footer></footer>
       </div>
-      <div class="auto-summary" id="auto-summary">正在读取检测结果…</div>
-      <div class="refresh-progress" id="refresh-progress" hidden>
-        <progress id="refresh-progress-bar" max="100" value="0"></progress><span id="refresh-progress-label">正在云端检测…</span>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2>外观设置</h2>
+        <button id="close" aria-label="关闭" data-icon="12"></button>
       </div>
-      <section id="auto-cards" class="cards">
-        <div class="loading">正在读取自动检测音源…</div>
-      </section>
-    </section>
-
-    <section class="intro">
-      <div>
-        <span class="eyebrow">VERIFIED SOURCES</span>
-        <h2>已验证可用音源</h2>
-        <p>仅收录接口、安全、Coda 实际导入播放、中国大陆普通网络四项测试全部通过，且内容指纹一致的音源。</p>
+      <div id="swatches"></div>
+      <label>自定义背景<input type="color" id="bg" /></label
+      ><label
+        >动效强度<input
+          type="range"
+          min="0"
+          max="100"
+          id="speed" /><output></output></label
+      ><small id="save">仅保存在当前浏览器</small>
+      <div class="row" style="margin-top: 22px">
+        <button id="reset">恢复默认</button
+        ><button id="done" class="action">完成</button>
       </div>
-      <div class="stats">
-        <div><strong id="available-count">—</strong><span>已验证可用</span></div>
-      </div>
-    </section>
-
-    <div class="notice">
-      <b>收录规则：</b>平台识别或静态扫描通过不代表音源可用。必须完成四阶段人工验证，且上游文件内容与审核时一致，才会显示在这里。
-    </div>
-
-    <section id="available-cards" class="cards">
-      <div class="loading">正在读取已验证音源…</div>
-    </section>
-
-    <section class="identified-section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">PLATFORM IDENTIFIED</span>
-          <h2>已识别平台音源</h2>
-          <p>以下音源已识别出支持的音乐平台，但不代表已经完成安全检查和实际播放测试。</p>
-        </div>
-        <div class="section-count"><strong id="identified-count">—</strong><span>条已识别</span></div>
-      </div>
-      <div id="identified-cards" class="cards">
-        <div class="loading">正在读取已识别音源…</div>
-      </div>
-    </section>
-
-    <footer>私人检测面板 · 请勿公开再分发未经授权的第三方音源脚本。</footer>
-  </main>
-
-  <script src="./home.js"></script>
-</body>
+    </dialog>
+    <script type="module" src="/hub.js"></script>
+  </body>
 </html>

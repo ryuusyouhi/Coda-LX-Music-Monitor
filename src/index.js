@@ -1,3 +1,6 @@
+import { movies } from './movies.js';
+import { aiBenefits } from './ai_benefits.js';
+import { vpnServices } from './vpn.js';
 import { parse } from "acorn";
 
 const PROXY_PREFIX = "https://gh-proxy.org/";
@@ -318,12 +321,14 @@ let refreshInFlight = false;
 let lastRefreshStartedAt = 0;
 const REFRESH_COOLDOWN_MS = 15000;
 
-async function refresh(request, env) {
+async function refresh(request, env, lease) {
   const started = Date.now();
   const encoder = new TextEncoder();
+  let cancelled = false;
   const body = new ReadableStream({
+    cancel() { cancelled = true; },
     start(controller) {
-      const send = value => controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`));
+      const send = value => { if (!cancelled) controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`)); };
       (async () => {
         const progress = { processed_sources: 0, completed_requests: 0, fully_checked_sources: 0, unchecked_sources: 0, request_budget_remaining: MAX_EXTERNAL_SUBREQUESTS, total_sources: 0, percent: 0 };
         try {
@@ -362,10 +367,10 @@ async function refresh(request, env) {
     progress.percent = items.length ? Math.round(progress.fully_checked_sources / items.length * 100) : 100;
     send({ type: "complete", data: { checked_at: now(), duration_ms: Date.now() - started, total: items.length, counts, progress: { ...progress }, items, rules: { playback_confirmed: false, third_party_code_executed: false, security_scan_type: "static_pattern_scan_only" } } });
         } catch (error) {
-          send({ type: "error", error: "REFRESH_FAILED", message: String(error?.message || error), checked_at: now(), progress });
+          send({ type: "error", error: "REFRESH_FAILED", message: "刷新失败，保留上次结果", checked_at: now(), progress });
         } finally {
-          refreshInFlight = false;
-          controller.close();
+          if (refreshInFlight === lease) refreshInFlight = false;
+          if (!cancelled) controller.close();
         }
       })();
     }
@@ -376,12 +381,15 @@ async function refresh(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/movies") return movies(request, env);
+    if (url.pathname === "/api/ai-benefits") return aiBenefits(request, env);
+    if (["/api/vpn-services","/api/vpn-benefits"].includes(url.pathname)) return vpnServices(request, env);
     if (url.pathname === "/api/refresh" && request.method === "GET") {
       const current = Date.now();
-      if (refreshInFlight || current - lastRefreshStartedAt < REFRESH_COOLDOWN_MS) return json({ error: "REFRESH_RATE_LIMITED", message: "刷新正在进行或刚刚完成，请稍后重试。" }, 429);
-      refreshInFlight = true;
+      if ((refreshInFlight && current - lastRefreshStartedAt < 180000) || current - lastRefreshStartedAt < REFRESH_COOLDOWN_MS) return json({ error: "REFRESH_RATE_LIMITED", message: "刷新正在进行或刚刚完成，请稍后重试。" }, 429);
+      refreshInFlight = Symbol();
       lastRefreshStartedAt = current;
-      return refresh(request, env);
+      return refresh(request, env, refreshInFlight);
     }
     if (url.pathname.startsWith("/api/")) return json({ error: "NOT_FOUND" }, 404);
     return env.ASSETS.fetch(request);
