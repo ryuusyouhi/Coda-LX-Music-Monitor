@@ -177,6 +177,7 @@ def scan(db,documents=None):
     spent=db.execute("""select coalesce(sum(json_extract(report,'$.requests')),0) from vpn_runs
         where substr(started,1,10)=? and json_valid(report)""",(stamp[:10],)).fetchone()[0]
     client=Client(budget=max(0,80-spent),timeout=6,cap=2*1024*1024,retries=1)
+    client.public_only=True
     sources={r[0]:(r[1],'website') for r in db.execute('select official_url,id from vpn_services where archived_at is null')}
     sources.update({r[0]:(r[1],'official') for r in db.execute('select url,service_id from vpn_evidence')})
     sources.update({url:(None,k) for url,k in FEEDS.items()})
@@ -353,7 +354,8 @@ def main():
         with socket.socket() as sock:
             if sock.connect_ex(('127.0.0.1',8788))==0:
                 raise SystemExit('Stop Wrangler before local D1 writes')
-        path,=[p for p in ROOT.glob('.wrangler/v22/v3/d1/*/*.sqlite') if len(p.stem)==64]
+        from local_catalog import catalog_path
+        path=catalog_path(ROOT/'.wrangler/v22/v3/d1')
     else:
         path=ROOT/'.wrangler/vpn-stage.sqlite'
         path.parent.mkdir(exist_ok=True)

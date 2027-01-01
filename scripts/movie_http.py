@@ -124,6 +124,9 @@ class Client:
     def one(self, url, mode, info):
         p = urlsplit(canonical(url, media=mode=="media"))
         host = p.hostname
+        if getattr(self,"public_only",False) and any(host==suffix or host.endswith("."+suffix) for suffix in
+                ("cloudflare.com","cloudflarestorage.com","r2.dev","workers.dev","pages.dev")):
+            raise ValueError("policy")
         tls = p.scheme == "https"
         port = 443 if tls else 80
         if self.used >= self.budget or time.monotonic() > self.deadline:
@@ -166,7 +169,7 @@ class Client:
                         req_headers[key]=value
             if mode == "sample_get":
                 req_headers["Range"] = "bytes=0-0"
-            if host == "api.github.com" and mode not in ("media","robots"):
+            if host == "api.github.com" and mode not in ("media","robots") and not getattr(self,"public_only",False):
                 token = (os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN") or "").strip()
                 if token:
                     req_headers["Authorization"] = f"Bearer {token}"

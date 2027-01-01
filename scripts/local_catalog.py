@@ -8,6 +8,20 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = sorted((ROOT / "migrations").glob("*.sql"))
 
 
+def catalog_path(root):
+    found=[]
+    for p in root.glob("*/*.sqlite"):
+        db=sqlite3.connect(p.resolve().as_uri()+"?mode=ro",uri=True)
+        try:
+            if db.execute("select count(*) from sqlite_master where type='table' and name in ('movie_sources','vpn_services','ai_benefits')").fetchone()[0]==3:
+                found.append(p)
+        finally:
+            db.close()
+    if len(found)!=1:
+        raise ValueError("expected exactly one Hub catalog")
+    return found[0]
+
+
 def check(db):
     if db.execute("pragma integrity_check").fetchone()!=("ok",) or db.execute("pragma foreign_key_check").fetchone():
         raise ValueError("database consistency check failed")
