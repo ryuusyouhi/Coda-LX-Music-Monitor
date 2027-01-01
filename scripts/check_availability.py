@@ -218,13 +218,13 @@ def fetch_sample(url):
         return {
             "ok": False,
             "status": None,
-            "reason": f"网络请求失败：{str(exc)[:180]}",
+            "reason": f"网络请求失败：{type(exc).__name__}",
         }
     except Exception as exc:
         return {
             "ok": False,
             "status": None,
-            "reason": f"检测异常：{str(exc)[:180]}",
+            "reason": f"检测异常：{type(exc).__name__}",
         }
 
 
@@ -509,7 +509,7 @@ def main():
 
     for index, source in enumerate(sources, 1):
         old = previous_map.get(source["source_id"], {})
-        print(f"[{index}/{len(sources)}] {source['name']}")
+        print(f"[{index}/{len(sources)}]")
 
         try:
             availability = inspect_source(source, old)
@@ -518,7 +518,7 @@ def main():
                 "status": "unknown",
                 "checked_at": now(),
                 "last_success_at": old.get("last_success_at"),
-                "failure_reason": f"检测程序异常：{str(exc)[:180]}",
+                "failure_reason": f"检测程序异常：{type(exc).__name__}",
                 "failure_code": ["CHECK_ERROR"],
                 "playback_confirmed": False,
             }

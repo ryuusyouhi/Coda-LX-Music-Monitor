@@ -24,7 +24,7 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn("  workflow_dispatch:", text)
             self.assertNotRegex(text, r"(?m)^  (push|pull_request|workflow_run):")
             if "  schedule:" in text:
-                self.assertIn("    if: github.event_name == 'workflow_dispatch'\n", text)
+                self.assertIn("if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.MEDIA_AUTHORIZED == 'true' && vars.PUBLIC_TEST_PLAYLIST != '')", text)
             self.assertIn("contents: read", text)
             self.assertNotRegex(text, r"secrets[.\[]|: write\b|write-all")
             self.assertIn("persist-credentials: false", text)
@@ -34,6 +34,7 @@ class WorkflowTests(unittest.TestCase):
             text = (ROOT / file).read_text(encoding="utf8")
             expected = ["PROBE_URL: " + "$" + "{{ inputs." + field + " }}"]
             if field == "playlist_url":
+                expected[0] = expected[0].replace("playlist_url }}","playlist_url || vars.PUBLIC_TEST_PLAYLIST }}")
                 expected.append("SOURCE_ID: " + "$" + "{{ inputs.source_id }}")
             self.assertEqual([s.strip() for s in text.splitlines() if "$"+"{{" in s], expected)
             self.assertIn("shell: bash\n        env:", text)
