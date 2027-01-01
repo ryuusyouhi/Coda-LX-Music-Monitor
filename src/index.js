@@ -183,7 +183,7 @@ async function fetchComplete(url, budget) {
     return { ok: false, status, too_large: true, reason: "文件超过完整检测上限（2 MB）", latency_ms: Date.now() - started };
   } catch (error) {
     clearTimeout(timeout);
-    return { ok: false, status, reason: error?.name === "AbortError" ? "网络请求超时" : `网络请求失败：${String(error?.message || error).slice(0, 180)}`, latency_ms: Date.now() - started };
+    return { ok: false, status, reason: error?.name === "AbortError" ? "网络请求超时" : "网络请求失败", latency_ms: Date.now() - started };
   }
 }
 
@@ -264,7 +264,7 @@ async function inspectSource(item, old = {}, budget) {
     else if (/^\s*\{\s*"(?:error|message|status)"\s*:/i.test(content)) reasons.push("服务器返回了 JSON 错误信息");
     else {
       try { parse(content, { ecmaVersion: "latest", sourceType: "module", allowHashBang: true }); scriptValid = true; }
-      catch (error) { reasons.push(`JavaScript 语法检查失败：${String(error.message).slice(0, 240)}`); }
+      catch (error) { reasons.push("JavaScript 语法检查失败"); }
     }
     if (!scriptValid) codes.push("INVALID_SCRIPT");
     else { contract = inspectContract(content); security = { ...inspectSecurity(content), static_only: true }; }
@@ -309,7 +309,7 @@ async function runPool(items, worker, onProgress) {
       const index = cursor++;
       if (index >= items.length) return;
       try { results[index] = await worker(items[index], index); }
-      catch (error) { results[index] = { status: "unknown", detection: "network_failed", checked_at: now(), failure_reason: `检测程序异常：${String(error?.message || error).slice(0, 180)}`, failure_code: ["CHECK_ERROR"], playback_confirmed: false }; }
+      catch (error) { results[index] = { status: "unknown", detection: "network_failed", checked_at: now(), failure_reason: "检测程序异常", failure_code: ["CHECK_ERROR"], playback_confirmed: false }; }
       onProgress(index + 1, results.slice(0, index + 1));
     }
   }
