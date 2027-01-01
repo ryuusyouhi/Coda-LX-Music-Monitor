@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coda-lx-music-monitor",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "MOVIES_DB",
+      "database_name": "lumos-hub-movies",
+      "database_id": "REPLACE_AFTER_EXPLICIT_RELEASE_APPROVAL",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
