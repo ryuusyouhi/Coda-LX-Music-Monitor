@@ -1,0 +1,26 @@
+name: Authorized media probe (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      media_url:
+        type: string
+        required: true
+        description: Public media URL explicitly authorized for testing
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe authorized media
+        shell: bash
+        env:
+          PROBE_URL: ${{ inputs.media_url }}
+        run: python scripts/ffmpeg_probe.py --seconds 5 -- "$PROBE_URL"

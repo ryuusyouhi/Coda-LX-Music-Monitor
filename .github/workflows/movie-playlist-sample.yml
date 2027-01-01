@@ -1,0 +1,38 @@
+name: movie-playlist-sample
+on:
+  workflow_dispatch:
+    inputs:
+      playlist_url:
+        description: Public M3U/M3U8 playlist URL
+        required: true
+        type: string
+      source_id:
+        description: Optional local/source identifier
+        required: false
+        type: string
+  schedule:
+    - cron: '30 3 * * *'
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.x'}
+      - name: Probe rotating sample
+        shell: bash
+        env:
+          PROBE_URL: ${{ inputs.playlist_url }}
+          SOURCE_ID: ${{ inputs.source_id }}
+        run: |
+          python scripts/playlist_probe.py --limit 5 --seconds 5 --output playlist-samples.json --source-id="$SOURCE_ID" -- "$PROBE_URL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playlist-samples
+          path: playlist-samples.json
