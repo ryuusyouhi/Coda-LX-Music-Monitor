@@ -100,6 +100,7 @@ def main():
         execute(put("movie_runs", job, ["run_id"]))
         try:
             deadline = time.monotonic() + ({"full": 7200, "daily": 1800, "debug": 1200}[mode])
+            client.deadline = deadline
             total = {}
             report = {}
             batches = 0
@@ -134,6 +135,13 @@ def main():
             report = total or report
             report["exit_reason"] = reason
             report["batches"] = batches
+            # A terminal empty batch can still spend requests. Release any unused
+            # reservation without discarding the previous batch's summary.
+            from movie_store import lit
+            execute("UPDATE movie_runs SET requests=" + str(client.used-used)
+                    + ",finished=" + lit(now())
+                    + ",state=CASE WHEN state='running' THEN 'degraded' ELSE state END"
+                    + " WHERE run_id=" + lit(start) + ";")
             after = state()
             audit = dict(
                 started=start,
@@ -158,7 +166,7 @@ def main():
                 json.dumps(safe(audit), ensure_ascii=False, indent=2), encoding="utf8"
             )
             print(json.dumps(safe(report), sort_keys=True))
-            if not report["passed"] + report["partial"]:
+            if not report.get("passed",0) + report.get("partial",0):
                 raise SystemExit("No valid resources")
         except Exception:
             execute(
