@@ -1,0 +1,123 @@
+{
+  "seeds": [
+    {
+      "name": "IPTV-org",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/README.md",
+      "type": "readme"
+    },
+    {
+      "name": "IPTV-org · legislative",
+      "url": "https://iptv-org.github.io/iptv/categories/legislative.m3u",
+      "type": "playlist",
+      "origin": "https://github.com/iptv-org/iptv"
+    },
+    {
+      "name": "IPTV-org · education",
+      "url": "https://iptv-org.github.io/iptv/categories/education.m3u",
+      "type": "playlist",
+      "origin": "https://github.com/iptv-org/iptv"
+    },
+    {
+      "name": "IPTV-org · science",
+      "url": "https://iptv-org.github.io/iptv/categories/science.m3u",
+      "type": "playlist",
+      "origin": "https://github.com/iptv-org/iptv"
+    },
+    {
+      "name": "Free-TV IPTV",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/README.md",
+      "type": "readme"
+    },
+    {
+      "name": "Blender Studio Films",
+      "url": "https://studio.blender.org/films/",
+      "type": "site"
+    },
+    {
+      "name": "NASA+",
+      "url": "https://plus.nasa.gov/",
+      "type": "site"
+    },
+    {
+      "name": "Big Buck Bunny",
+      "url": "https://peach.blender.org/",
+      "type": "site"
+    },
+    {
+      "name": "Free-TV IPTV",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "type": "playlist"
+    }
+  ],
+  "search": [
+    "free legal IPTV public channels",
+    "public domain movies playlist",
+    "open source TVBox config"
+  ],
+  "trustedHosts": [
+    "studio.blender.org",
+    "plus.nasa.gov",
+    "peach.blender.org",
+    "iptv-org.github.io"
+  ],
+  "repositories": [
+    "Free-TV/IPTV",
+    "freecasthub/public-iptv"
+  ],
+  "confirmedDomains": [],
+  "confirmedHashes": [],
+  "searchTasks": {
+    "single": [
+      "TVBox",
+      "影视仓",
+      "TVBox 单仓",
+      "TVBox 单元仓",
+      "TVBox 配置",
+      "FongMi",
+      "电视盒子 影视源"
+    ],
+    "multi": [
+      "TVBox 多仓",
+      "TVBox 多元仓",
+      "影视仓 多仓",
+      "storeHouse TVBox",
+      "TVBox 多线配置"
+    ],
+    "local": [
+      "TVBox 本地包",
+      "TVBox 本地仓",
+      "TVBox 离线配置",
+      "影视仓 本地包"
+    ],
+    "site": [
+      "影视资源导航",
+      "open movies",
+      "public film archive"
+    ],
+    "live": [
+      "公开直播源",
+      "IPTV M3U",
+      "IPTV 直播源",
+      "M3U8 直播"
+    ]
+  },
+  "discovery": {
+    "perPage": 100,
+    "pages": 2,
+    "repositoriesPerCategory": 3,
+    "filesPerRepository": 8,
+    "mode": "incremental",
+    "weeklyDay": 6,
+    "channels": [
+      "github",
+      "public-pages"
+    ],
+    "externalPlatforms": [
+      "gitee",
+      "gitlab"
+    ]
+  },
+  "publicPages": [],
+  "gitlabProjects": [],
+  "giteeProjects": []
+}

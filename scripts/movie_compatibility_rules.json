@@ -1,0 +1,16 @@
+{
+  "clients": [
+    {"id":"potplayer","name":"PotPlayer","platforms":["Windows"],"formats":["m3u","m3u8","http","https"]},
+    {"id":"vlc","name":"VLC","platforms":["Windows","Android","iOS","macOS","Apple TV"],"formats":["m3u","m3u8","http","https"]},
+    {"id":"tvbox","name":"TVBox","platforms":["Android","Android TV"],"formats":["json","json5","txt"]},
+    {"id":"tvboxpc","name":"TVBoxPC","platforms":["Windows"],"formats":["json","json5","txt"]},
+    {"id":"yingshicang","name":"影视仓","platforms":["Android","Android TV"],"formats":["json","json5","txt"]},
+    {"id":"fongmi","name":"FongMi","platforms":["Android","Android TV"],"formats":["json","json5","txt"]},
+    {"id":"tivimate","name":"TiviMate","platforms":["Android","Android TV"],"formats":["m3u","m3u8"]},
+    {"id":"mpv","name":"MPV","platforms":["Windows","Android","macOS"],"formats":["m3u8","http","https"]},
+    {"id":"iina","name":"IINA","platforms":["macOS"],"formats":["m3u8","http","https"]},
+    {"id":"infuse","name":"Infuse","platforms":["iOS","Apple TV","macOS"],"formats":["m3u8","http","https"]},
+    {"id":"senplayer","name":"SenPlayer","platforms":["iOS","Apple TV"],"formats":["m3u8","http","https"]}
+  ],
+  "status": ["verified","documented","theoretical","plugin_required","incompatible","unknown"]
+}
