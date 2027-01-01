@@ -4,7 +4,7 @@ import json
 import os
 import re
 import shutil
-import subprocess
+from media_limits import bounded
 import time
 from pathlib import Path
 from urllib.parse import urljoin
@@ -122,10 +122,10 @@ def decode(data, seconds):
     result = dict(probe_ok=False, decode_ok=False, audio_stream=False,
                   video_stream=False, resolution=None, first_frame_ms=None,
                   failure_reason="probe failed")
+    deadline = time.monotonic()+35
     def run(name, args):
-        return subprocess.run([binary(name), "-v", "error", "-max_alloc", "67108864", *args],
-                              input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                              timeout=15, env={k:v for k,v in os.environ.items()
+        return bounded([binary(name), "-v", "error", "-max_alloc", "67108864", *args],
+                              data, deadline, env={k:v for k,v in os.environ.items()
                                                if k.upper() in ("SYSTEMROOT","PATH","TEMP","TMP","WINDIR")})
     p = run("ffprobe", ["-of","json","-show_entries","stream=codec_type,width,height", *INPUT])
     if p.returncode:
