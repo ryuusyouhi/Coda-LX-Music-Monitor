@@ -1,6 +1,9 @@
 """Refresh AI benefit metadata from recorded official source URLs.
 No login, registration, redemption, or third-party code execution."""
-import argparse, datetime, json, sqlite3, urllib.request
+import argparse, datetime, json, sqlite3
+from contextlib import closing
+from ai_discovery import Discovery
+from public_report import safe
 
 SEED = [
 ("muse","Muse","Muse","agent","signup","https://muse.ai/","https://muse.ai/business","community_lead"),
@@ -38,19 +41,27 @@ from html import unescape
 from urllib.parse import urlsplit,urljoin
 from movie_http import Client,canonical
 
-def refresh(db,client=None):
+def refresh(db,client=None,hits=()):
     client=client or Client(budget=60,timeout=6,retries=1)
     now=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    con=sqlite3.connect(db)
+    with closing(sqlite3.connect(db)) as con:
+        return _refresh(con,client,now,hits)
+
+
+def _refresh(con,client,now,hits):
     con.row_factory=sqlite3.Row
     con.executescript((Path(__file__).resolve().parents[1]/'migrations/0009_ai_benefits.sql').read_text(encoding='utf8'))
     con.executescript((Path(__file__).resolve().parents[1]/'migrations/0013_ai_history.sql').read_text(encoding='utf8'))
-    stats={}
+    stats={'expired':0,'verified':0}
     for row in con.execute("select * from ai_benefits where archived_at is null and julianday(expires_at)<julianday('now')").fetchall():
         con.execute('insert into ai_history values(?,?,?)',(row['id'],now,json.dumps(dict(row))))
+        stats['expired']+=1
         con.execute("update ai_benefits set archived_at=?,status='expired' where id=?",(now,row['id']))
     con.commit()
-    for ident,name,en,cat,kind,official,rules,status in SEED:
+    discovery=Discovery(con,client,now,SEED)
+    discovery.run(hits)
+    for ident,name,en,cat,kind,official,rules,status in sorted(SEED,key=lambda x:con.execute(
+            "select coalesce(max(day),'') from ai_audit where id=? or id in (select id from ai_benefits where official_url=?)",(x[0],x[5])).fetchone()[0]):
         if client.used>=client.budget:break
         row=con.execute("select * from ai_benefits where id=? or official_url=? order by id=? desc limit 1",(ident,official,ident)).fetchone()
         if row:
@@ -59,10 +70,18 @@ def refresh(db,client=None):
         if con.execute("select 1 from ai_audit where id=? and day=?",(ident,now[:10])).fetchone():continue
         outcome='unconfirmed'
         try:
+            if rules in discovery.seen:
+                continue
+            discovery.seen.add(rules)
+            client.validators={}
             reply=client.get(rules)
             if reply.info.get('http')!=200 or reply.info.get('error') or reply.url.rstrip('/')!=rules.rstrip('/'):
+                discovery.failures[str(reply.info.get('error') or reply.info.get('http') or 'empty')]+=1
                 outcome='unavailable'
             else:
+                discovery.stats['bodies']+=1
+                discovery.source_counts['seed']+=1
+                discovery.extract(rules,reply.body,'seed')
                 html=re.sub(r'(?is)<(script|style)\b.*?</\1>',' ',reply.body)
                 text=' '.join(unescape(re.sub('<[^>]+>',' ',html)).split())
                 for link in re.findall(r"""(?i)href=["']([^"'?# ]+)["']""",html)[:250]:
@@ -74,7 +93,8 @@ def refresh(db,client=None):
                 matches=re.search(r'(?i)\bfree (?:plan|tier)\b|免费套餐',text)
                 if status.startswith('official') and kind=='free_plan' and brand and matches and not re.search(r'(?i)discontinued|no longer available|已下线',text):
                     if row and row['status'] in ('official_free_plan','official_confirmed','pending_review') and not row['quota_value'] and not row['expires_at']:
-                        con.execute('insert into ai_history values(?,?,?)',(ident,now,json.dumps(dict(row))))
+                        if row['status']!='official_free_plan' or row['source_url']!=rules:
+                            con.execute('insert into ai_history values(?,?,?)',(ident,now,json.dumps(dict(row))))
                         con.execute("update ai_benefits set checked_at=?,status='official_free_plan',source_url=?,source_type='official' where id=?",(now,rules,ident))
                         outcome='verified'
                     elif not row:
@@ -86,19 +106,21 @@ def refresh(db,client=None):
             con.execute("""insert into ai_benefits(id,platform_name,display_name,english_name,category,benefit_type,region_scope,official_url,rules_url,description,status,confidence,source_url,source_type,checked_at)
             values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(ident,name,name,en,cat,kind,'unknown',official,rules,'额度和资格以官方规则为准。',st,'medium' if outcome=='verified' else 'low',rules,'community' if st=='community_lead' else 'official',now))
         con.execute('insert into ai_audit values(?,?,?)',(ident,now[:10],outcome))
-        con.commit()
+        discovery.settle()
         stats[outcome]=stats.get(outcome,0)+1
     stats['leads']=con.execute('select count(*) from ai_leads').fetchone()[0]
-    con.close()
-    return stats
+    stats.update(discovery=dict(discovery.stats),types=dict(discovery.types),channels=dict(discovery.source_counts),
+                 failures=dict(discovery.failures),requests=client.used,queue=dict(con.execute('select state,count(*) from ai_queue group by state')))
+    return safe(stats)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--db',required=True)
     parser.add_argument('--report',default='.wrangler/ai-summary.json')
+    parser.add_argument('--index',type=Path,help='Local public search results JSON (title and url only)')
     args=parser.parse_args()
     report=Path(args.report)
     report.parent.mkdir(parents=True,exist_ok=True)
-    result=refresh(args.db)
+    result=refresh(args.db,hits=json.loads(args.index.read_text(encoding="utf8")) if args.index else ())
     report.write_text(json.dumps(result),encoding='utf8')
     print(json.dumps(result))

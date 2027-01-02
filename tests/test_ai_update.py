@@ -32,5 +32,30 @@ class TestUpdate(unittest.TestCase):
             db.close()
 
 
+    def test_unknown_issuer_and_atom(self):
+        from public_discovery import links
+        from contextlib import closing
+        repo='https://github.com/demo/project'
+        home='https://example.org/'
+        feed='<feed><entry><title>Free AI</title><link href="/pricing"/></entry></feed>'
+        self.assertEqual(list(links(home,feed)),[(home+'pricing','Free AI')])
+        class Source(Fake):
+            def get(self,url):
+                self.used+=1
+                body=''
+                if url.startswith('https://api.github.com/'):
+                    body='{"items":[{"homepage":"https://example.org/","html_url":"https://github.com/demo/project","description":"AI API"}]}'
+                elif url==home:
+                    body=('<title>Example AI</title><a href="'+repo+'">project</a> AI API Free plan: 350 tokens per day. No credit card required.'
+                          '<script type="application/ld+json">{"@type":"Organization","url":"https://example.org/","name":"Example AI"}</script>')
+                return Reply(url,body,{'http':200 if body else 404})
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'test.sqlite'
+            result=refresh(path,Source())
+            self.assertEqual(result['discovery']['published'],1)
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(db.execute("select quota_value from ai_benefits where official_url=?",(home,)).fetchone(),('350',))
+
+
 if __name__=='__main__':
     unittest.main()
