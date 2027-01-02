@@ -190,7 +190,7 @@ def import_index(db,index_hits,stamp):
     return report
 
 
-def scan(db,documents=None,restore_state=None,index_hits=()):
+def scan(db,documents=None,restore_state=None,index_hits=(),client=None):
     tables=['services','plans','benefits','history','leads']
     def counts():
         return {t:db.execute('select count(*) from vpn_'+t).fetchone()[0] for t in tables}
@@ -202,7 +202,9 @@ def scan(db,documents=None,restore_state=None,index_hits=()):
     report.update(import_index(db,index_hits,stamp))
     spent=db.execute("""select coalesce(sum(json_extract(report,'$.requests')),0) from vpn_runs
         where substr(started,1,10)=? and json_valid(report)""",(stamp[:10],)).fetchone()[0]
-    client=Client(budget=max(0,80-spent),timeout=6,cap=2*1024*1024,retries=1)
+    limit=max(0,80-spent)
+    client=client or Client(budget=limit,timeout=6,cap=2*1024*1024,retries=1)
+    client.budget=min(client.budget,limit)
     client.public_only=True
     sources={r[0]:(r[1],'website') for r in db.execute('select official_url,id from vpn_services where archived_at is null')}
     sources.update({r[0]:(r[1],'official') for r in db.execute('select url,service_id from vpn_evidence')})
@@ -213,6 +215,8 @@ def scan(db,documents=None,restore_state=None,index_hits=()):
     if documents is not None:
         sources={u:sources.get(u,(None,'fx')) for u in documents if u in sources or u.startswith('https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/')}
     def priority(url):
+        if url in getattr(client,"audit_sources",()):
+            return (-1,"",False)
         row=db.execute('select last_attempt from vpn_sources where url=?',(url,)).fetchone()
         return (0 if sources[url][1] in ('fx','homepage','github','directory') else 1,row[0] if row else '1970-01-01',
                 sources[url][1] in ('candidate','related'))

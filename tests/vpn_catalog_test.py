@@ -155,6 +155,15 @@ class TestVPN(unittest.TestCase):
         self.assertEqual(vpn.pipeline.candidate(self.db,home+'plans',body)['plans'][0]['amount'],6)
         self.assertEqual(list(vpn.links('<a href="/about">Team</a><a href="/plans">Plans</a>',home,'candidate')),[home+'plans'])
 
+        other='https://example.net/'
+        repo='https://github.com/example/project'
+        vpn.pipeline.observe(self.db,other,repo,'github_home',vpn.now())
+        page=body+' Official website <a href="'+repo+'">Project</a>'
+        self.assertIsNone(vpn.pipeline.candidate(self.db,other+'plans',page))
+        vpn.pipeline.observe(self.db,other+'plans',other,'candidate',vpn.now())
+        self.assertIsNone(vpn.pipeline.candidate(self.db,other+'plans',body+' Official website'))
+        self.assertEqual(vpn.pipeline.candidate(self.db,other+'plans',page)['home'],other)
+
     def test_fx_fallback(self):
         body='<Cube><Cube time="2025-01-01"><Cube currency="CNY" rate="7"/><Cube currency="USD" rate="1.1"/></Cube></Cube>'
         vpn.pipeline.fx(self.db,vpn.pipeline.ECB,body,vpn.now())

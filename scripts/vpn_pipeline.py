@@ -217,6 +217,13 @@ def identity_sources(db,url,html):
             (DIRECTORY,home,url)).fetchone()
     repos={r[0] for r in db.execute("select origin from vpn_observations where url=? and channel='github_home'",(url,))
            if re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',r[0])}
+    # A repo lists the homepage. Require a direct pricing link and a backlink
+    # on the same host's pricing page before accepting that repo as evidence.
+    if u.path.rstrip('/') in ('/pricing','/plans'):
+        repos.update(r[0] for r in db.execute("""select a.origin from vpn_observations a
+            join vpn_observations b on b.origin=a.url
+            where a.channel='github_home' and a.url=? and b.url=? and b.channel in ('candidate','official','website')""",
+            ('https://'+u.netloc+'/',url)) if re.fullmatch(r'https://github[.]com/[\w.-]+/[\w.-]+',r[0]))
     backlinks=set(re.findall(r"""(?i)<a\s+[^>]*?href=["'](https://github\.com/[\w.-]+/[\w.-]+)/?["']""",html))
     reciprocal=sorted(repos & backlinks)
     return directory, reciprocal
