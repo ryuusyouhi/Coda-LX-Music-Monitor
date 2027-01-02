@@ -1,0 +1,40 @@
+name: Public discovery acceptance (isolated)
+on:
+  workflow_dispatch:
+    inputs:
+      ai_remaining:
+        description: Unspent UTC daily AI allowance (0-60)
+        type: number
+        default: 0
+      vpn_remaining:
+        description: Unspent UTC daily VPN allowance (0-80)
+        type: number
+        default: 0
+permissions:
+  contents: read
+concurrency:
+  group: vpn-isolated
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/test/vpn-cloud-v3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run collectors against disposable databases
+        env:
+          AI_LEFT: ${{ inputs.ai_remaining }}
+          VPN_LEFT: ${{ inputs.vpn_remaining }}
+        run: |
+          test ! -e .wrangler/discovery-acceptance
+          python3 -B scripts/discovery_acceptance.py --ai-budget "$AI_LEFT" --vpn-budget "$VPN_LEFT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery-counts
+          path: .wrangler/discovery-acceptance/summary.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 5
