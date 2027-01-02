@@ -4,6 +4,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import vpn_stage as stage
 import update_vpn as vpn
@@ -33,6 +34,28 @@ class Stage(unittest.TestCase):
                     [(f'https://host{i}.example.org/',) for i in range(778)])
             vpn.jobs.prepare(db)
         self.key=stage.save(self.store,self.source,'')
+
+    def test_fail_closed(self):
+        empty=stage.Local(self.root/'empty')
+        with self.assertRaises(ValueError):
+            stage.restore(empty,self.root/'new')
+        with patch.dict('os.environ',{'VPN_TEST_BUCKET':'production','VPN_TEST_ENDPOINT':'https://example.org'}):
+            with self.assertRaises(ValueError):
+                stage.TestBucket()
+
+    def test_scan_interrupted(self):
+        def interrupt(client,*args,**kwargs):
+            client.used+=1
+            raise KeyboardInterrupt
+        with closing(connect(self.source)) as db, patch.object(vpn.Client,'one',interrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                vpn.scan(db)
+        stage.save(self.store,self.source,self.key)
+        dest=self.root/'resume'
+        stage.restore(self.store,dest)
+        with closing(connect(dest)) as db:
+            self.assertEqual(db.execute("select json_extract(report,'$.requests') from vpn_runs order by id desc limit 1").fetchone()[0],1)
+            self.assertEqual(db.execute("select count(*) from vpn_leads").fetchone()[0],self.initial+778)
 
     def test_round_trip(self):
         for i in range(2):

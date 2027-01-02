@@ -167,7 +167,7 @@ def extract(db,sid,url,text,stamp):
         db.execute('update vpn_services set checked_at=? where id=?',(stamp,sid))
     return changes
 
-def scan(db,documents=None):
+def scan(db,documents=None,restore_state=None):
     tables=['services','plans','benefits','history','leads']
     def counts():
         return {t:db.execute('select count(*) from vpn_'+t).fetchone()[0] for t in tables}
@@ -351,6 +351,12 @@ def scan(db,documents=None):
     report['bodies']=sum(report['channels'].values())
     report['requests']=client.used
     report['day_requests']=spent+client.used
+    report['failed']=len(report['errors'])
+    report['failed_verifications']=report['attempted']-report['verified']-report['insufficient']
+    report['restore']=restore_state or ('existing' if initial else 'empty')
+    report['integrity']=db.execute('pragma integrity_check').fetchone()[0]=='ok' and not db.execute('pragma foreign_key_check').fetchone()
+    if not report['integrity']:
+        raise ValueError('invalid catalog')
     report['leads']=db.execute('select count(*) from vpn_leads').fetchone()[0]-initial
     with db:
         db.execute('update vpn_runs set report=? where id=?',(pack(safe(report)),run))
@@ -384,8 +390,11 @@ def main():
         expire(db,now())
     if not args.offline:
         docs=json.loads(args.reviewed_text.read_text(encoding='utf-8-sig')) if args.reviewed_text else None
-        report=scan(db,docs)
-        report=safe(report)
+        marker=path.with_suffix('.base')
+        state='local' if args.local else 'cold' if cold else 'resumed'
+        if not args.local and marker.exists():
+            state='private_restore' if marker.read_text() else 'private_bootstrap'
+        report=safe(scan(db,docs,state))
         print(pack(report))
         for target in ['vpn-report.json','vpn-'+datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')+'.json']:
             (ROOT/'.wrangler'/target).write_text(pack(report),encoding='utf8')

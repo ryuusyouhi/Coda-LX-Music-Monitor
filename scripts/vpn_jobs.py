@@ -94,6 +94,10 @@ def schedule(db,sources,stamp,client,report):
     while client.used<limit and any(buckets.values()):
         active=[k for k in WEIGHTS if buckets[k]]
         group=min(active,key=lambda k:usage[k]/WEIGHTS[k])
+        if group=='verify' and usage[group]>=12:
+            for key,priority in buckets[group].items():
+                if priority<0:
+                    buckets[group][key]=0
         url=min(buckets[group],key=buckets[group].get)
         del buckets[group][url]
         host=urlsplit(url).hostname
@@ -101,7 +105,8 @@ def schedule(db,sources,stamp,client,report):
             continue
         before=client.used
         # Unused shares transfer only after competing queues have drained.
-        client.budget=min(limit,before+max(4,targets[group]-usage[group])) if len(active)>1 else limit
+        reserved=sum(max(0,targets[k]-usage[k]) for k in active if k!=group)
+        client.budget=min(limit,max(before+1,limit-reserved))
         report['group']=group
         try:
             yield url
@@ -115,6 +120,7 @@ def schedule(db,sources,stamp,client,report):
         if row and row[0] in ('TimeoutError','SSLCertVerificationError','gaierror','non-public DNS','429'):
             down.add(host)
     report.pop('group',None)
+    report.pop('new_targets',None)
     report['budget_exhausted']=client.used>=limit
     report['deferred_hosts']=len(down)
 
