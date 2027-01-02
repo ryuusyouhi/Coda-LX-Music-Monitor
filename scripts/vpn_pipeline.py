@@ -2,7 +2,8 @@
 import json, re, math
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlsplit, quote
+from urllib.parse import urlsplit
+from public_discovery import github
 from xml.etree import ElementTree
 from vpn_discovery import public_link, structured, signals
 
@@ -56,7 +57,10 @@ def observe(db,url,origin,kind,stamp,error=None,sid=None):
       (url,origin,kind,grade,sid,stamp,stamp,error,retry))
 
 def queue(db,stamp):
-    sources={url:(None,k) for url,k in LIB['channels'].items()}
+    channels=list(LIB['channels'].items())
+    offset=date.fromisoformat(stamp[:10]).toordinal()%len(channels)
+    # Keep the independent directory and both rotating searches ahead of lower yield pages.
+    sources={DIRECTORY:(None,'directory')}
     sources[ECB]=(None,'fx')
     for url,s in RULES.items():
         if s.get('corroboration'):
@@ -66,10 +70,12 @@ def queue(db,stamp):
     pos=int(current[0]) if current else 0
     for group in ('queries','benefit_queries'):
         row=db.execute('select value from vpn_progress where key=?',(group,)).fetchone()
-        i=int(row[0]) if row else pos
+        i=int(row[0]) if row else pos or date.fromisoformat(stamp[:10]).toordinal()%len(LIB[group])
         term=LIB[group][i%len(LIB[group])]
         page=1+(i//len(LIB[group]))%10
-        sources['https://api.github.com/search/repositories?q='+quote(term)+'&per_page=100&page='+str(page)]=(None,'github')
+        sources[github(term,page)]=(None,'github')
+    for url,kind in channels[offset:]+channels[:offset]:
+        sources.setdefault(url,(None,kind))
     for r in db.execute("""select distinct o.url from vpn_observations o left join vpn_sources s on s.url=o.url
       where o.channel in ('directory','github_home','related','github_navigation','rss','telegram','deals','announcement','publisher','website','official','community')
       and o.url<>o.origin and (s.last_attempt is null or (s.last_attempt<? and not exists
@@ -203,6 +209,12 @@ def identity_sources(db,url,html):
     """Community referrals alone cannot authorize publication. Require independent editorial listing
     and matching first-party Product, canonical brand URL, service identity and billing period."""
     directory=db.execute('select 1 from vpn_observations where url=? and origin=?',(url,DIRECTORY)).fetchone()
+    u=urlsplit(url)
+    if not directory and u.path.rstrip('/') in ('/pricing','/plans'):
+        home='https://'+u.netloc+'/'
+        directory=db.execute('''select 1 from vpn_observations a join vpn_observations b on b.origin=a.url
+            where a.origin=? and a.url=? and b.url=? and b.channel in ('candidate','official','website')''',
+            (DIRECTORY,home,url)).fetchone()
     repos={r[0] for r in db.execute("select origin from vpn_observations where url=? and channel='github_home'",(url,))
            if re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',r[0])}
     backlinks=set(re.findall(r"""(?i)<a\s+[^>]*?href=["'](https://github\.com/[\w.-]+/[\w.-]+)/?["']""",html))
@@ -215,7 +227,7 @@ def candidate(db,url,html):
     if public_link(url,url)!=url or (not directory and not reciprocal):
         return
     host=urlsplit(url).hostname
-    if urlsplit(url).path not in ('','/','/pricing','/pricing/'):
+    if urlsplit(url).path not in ('','/','/pricing','/pricing/','/plans','/plans/'):
         return
     plans=list(structured(html,url))
     # An independently listed issuer can establish identity without publishing a price.

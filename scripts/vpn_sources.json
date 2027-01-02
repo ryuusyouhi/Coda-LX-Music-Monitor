@@ -1,5 +1,14 @@
 {
   "channels": {
+    "https://github.com/topics/vpn-comparison": "github_navigation",
+    "https://github.com/topics/vpn-providers": "github_navigation",
+    "https://github.com/topics/airport-guide": "github_navigation",
+    "https://www.reddit.com/r/VPNDeals/new.rss": "community",
+    "https://protonvpn.com/blog/category/news": "announcement",
+    "https://www.ivpn.net/blog/index.xml": "rss",
+    "https://hide.me/en/blog/feed/": "rss",
+    "https://www.top10vpn.com/free-vpn/": "deals",
+
     "https://github.com/topics/vpn-service": "github_navigation",
     "https://github.com/topics/airport": "github_navigation",
     "https://github.com/topics/vpn-provider": "github_navigation",
@@ -11,7 +20,7 @@
     "https://windscribe.com/blog/windscribe-promo-codes/": "announcement",
     "https://www.tunnelbear.com/blog/rss/": "rss"
   },
-  "benefit_queries": ["机场 注册赠送","VPN free trial","机场 免费试用","VPN referral reward","机场 节日活动","机场 推荐码赠送","VPN 限时免费","机场 新开 免费流量"],
+  "benefit_queries": ["机场 注册赠送","VPN free trial","机场 免费试用","VPN referral reward","机场 节日活动","机场 推荐码赠送","VPN 限时免费","机场 新开 免费流量","VPN essai gratuit","VPN prueba gratis","VPN 無料体験","VPN signup bonus","VPN promo codes"],
   "queries": [
     "机场 月付 5元",
     "机场 10元 大流量",
@@ -20,6 +29,9 @@
     "机场 导航",
     "机场 优惠码",
     "VPN provider pricing",
+    "机场 免费试用 套餐",
+    "VPN Tarif Vergleich",
+    "VPN 料金プラン",
     "VPN referral"
   ],
   "rules": [

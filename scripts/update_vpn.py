@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from movie_http import Client, Reply
 import vpn_pipeline as pipeline
 import vpn_jobs as jobs
+import public_discovery as discovery
 from public_report import safe
 from vpn_discovery import public_link, signals, structured
 
@@ -112,15 +113,26 @@ def expire(db,stamp):
 
 def links(body,url,kind):
     if kind=='github':
-        raw=[x['html_url'] for x in json.loads(body)['items']]
-    else:
-        raw=re.findall(r'''(?i)(?:href=["']|<link>)([^"' <>\s]+)''',body)
-    for value in raw[:1000]:
-        link=public_link(url,value)
-        if link and link!=url and (kind in ('github','rss') or
-                (kind=='directory' and urlsplit(link).hostname!=urlsplit(url).hostname and urlsplit(link).path in ('','/')) or
-                re.search(r'(?i)vpn|trial|coupon|offer|promo|pricing|free|plans|clash|mihomo|机场|优惠|赠送',urlsplit(link).path if urlsplit(link).hostname==urlsplit(url).hostname else link)):
+        for repo,_,_ in discovery.repositories(url,body):
+            yield repo
+        return
+    for link,title in discovery.links(url,body):
+        if link==url:
+            continue
+        u=urlsplit(link)
+        same=u.hostname==urlsplit(url).hostname
+        if kind=='directory' and not same and u.path=='/':
             yield link
+        elif u.hostname=='github.com':
+            if re.fullmatch(r'/[\\w.-]+/[\\w.-]+/?',u.path) and discovery.VPN.search(title+' '+u.path):
+                yield link
+        elif same and (discovery.DEAL.search(u.path+' '+title) or
+                        re.search(r'(?i)^/(?:[a-z]{2}/)?(?:downloads?|clients?|protocols?)/?$',u.path)):
+            yield link
+        elif not same and discovery.VPN.search(u.hostname+' '+title+' '+u.path):
+            if u.path=='/' or discovery.DEAL.search(u.path+' '+title):
+                yield link
+
 
 def extract(db,sid,url,text,stamp):
     # Strict positive matches only. Changes without a supported template stay pending.
@@ -167,7 +179,18 @@ def extract(db,sid,url,text,stamp):
         db.execute('update vpn_services set checked_at=? where id=?',(stamp,sid))
     return changes
 
-def scan(db,documents=None,restore_state=None):
+def import_index(db,index_hits,stamp):
+    report=dict(index_matches=0,duplicates=0)
+    with db:
+        for link,_ in discovery.indexed(index_hits,discovery.VPN):
+            report['index_matches']+=1
+            report['duplicates']+=int(bool(db.execute('select 1 from vpn_leads where url=?',(link,)).fetchone()))
+            db.execute('''insert into vpn_leads(url,origin,kind,first_seen,last_seen) values(?,'public_index','community',?,?)
+                on conflict(url) do update set last_seen=excluded.last_seen''',(link,stamp,stamp))
+    return report
+
+
+def scan(db,documents=None,restore_state=None,index_hits=()):
     tables=['services','plans','benefits','history','leads']
     def counts():
         return {t:db.execute('select count(*) from vpn_'+t).fetchone()[0] for t in tables}
@@ -176,6 +199,7 @@ def scan(db,documents=None,restore_state=None):
     report={'checked':0,'ok':0,'errors':{},'leads':0,'unchanged':0,'updates':0}
     report.update(published={},channels={},rejected={},mode='reviewed_text' if documents is not None else 'direct')
     initial=db.execute("select count(*) from vpn_leads").fetchone()[0]
+    report.update(import_index(db,index_hits,stamp))
     spent=db.execute("""select coalesce(sum(json_extract(report,'$.requests')),0) from vpn_runs
         where substr(started,1,10)=? and json_valid(report)""",(stamp[:10],)).fetchone()[0]
     client=Client(budget=max(0,80-spent),timeout=6,cap=2*1024*1024,retries=1)
@@ -190,7 +214,7 @@ def scan(db,documents=None,restore_state=None):
         sources={u:sources.get(u,(None,'fx')) for u in documents if u in sources or u.startswith('https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/')}
     def priority(url):
         row=db.execute('select last_attempt from vpn_sources where url=?',(url,)).fetchone()
-        return (0 if sources[url][1] in ('fx','homepage') else 1,row[0] if row else '1970-01-01',
+        return (0 if sources[url][1] in ('fx','homepage','github','directory') else 1,row[0] if row else '1970-01-01',
                 sources[url][1] in ('candidate','related'))
     report['classes']=jobs.prepare(db)
     report['prior_pending']=db.execute("select count(*) from vpn_jobs join vpn_leads using(url) where vpn_jobs.status in ('waiting','retry','insufficient')").fetchone()[0]
@@ -301,19 +325,17 @@ def scan(db,documents=None,restore_state=None):
                                 if home and urlsplit(home).path in ('','/') and urlsplit(home).hostname!='github.com':
                                     targets.setdefault(home,[])
                         if kind=='github':
-                            for item in json.loads(res.body).get('items',[]):
-                                home=public_link(url,item.get('homepage'))
+                            for repo,home,_ in discovery.repositories(url,res.body):
                                 if home:
                                     targets.setdefault(home,[])
-                                    repo=public_link(url,item.get('html_url'))
-                                    if repo and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',repo):
-                                        pipeline.observe(db,home,repo,'github_home',stamp,'reciprocal evidence required')
+                                    pipeline.observe(db,home,repo,'github_home',stamp,'reciprocal evidence required')
                         for target,hints in targets.items():
                             if target==url and sid:
                                 continue
                             channel='github_home' if kind=='github' and urlsplit(target).hostname!='github.com' else kind
                             if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url) and urlsplit(target).hostname!='github.com':
                                 channel='github_home'
+                            report['duplicates']+=int(bool(db.execute('select 1 from vpn_leads where url=?',(target,)).fetchone()))
                             pipeline.observe(db,target,url,channel,stamp,'independent evidence required')
                             db.execute("""insert into vpn_leads(url,origin,kind,first_seen,last_seen,signals) values(?,?,?,?,?,?)
                                 on conflict(url) do update set last_seen=excluded.last_seen,
@@ -396,7 +418,13 @@ def main():
     ap.add_argument('--local',action='store_true')
     ap.add_argument('--offline',action='store_true')
     ap.add_argument('--reviewed-text',type=Path,help='Local evidence replay, never fetched from an arbitrary URL')
+    ap.add_argument('--index',type=Path,help='Public search results, staging only')
+    ap.add_argument('--queue-only',action='store_true',help='Stage index results without any network requests')
     args=ap.parse_args()
+    if args.queue_only and (not args.index or args.local):
+        ap.error('queue-only requires an index and isolated staging')
+    if args.index and args.local:
+        ap.error('index import requires isolated staging')
     if args.local:
         with socket.socket() as sock:
             if sock.connect_ex(('127.0.0.1',8788))==0:
@@ -417,13 +445,17 @@ def main():
         if cold:
             restore_review(db)
         expire(db,now())
-    if not args.offline:
+    if args.queue_only:
+        result=import_index(db,json.loads(args.index.read_text(encoding='utf8')),now())
+        jobs.prepare(db)
+        print(pack(dict(result,added=result['index_matches']-result['duplicates'],requests=0)))
+    elif not args.offline:
         docs=json.loads(args.reviewed_text.read_text(encoding='utf-8-sig')) if args.reviewed_text else None
         marker=path.with_suffix('.base')
         state='local' if args.local else 'cold' if cold else 'resumed'
         if not args.local and marker.exists():
             state='private_restore' if marker.read_text() else 'private_bootstrap'
-        report=safe(scan(db,docs,state))
+        report=safe(scan(db,docs,state,json.loads(args.index.read_text(encoding='utf8')) if args.index else ()))
         print(pack(report))
         for target in ['vpn-report.json','vpn-'+datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')+'.json']:
             (ROOT/'.wrangler'/target).write_text(pack(report),encoding='utf8')

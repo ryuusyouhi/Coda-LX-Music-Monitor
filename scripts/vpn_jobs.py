@@ -72,6 +72,8 @@ def priority(url,known,linked):
             return 2,kind
         if kind=='announcement':
             return 4,kind
+    if path in ('pricing','plans','free','free-vpn','offers','promotions') and ('https://'+u.netloc+'/') in linked:
+        return 2,'issuer_terms'
     if not path or (path=='pricing' and url in linked):
         return 3,'possible_issuer'
     if u.hostname=='github.com' and len(path.split('/'))==2:

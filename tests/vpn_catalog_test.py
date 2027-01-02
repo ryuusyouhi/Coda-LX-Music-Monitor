@@ -146,6 +146,15 @@ class TestVPN(unittest.TestCase):
         vpn.jobs.prepare(self.db)
         self.assertEqual(self.db.execute('select status from vpn_jobs where url=?',(url,)).fetchone()[0],'retry')
 
+    def test_directory_followup(self):
+        home='https://example.org/'
+        body='<title>Example VPN</title>Billed monthly<script type="application/ld+json">{"@type":"Offer","name":"Example VPN","price":"6","priceCurrency":"USD","priceSpecification":{"billingDuration":"P1M"}}</script>'
+        vpn.pipeline.observe(self.db,home,vpn.pipeline.DIRECTORY,'directory',vpn.now())
+        self.assertIsNone(vpn.pipeline.candidate(self.db,home+'plans',body))
+        vpn.pipeline.observe(self.db,home+'plans',home,'candidate',vpn.now())
+        self.assertEqual(vpn.pipeline.candidate(self.db,home+'plans',body)['plans'][0]['amount'],6)
+        self.assertEqual(list(vpn.links('<a href="/about">Team</a><a href="/plans">Plans</a>',home,'candidate')),[home+'plans'])
+
     def test_fx_fallback(self):
         body='<Cube><Cube time="2025-01-01"><Cube currency="CNY" rate="7"/><Cube currency="USD" rate="1.1"/></Cube></Cube>'
         vpn.pipeline.fx(self.db,vpn.pipeline.ECB,body,vpn.now())
