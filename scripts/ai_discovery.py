@@ -63,6 +63,8 @@ class Discovery:
         self.before=client.used
         spent=db.execute('select used from ai_budget where day=?',(self.day,)).fetchone()
         client.budget=min(client.budget,max(0,60-(spent[0] if spent else 0)))
+        from discovery_budget import bind
+        bind(client,'ai',self.day,spent[0] if spent else 0)
         client.public_only=True
 
     def settle(self):

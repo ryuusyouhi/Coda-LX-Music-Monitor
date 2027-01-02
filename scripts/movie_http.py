@@ -134,6 +134,9 @@ class Client:
         wait = self.next_at.get(host, 0) - time.monotonic()
         if wait > 0:
             time.sleep(wait)
+        debit = getattr(self, "before_request", None)
+        if debit is not None:
+            debit()
         self.used += 1
         self.next_at[host] = time.monotonic() + 1
         start = time.monotonic()

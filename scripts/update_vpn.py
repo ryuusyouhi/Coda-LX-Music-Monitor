@@ -205,6 +205,8 @@ def scan(db,documents=None,restore_state=None,index_hits=(),client=None):
     limit=max(0,80-spent)
     client=client or Client(budget=limit,timeout=6,cap=2*1024*1024,retries=1)
     client.budget=min(client.budget,limit)
+    from discovery_budget import bind
+    bind(client,'vpn',stamp[:10],spent)
     client.public_only=True
     sources={r[0]:(r[1],'website') for r in db.execute('select official_url,id from vpn_services where archived_at is null')}
     sources.update({r[0]:(r[1],'official') for r in db.execute('select url,service_id from vpn_evidence')})
