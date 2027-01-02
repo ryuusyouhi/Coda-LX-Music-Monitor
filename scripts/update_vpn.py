@@ -181,17 +181,6 @@ def scan(db,documents=None):
     sources={r[0]:(r[1],'website') for r in db.execute('select official_url,id from vpn_services where archived_at is null')}
     sources.update({r[0]:(r[1],'official') for r in db.execute('select url,service_id from vpn_evidence')})
     sources.update({url:(None,k) for url,k in FEEDS.items()})
-    # Only follow same-site leads of known publishers. Community links never become trusted.
-    hosts={urlsplit(domain).hostname:profile['service_id'] for profile in db.execute('select * from vpn_profiles')
-           for domain in json.loads(profile['domains'])}
-    for row in db.execute("""select l.url from vpn_leads l left join vpn_sources s on s.url=l.url
-                           where l.kind in ('website','official','related') order by s.last_attempt limit 30"""):
-        url=row[0]
-        owner=hosts.get(urlsplit(url).hostname)
-        if owner and public_link(url,url) and url not in sources:
-            sources[url]=(owner,'related')
-        if len(sources)>=35:
-            break
     for u,entry in pipeline.queue(db,stamp).items():
         if entry[1]!='candidate' or u not in sources:
             sources[u]=entry
@@ -202,6 +191,20 @@ def scan(db,documents=None):
         return (0 if sources[url][1] in ('fx','homepage') else 1,row[0] if row else '1970-01-01',
                 sources[url][1] in ('candidate','related'))
     report['classes']=jobs.prepare(db)
+    report['prior_pending']=db.execute("select count(*) from vpn_jobs join vpn_leads using(url) where vpn_jobs.status in ('waiting','retry','insufficient')").fetchone()[0]
+    report.update(verified=0,attempted=0,insufficient=0,retried=0)
+    with db:
+        run=db.execute("insert into vpn_runs(started,report) values(?,?)",(stamp,'{}')).lastrowid
+    original=client.one
+    def counted(*args,**kwargs):
+        before=client.used
+        try:
+            return original(*args,**kwargs)
+        finally:
+            if client.used>before:
+                with db:
+                    db.execute("update vpn_runs set report=? where id=?",(pack(dict(requests=client.used,interrupted=True)),run))
+    client.one=counted
     ordered={u:sources[u] for u in sorted(sources,key=priority)}
     stream=ordered if documents is not None else jobs.schedule(db,ordered,stamp,client,report)
     report['automatic_services']=0
@@ -216,6 +219,9 @@ def scan(db,documents=None):
         if documents is None and prior and prior['last_attempt'][:10]==stamp[:10]:
             continue
         report['checked']+=1
+        checking=kind in ('candidate','related')
+        report['attempted']+=int(checking)
+        report['retried']+=int(report.get('group')=='retry' and kind!='fx')
         error=None
         digest=prior['digest'] if prior else None
         info={}
@@ -283,11 +289,6 @@ def scan(db,documents=None):
                                 home=public_link(url,href)
                                 if home and urlsplit(home).path in ('','/') and urlsplit(home).hostname!='github.com':
                                     targets.setdefault(home,[])
-                        if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url):
-                            for href in re.findall(r"""(?is)<a\b(?=[^>]*rel=["'][^"']*nofollow)[^>]*href=["']([^"']+)""",clean):
-                                home=public_link(url,href)
-                                if home and urlsplit(home).path in ('','/') and urlsplit(home).hostname!='github.com':
-                                    targets.setdefault(home,[])
                         if kind=='github':
                             for item in json.loads(res.body).get('items',[]):
                                 home=public_link(url,item.get('homepage'))
@@ -302,13 +303,12 @@ def scan(db,documents=None):
                             channel='github_home' if kind=='github' and urlsplit(target).hostname!='github.com' else kind
                             if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url) and urlsplit(target).hostname!='github.com':
                                 channel='github_home'
-                            if kind=='candidate' and re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',url) and urlsplit(target).hostname!='github.com':
-                                channel='github_home'
                             pipeline.observe(db,target,url,channel,stamp,'independent evidence required')
                             db.execute("""insert into vpn_leads(url,origin,kind,first_seen,last_seen,signals) values(?,?,?,?,?,?)
                                 on conflict(url) do update set last_seen=excluded.last_seen,
                                 signals=case when excluded.signals='[]' then vpn_leads.signals else excluded.signals end""",
                                 (target,url,kind,stamp,stamp,pack(hints)))
+                        report['new_targets']=bool(targets) and documents is None
                         digest=new
                     if kind=='github':
                         from urllib.parse import parse_qs
@@ -328,12 +328,15 @@ def scan(db,documents=None):
                     (sid,kind,'unknown',stamp,int(not error),info.get('ms') if info.get('http') else None,error))
             save(db,'sources',dict(url=url,digest=digest,last_attempt=stamp if documents is None else (prior['last_attempt'] if prior else '1970-01-01'),
                 last_success=(prior['last_success'] if prior else None) if error else stamp,error=error),['url'])
+        if checking:
+            report['verified']+=int(url in report['published'] and not error)
+            report['insufficient']+=int(url in report['rejected'] and not error)
         if error:
             report['errors'][url]=error
     report['delta']={t:n-before[t] for t,n in counts().items()}
     report['classes']=jobs.prepare(db)
     report['queue']=dict(db.execute('select vpn_jobs.status,count(*) from vpn_jobs join vpn_leads using(url) group by vpn_jobs.status'))
-    report['pending']=sum(report['queue'].get(k,0) for k in ('waiting','retry'))
+    report['pending']=sum(report['queue'].get(k,0) for k in ('waiting','retry','insufficient'))
     report['rates_as_of']=db.execute("select max(day) from vpn_rates").fetchone()[0]
     report['changes']=[dict(r) for r in db.execute('select kind,entity,service_id from vpn_history where seq>?',(before['history'],))]
     report['bodies']=sum(report['channels'].values())
@@ -341,7 +344,7 @@ def scan(db,documents=None):
     report['day_requests']=spent+client.used
     report['leads']=db.execute('select count(*) from vpn_leads').fetchone()[0]-initial
     with db:
-        db.execute('insert into vpn_runs(started,report) values(?,?)',(stamp,pack(safe(report))))
+        db.execute('update vpn_runs set report=? where id=?',(pack(safe(report)),run))
     return report
 
 def main():

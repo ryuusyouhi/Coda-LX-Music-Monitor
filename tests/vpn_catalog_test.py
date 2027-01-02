@@ -132,8 +132,9 @@ class TestVPN(unittest.TestCase):
                 return Reply(url,'<title>Example VPN</title>VPN provider<script type="application/ld+json">{"@type":"Organization","name":"Example VPN","url":"https://example.org/"}</script>',{'http':200})
             return Reply(url,'',{'http':404})
         with patch.object(vpn.Client,'get',fetch):
-            vpn.scan(self.db)
-            self.assertEqual(vpn.scan(self.db)['automatic_services'],1)
+            first=vpn.scan(self.db)
+            self.assertEqual(first['automatic_services'],1)
+            self.assertEqual(first['verified'],1)
             self.assertEqual(vpn.scan(self.db)['automatic_services'],0)
             self.assertEqual(self.count('auto'),1)
 
