@@ -31,6 +31,8 @@ def save(db, table, row, keys):
     db.execute(f"INSERT INTO vpn_{table}({','.join(columns)}) VALUES({','.join('?'*len(columns))}) ON CONFLICT({','.join(keys)}) DO UPDATE SET {updates}",list(row.values()))
 
 def snapshot(db, table, row):
+    if db.execute('select 1 from vpn_'+table+' where id=? and checked_at>?',(row['id'],row['checked_at'])).fetchone():
+        raise ValueError('stale snapshot')
     save(db,table,row,['id'])
     data = dict(db.execute('select * from vpn_'+table+' where id=?',(row['id'],)).fetchone())
     stamp=data.pop('checked_at')
@@ -251,8 +253,10 @@ def scan(db,documents=None):
                         rule=pipeline.candidate(db,url,res.body)
                     if not rule and kind in ('official','candidate','related'):
                         rule=pipeline.official_offer(db,url,res.body)
-                    if kind=='candidate' and not rule:
+                    if checking and not rule:
                         report['rejected'][url]='insufficient first-party evidence'
+                    if rule and url not in pipeline.RULES and urlsplit(res.url).path.rstrip('/')!=urlsplit(url).path.rstrip('/'):
+                        raise ValueError('identity conflict')
                     if rule:
                         corroboration=rule.get('corroboration')
                         if corroboration:
@@ -317,6 +321,11 @@ def scan(db,documents=None):
                         save(db,'progress',dict(key=group,value=str((int(pos[0]) if pos else 0)+1)),['key'])
                     report['ok']+=1
         except Exception as ex:
+            if url in report['published']:
+                report['published'].pop(url)
+                if documents is None and url not in pipeline.RULES:
+                    for metric in ('services','benefits'):
+                        report['automatic_'+metric]-=after[metric]-was[metric]
             error=str(ex) if str(ex) in ('homepage not verified','brand mismatch','identity conflict') else type(ex).__name__
         with db:
             if documents is None:

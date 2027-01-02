@@ -91,6 +91,8 @@ def publish(db,s,stamp,plan,snapshot,save):
     # Exact canonical website, never merge by display name.
     existing=db.execute("select id from vpn_services where rtrim(official_url,'/')=?",(home.rstrip('/'),)).fetchone()
     sid=existing[0] if existing else s['id']
+    if db.execute('select 1 from vpn_evidence where service_id=? and url=? and checked_at>?',(sid,url,stamp)).fetchone():
+        raise ValueError('stale evidence')
     if not existing and db.execute("select 1 from vpn_services where id=?",(sid,)).fetchone():
         raise ValueError('identity conflict')
     db.execute("""insert or ignore into vpn_services(id,name,service_type,official_url,status,confidence,
@@ -99,6 +101,13 @@ def publish(db,s,stamp,plan,snapshot,save):
     db.execute("""insert or ignore into vpn_profiles(service_id,english_name,domains,first_seen,modified,platforms,
       protocols,formats,has_app) values(?,?,?,?,?,?,'[]','[]',?)""",(sid,s['name'],json.dumps([home]),stamp,stamp,
       json.dumps(s.get('platforms',[])),s.get('app')))
+    for client,mode in s.get('import_modes',{}).items():
+        if db.execute('select 1 from vpn_compat where service_id=? and client=? and checked_at>?',(sid,client,stamp)).fetchone():
+            continue
+        save(db,'compat',dict(service_id=sid,client=client,mode=mode,instructions='官方明确说明',source=url,checked_at=stamp),['service_id','client'])
+    if s.get('protocol_set'):
+        previous=json.loads(db.execute('select protocols from vpn_profiles where service_id=?',(sid,)).fetchone()[0])
+        db.execute('update vpn_profiles set protocols=? where service_id=?',(json.dumps(sorted(set(previous+s['protocol_set']))),sid))
     if 'free' in s:
         db.execute('update vpn_profiles set free_plan=? where service_id=?',(s['free'],sid))
     if 'since' in s:
@@ -118,7 +127,7 @@ def publish(db,s,stamp,plan,snapshot,save):
         obj=dict(x)
         access=obj.pop('access')
         ident=sid+':'+x['title']
-        paid=access in ('discount','paid')
+        paid=obj.pop('requires_payment',int(access in ('discount','paid')))
         status='expired' if x.get('expires_at','9999')<=stamp else 'active'
         snapshot(db,'benefits',dict(obj,id=ident,service_id=sid,source=url,first_seen=stamp,checked_at=stamp,
              requires_payment=int(paid),campaign_url=url,status=status,archived_at=stamp if status=='expired' else None))
@@ -135,26 +144,12 @@ def candidate(db,url,html):
            if re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',r[0])}
     backlinks=set(re.findall(r"""(?i)<a\s+[^>]*?href=["'](https://github\.com/[\w.-]+/[\w.-]+)/?["']""",html))
     reciprocal=sorted(repos & backlinks)
-    if not directory and not reciprocal:
+    if public_link(url,url)!=url or (not directory and not reciprocal):
         return
     host=urlsplit(url).hostname
     if urlsplit(url).path not in ('','/','/pricing','/pricing/'):
         return
     plans=list(structured(html,url))
-    # An independently listed issuer can establish identity without publishing a price.
-    if directory and not plans and urlsplit(url).path in ('','/'):
-        for block in re.findall(r"""(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>""",html)[:12]:
-            try:
-                org=json.loads(block)
-            except (ValueError,RecursionError):
-                continue
-            if not isinstance(org,dict) or org.get('@type')!='Organization' or org.get('url')!=url:
-                continue
-            name=org.get('name')
-            if not isinstance(name,str) or not re.fullmatch(r'[\w .-]{2,32}VPN',name,re.I):
-                continue
-            if re.search(r'(?i)<title[^>]*>\s*'+re.escape(name)+r'\b',html) and re.search(r'(?i)VPN service|VPN provider',re.sub(r'(?is)<script.*?</script>','',html)):
-                return dict(home=url,name=name,id='web-'+host,url=url,summary='独立目录与官网组织声明、标题一致。未确认最低月付。')
     # An independently listed issuer can establish identity without publishing a price.
     if directory and not plans and urlsplit(url).path in ('','/'):
         for block in re.findall(r"""(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>""",html)[:12]:
@@ -176,7 +171,7 @@ def candidate(db,url,html):
         airport=bool(re.fullmatch(r'[\w .-]{2,32}机场',name) and re.search(r'订阅格式|节点流量|订阅导入',html))
         if not airport and not re.fullmatch(r'[a-zA-Z0-9 .-]{2,32}VPN',name,re.I):
             continue
-        if urlsplit(link).hostname!=host or not re.search(r'(?i)<title[^>]*>[^<]*'+re.escape(name),html):
+        if link!=url or urlsplit(link).hostname!=host or not re.search(r'(?i)<title[^>]*>[^<]*'+re.escape(name),html):
             continue
         if off.get('cycle')!='month' or not off.get('amount') or off.get('end') or off['signals']:
             continue
@@ -185,14 +180,18 @@ def candidate(db,url,html):
             continue
         if not directory and not re.search(r'(?i)official website|官方网站',visible):
             continue
+        details=attributes(visible)
+        traffic=re.findall(r'(?i)(?:monthly traffic|每月流量)[:：] *([1-9][0-9]{0,5}) *GB\b',visible)
+        plan=dict(name=name,cycle='month',amount=off['amount'],currency=off['currency'])
+        if len(traffic)==1:
+            plan.update(traffic_gb=int(traffic[0]),reset_period='month')
         basis='公开目录' if directory else '项目与官网双向引用 '+reciprocal[0]
         return dict(home='https://'+host+'/',name=name,id='web-'+host,url=url,
             type='airport' if airport else 'vpn',summary=basis+'，官网同名月付声明，最低档待复核。',
-            plans=[dict(name=name,cycle='month',amount=off['amount'],currency=off['currency'])])
+            plans=[plan],**details)
 
 def official_offer(db,url,html):
-    """Only self-published zero-cost structured offers on confirmed issuer paths.
-    Never promote coupons, referral text, forums, blog comments or paid trial renewals."""
+    """Only explicit zero-cost terms on a confirmed issuer page, never community text."""
     u=urlsplit(url)
     if not re.fullmatch(r'/(?:[a-z]{2}/)?(?:free|free-vpn|pricing|plans|offers|promotions)(?:/[\w-]{1,32})?/?',u.path):
         return
@@ -202,20 +201,68 @@ def official_offer(db,url,html):
                        ('https://'+u.netloc,)).fetchone()
     if not service or not re.search(r'(?i)<title[^>]*>[^<]*'+re.escape(service['name']),html):
         return
-    if not re.search(r'(?i)no credit card required|无需绑卡',html) or re.search(
-            r'(?i)auto.renew|requires payment|after purchase|promo code|coupon|referral|续费|付费后|优惠码',html):
+    visible=re.sub(r'\s+',' ',re.sub(r'(?is)<(script|style)\b.*?</\1>|<[^>]+>',' ',html))
+    if re.search(r'(?i)auto.renew|requires payment|after purchase|paid plan|续费|付费后|购买后|付费用户|limited to|not available|expired|活动结束',visible):
         return
-    for link,off in structured(html,url):
-        if link!=url or off.get('amount')!=0 or not off.get('end') or off['signals']!=['免费试用']:
-            continue
+    if re.search(r'(?i)after purchase|requires payment|paid subscription|requires a paid|auto.renew|付费后|购买后|付费用户|仅限付费|首充|充值后',html):
+        return
+    entries=list(structured(html,url))
+    if len(entries)!=1:
+        return
+    link,off=entries[0]
+    if link!=url or len(off['signals'])!=1 or off.get('amount')!=0:
+        return
+    name=off['name']
+    category=off['signals'][0]
+    if name.casefold() not in visible.casefold():
+        return
+    card_free=bool(re.search(r'(?i)no credit card required|无需绑卡',visible))
+    needs_card=bool(re.search(r'(?i)(?<!no )credit card required|必须绑卡',visible))
+    if card_free==needs_card:
+        return
+    access={'注册赠送':'signup','邀请奖励':'invite','推荐码优惠':'code','免费试用':'free',
+            '长期免费套餐':'free','限时免费':'free','免费流量活动':'free'}.get(category)
+    if not access or category not in signals(name):
+        return
+    if re.search(r'(?i)promo code|coupon|referral|优惠码|邀请',visible) and access not in ('code','invite'):
+        return
+    if re.search(r'(?i)discount|% off|折扣|折优惠',visible):
+        return
+    trial=re.search(r'(?i)\b([1-9]\d?)[ -]day free trial\b',name)
+    traffic=re.search(r'(?i)\b([1-9]\d{0,4})\s*GB\b',name)
+    if (category=='免费试用' and not trial) or (category!='免费试用' and not traffic):
+        return
+    offer=dict(title=name,category=category,quota=trial[1]+' 天' if trial else traffic[1]+' GB',
+               unit='试用' if trial else '流量',requires_card=int(needs_card),access=access,
+               conditions=('需要绑卡' if needs_card else '无需绑卡')+'，'+category+'，其他资格以官方规则为准。')
+    if category=='长期免费套餐':
+        if off.get('end') or off.get('cycle')!='month' or not traffic or not re.search(r'(?i)per month|monthly|每月',visible):
+            return
+    else:
+        if not off.get('end'):
+            return
         end=date.fromisoformat(off['end'])
-        match=re.fullmatch(r'(?i)(?:[\w .-]+ )?(\d{1,2})[ -]day free trial',off['name'])
-        if not match or int(match[1])<1 or end<datetime.now(timezone.utc).date():
-            continue
-        if off['name'].lower() not in re.sub(r'(?is)<script.*?</script>','',html).lower():
-            continue
-        return dict(home=service['official_url'],name=service['name'],id=service['id'],url=url,
-            summary='官方活动页与结构化零价试用声明匹配，截止日按 UTC 计算。',
-            offers=[dict(title=off['name'],category='免费试用',quota=match[1]+' 天',unit='试用',
-              conditions='无需绑卡，其余资格以官方活动页为准。',requires_card=0,access='free',
-              expires_at=(end+timedelta(days=1)).isoformat()+'T00:00:00Z')])
+        if end<datetime.now(timezone.utc).date():
+            return
+        offer['expires_at']=(end+timedelta(days=1)).isoformat()+'T00:00:00Z'
+    return dict(home=service['official_url'],name=service['name'],id=service['id'],url=url,
+                summary='官方页面与结构化零价声明匹配，截止日按 UTC 计算。',offers=[offer],
+                **({'free':1} if category=='长期免费套餐' else {}))
+
+
+def attributes(text):
+    """Only explicit, delimited client statements count. Protocols never imply import."""
+    from vpn_discovery import CLIENTS, PROTOCOLS
+    modes={}
+    for label,mode in [('direct import','direct'),('manual setup','manual'),('直接导入','direct'),
+                       ('需转换','convert'),('手动配置','manual'),('不支持','unsupported')]:
+        for client in CLIENTS:
+            if re.search(r'(?i)(?:^|[.;。；])\s*'+label+r'[:：]\s*'+re.escape(client)+r'(?=\s*(?:[.;。；]|$))',text):
+                if client in modes:
+                    return {}
+                modes[client]=mode
+    protocols=[]
+    for proto in PROTOCOLS:
+        if re.search(r'(?i)(?:^|[.;。；])\s*(?:supported protocol|支持协议)[:：]\s*'+re.escape(proto)+r'(?=\s*(?:[.;。；]|$))',text):
+            protocols.append(proto)
+    return dict(import_modes=modes,protocol_set=protocols)
