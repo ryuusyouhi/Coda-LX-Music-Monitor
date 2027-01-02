@@ -78,6 +78,17 @@ def transaction(path, day, *, reserve=None, kind=None, minimum=0):
         db.execute('update budgets set ai=?,vpn=? where day=?', (used['ai'], used['vpn'], day))
 
 
+def preflight(day, limits, path=LEDGER):
+    # No DNS preflight without an open ledger; debit still checks under lock.
+    amounts(limits, CAP)
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)) as db:
+        row = db.execute('select ai,vpn,sealed from budgets where day=?', (day,)).fetchone()
+        require(row and row[2] == 0 and day == today())
+        used = dict(zip(CAP, row[:2]))
+        amounts(used, CAP)
+        require(all(used[k]+limits[k] <= CAP[k] for k in CAP))
+
+
 class Meter:
     def __init__(self, day, grant=None, path=LEDGER):
         self.day, self.grant, self.path = day, grant, path

@@ -1,5 +1,7 @@
-"""Manual staging audit. Only fixed labels and counters leave the runner."""
+"""Budgeted staging audit. Only fixed labels and counters leave the runner."""
 import argparse
+import os
+import discovery_budget as budget
 from collections import Counter
 from contextlib import closing
 import json
@@ -16,13 +18,15 @@ OUT = vpn.ROOT / '.wrangler' / 'discovery-acceptance'
 
 
 class Audit(Client):
-    def __init__(self, roots, prefix, limit):
+    def __init__(self, roots, prefix, limit, meter):
         super().__init__(budget=limit, timeout=6, retries=1, cap=2*1024*1024)
+        self.meter = meter
         self.audit_sources = {}
         self.bodies = set()
         self.errors = Counter()
         self.topic = AI if prefix == 'A' else VPN
         for i, url in enumerate(roots, 1):
+            budget.require(meter.day == budget.today())
             try:
                 resolve(urlsplit(url).hostname, 443)
                 dns = 'public'
@@ -61,10 +65,12 @@ def values(db, sql):
     return {r[0] for r in db.execute(sql)}
 
 
-def audit(kind, limit):
+def audit(kind, limit, meter):
     is_ai = kind == 'ai'
     roots = ai_discovery.CHANNELS if is_ai else list(vpn.pipeline.LIB['channels'])[:8]
-    client = Audit(roots, 'A' if is_ai else 'V', limit)
+    if not limit:
+        return dict(skipped='zero_budget', requests=0, limit=0, entries=[])
+    client = Audit(roots, 'A' if is_ai else 'V', limit, meter)
     # Never retry a denied preflight through an alternative network path.
     if not any(e['resolution']=='public' for e in client.audit_sources.values()):
         client.budget = 0
@@ -124,17 +130,39 @@ def audit(kind, limit):
         return result
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--authorized-push', action='store_true')
     parser.add_argument('--ai-budget',type=int,default=0)
     parser.add_argument('--vpn-budget',type=int,default=0)
     args = parser.parse_args()
-    if not (0 <= args.ai_budget <= 60 and 0 <= args.vpn_budget <= 80):
-        parser.error('invalid remaining budget')
+    limits = dict(ai=args.ai_budget, vpn=args.vpn_budget)
+    budget.amounts(limits, budget.CAP)
+    grant = None
+    day = budget.today()
+    if args.authorized_push:
+        budget.require(not any(limits.values()) and not OUT.exists())
+        grant = budget.authorize(os.environ)
+        limits = grant['reserve']
+    else:
+        budget.require(not os.getenv('GITHUB_ACTIONS'))
+        if any(limits.values()):
+            budget.preflight(day, limits)
+    meter = budget.Meter(day, grant)
     OUT.mkdir(parents=True,exist_ok=True)
     results = {}
-    for kind, amount in [('ai',args.ai_budget),('vpn',args.vpn_budget)]:
-        results[kind] = audit(kind,amount)
+    for kind, amount in limits.items():
+        results[kind] = audit(kind, amount, meter)
+        budget.require(results[kind]['requests'] == meter.counts[kind] <= amount)
+    if grant:
+        results['authorization'] = grant
     data = json.dumps(results,indent=2)
     (OUT/'summary.json').write_text(data,encoding='utf8')
     print(data)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception:
+        raise SystemExit('Discovery audit failed; reservation retained') from None

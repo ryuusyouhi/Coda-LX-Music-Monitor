@@ -56,6 +56,24 @@ class Budget(unittest.TestCase):
         with patch.object(b,'today',return_value='2099-12-31'), self.assertRaises(b.Stop):
             meter.debit('vpn',0)
 
+    def test_joint_meter_and_zero_network(self):
+        import discovery_acceptance as audit
+        grant = dict(id='joint-'+self.day,day=self.day,spent=dict(ai=57,vpn=77),reserve=dict(ai=3,vpn=3))
+        meter = b.Meter(self.day,grant)
+        with patch.object(audit,'OUT',self.path.parent), patch.object(audit,'resolve',return_value=[]) as dns, \
+                patch('movie_http.resolve',side_effect=ValueError('non-public DNS')), \
+                patch('socket.socket.connect',side_effect=AssertionError('offline only')):
+            self.assertEqual(audit.audit('ai',0,meter)['requests'],0)
+            dns.assert_not_called()
+            for kind in ('ai','vpn'):
+                report = audit.audit(kind,3,meter)
+                self.assertTrue(report['integrity'])
+                self.assertEqual(report['requests'],3)
+                self.assertEqual(meter.counts[kind],3)
+                self.assertEqual(report['benefits'],0)
+                with self.assertRaises(b.Stop):
+                    meter.debit(kind,0)
+
     def test_push_only_no_replay(self):
         file = f'{b.REQUESTS}/{self.day}.json'
         env = dict(GITHUB_ACTIONS='true', GITHUB_EVENT_NAME='push', GITHUB_RUN_ATTEMPT='1',

@@ -1,20 +1,13 @@
-name: VPN public catalog (staging)
+name: VPN offline regression (isolated)
 on:
-  push:
-    branches: [test/vpn-cloud-v3]
   workflow_dispatch:
-    inputs:
-      bootstrap:
-        description: Allow first run with an empty private test bucket
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
   group: vpn-isolated
   cancel-in-progress: false
 jobs:
-  collect:
+  regression:
     if: github.ref == 'refs/heads/test/vpn-cloud-v3'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -28,39 +21,3 @@ jobs:
           test ! -e .wrangler/vpn-stage.sqlite
           python -B -W error::ResourceWarning tests/vpn_catalog_test.py
           python -B -W error::ResourceWarning -m unittest discover -s tests -p 'test_vpn*.py'
-      - name: Restore only from dedicated test storage
-        if: vars.VPN_TEST_STORAGE == 'enabled'
-        env:
-          VPN_TEST_ENDPOINT: ${{ vars.VPN_TEST_ENDPOINT }}
-          VPN_TEST_BUCKET: ${{ vars.VPN_TEST_BUCKET }}
-          VPN_TEST_KEY: ${{ secrets.VPN_TEST_KEY }}
-          VPN_TEST_SECRET: ${{ secrets.VPN_TEST_SECRET }}
-          VPN_BOOTSTRAP: ${{ (inputs.bootstrap || vars.VPN_TEST_BOOTSTRAP == 'yes') && 'yes' || 'no' }}
-        run: python scripts/vpn_stage.py restore
-      - name: Isolated collection without D1 credentials
-        id: scan
-        shell: bash
-        run: |
-          python -u scripts/update_vpn.py > /dev/null
-          test -s .wrangler/vpn-stage.sqlite
-          python - <<'PY'
-          import json,collections
-          r=json.load(open('.wrangler/vpn-report.json'))
-          out={k:r[k] for k in ('duplicates','priority_checked','verification_reasons','field_gaps','restore','integrity','leads','prior_pending','attempted','verified','insufficient','failed_verifications','failed','retried','targets','checked','ok','channels','pending','delta','rates_as_of','classes','queue','allocation','automatic_services','automatic_benefits','requests','day_requests','bodies')}
-          out['failures']=dict(collections.Counter(r['errors'].values()))
-          print(out)
-          json.dump(out,open('vpn-report.json','w'))
-          PY
-      - name: Save immutable private test snapshot
-        if: always() && vars.VPN_TEST_STORAGE == 'enabled' && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure')
-        env:
-          VPN_TEST_ENDPOINT: ${{ vars.VPN_TEST_ENDPOINT }}
-          VPN_TEST_BUCKET: ${{ vars.VPN_TEST_BUCKET }}
-          VPN_TEST_KEY: ${{ secrets.VPN_TEST_KEY }}
-          VPN_TEST_SECRET: ${{ secrets.VPN_TEST_SECRET }}
-        run: python scripts/vpn_stage.py save
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: vpn-report
-          path: vpn-report.json
-          retention-days: 30

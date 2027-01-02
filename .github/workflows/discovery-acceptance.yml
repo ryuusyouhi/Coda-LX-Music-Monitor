@@ -1,15 +1,8 @@
 name: Public discovery acceptance (isolated)
 on:
-  workflow_dispatch:
-    inputs:
-      ai_remaining:
-        description: Unspent UTC daily AI allowance (0-60)
-        type: number
-        default: 0
-      vpn_remaining:
-        description: Unspent UTC daily VPN allowance (0-80)
-        type: number
-        default: 0
+  push:
+    branches: [test/vpn-cloud-v3]
+    paths: ['.github/discovery-requests/*.json']
 permissions:
   contents: read
 concurrency:
@@ -17,24 +10,32 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit:
-    if: github.ref == 'refs/heads/test/vpn-cloud-v3'
+    if: >-
+      github.repository == 'ryuusyouhi/Coda-LX-Music-Monitor' &&
+      github.ref == 'refs/heads/test/vpn-cloud-v3' &&
+      github.run_attempt == '1' && !github.event.forced && !github.event.created &&
+      github.event.head_commit.message == 'Authorize one Lumos joint acceptance'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Run collectors against disposable databases
         env:
-          AI_LEFT: ${{ inputs.ai_remaining }}
-          VPN_LEFT: ${{ inputs.vpn_remaining }}
+          PREVIOUS_SHA: ${{ github.event.before }}
+          PUSH_FORCED: ${{ toJSON(github.event.forced) }}
+          PUSH_CREATED: ${{ toJSON(github.event.created) }}
         run: |
-          test ! -e .wrangler/discovery-acceptance
-          python3 -B scripts/discovery_acceptance.py --ai-budget "$AI_LEFT" --vpn-budget "$VPN_LEFT"
+          set -euo pipefail
+          test ! -e .wrangler
+          test ! -e discovery-counts.json
+          python3 -B scripts/discovery_acceptance.py --authorized-push
+          cp .wrangler/discovery-acceptance/summary.json discovery-counts.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: discovery-counts
-          path: .wrangler/discovery-acceptance/summary.json
-          include-hidden-files: true
+          path: discovery-counts.json
           if-no-files-found: error
           retention-days: 5

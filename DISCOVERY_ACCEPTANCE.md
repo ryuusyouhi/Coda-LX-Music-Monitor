@@ -1,8 +1,21 @@
-# 公开发现隔离验收
+# 第七阶段联合隔离验收
 
-只在 test/vpn-cloud-v3 手动验收。工作流必须先被 GitHub 默认分支识别，测试分支推送还会触发现有 vpn-isolated.yml。不要重复分配配额。
+只在 test/vpn-cloud-v3 执行。普通提交不采集。旧 VPN 工作流只跑离线测试，独立 AI 和 VPN 更新入口不接受测试分支。当前无默认分支变更、无定时采集、无云存储。无需 workflow_dispatch 注册。
 
-本地运行 python -B scripts/discovery_acceptance.py，默认仅预检 DNS 和检查隔离库。传入 --ai-budget 和 --vpn-budget 时只填当日 UTC 剩余额度，分别不超过 60、80。各环境没有共享账本，无法核对时保持 0。每次运行前核算其余任务占用。相同本地目录可继续使用 SQLite 账本，云端使用一次性空库。
+## 授权前
+
+1. 先核对所有机器、旧版任务、暂停和失败运行在 UTC 当日已消耗或已预留的请求。无法证明时停止，等待一个没有其他任务的完整 UTC 日。禁止重跑旧提交的工作流。只允许一个本地协调工作区，禁止并行使用其他克隆。
+2. 本地网络采集前显式执行 python -B scripts/discovery_budget.py open --ai A --vpn V。A 和 V 为已用量，含其他运行的保守预留，不能填剩余额度。缺失、损坏、重复开户或日期不符均拒绝。只读离线测试不需开户。保护 .wrangler/discovery-budget.sqlite，不得删除、恢复旧副本或提交。
+3. 所有本地采集入口按请求在 DNS 前通过 SQLite 写事务预扣，包含 robots、跳转和重试。当前业务库的已用量也是最低基数。联合脚本不带额度时完全离线，正额度的 DNS 预检不属于 HTTP 请求。业务库、日志和 Artifact 不是跨运行授权凭据。
+
+## 单次签发与执行
+
+1. 另获授权后先将已审查的代码快进同步到测试分支，核对远端 SHA。禁止夹带验收文件。首次执行前检查旧工作流没有在途采集。
+2. 在同一干净工作区执行 python -B scripts/discovery_budget.py seal --ai X --vpn Y。X、Y 是本轮额度，各自不超过 30、40，且已用量加本轮额度不得超过 60、80。封存会锁死当日两类本地额度，再生成 .github/discovery-requests/YYYY-MM-DD.json，只含日期、唯一编号及计数。不要在本地开发测试时签发。不得提前跨日签发。
+3. 审查后仅提交当天这一份新文件。提交标题必须完全为 Authorize one Lumos joint acceptance，无正文。推送需要明确授权。仅接受现有测试分支上一次正常快进一个提交。分支新建、强推、历史重用、删除重建、多提交、跨日和 run_attempt 大于 1 均拒绝。不得改写分支历史或删除授权记录。
+4. 使用干净的临时 SQLite。仅上传脱敏统计，授权文件中的额度在触发前已整笔预留，不因取消、超时、未触发、运行错误或部分消耗退回。当天不再采集。若检查失败，只能离线排查。下一 UTC 日重新核对。此方案不能防止人为改写历史、旧版工作流、独立机器或虚假已用量申报，禁止在这些条件下声称全局额度已核实。
+
+## 报告
 
 A1–A9 对应 ai_discovery.CHANNELS 顺序，V1–V8 对应 vpn_pipeline.LIB 渠道前八项。resolution 记录 DNS 安全预检，http 为空表示无目标 HTTP 状态。relevant 仅是正文主题和福利词共现。candidates 为本轮关联的不同 URL，new_issuers 为可直接归因的新增主体域名。跨源不可相加。raw_matches 是进入队列的新增及重复匹配次数。candidate_types 仅指线索，benefits 和 services 才是自动新增。预置规则不能算入。
 
