@@ -8,6 +8,7 @@ from movie_http import Reply
 class TestVPN(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(':memory:')
+        self.addCleanup(self.db.close)
         self.db.row_factory = sqlite3.Row
         for path in sorted(vpn.ROOT.glob('migrations/001*_vpn*.sql')):
             self.db.executescript(path.read_text(encoding='utf8'))
@@ -98,6 +99,7 @@ class TestVPN(unittest.TestCase):
     def test_sync_recovery(self):
         from vpn_sync import batches
         dest=sqlite3.connect(':memory:')
+        self.addCleanup(dest.close)
         dest.execute('pragma foreign_keys=on')
         for path in sorted(vpn.ROOT.glob('migrations/001*_vpn*.sql')):
             dest.executescript(path.read_text(encoding='utf8'))
