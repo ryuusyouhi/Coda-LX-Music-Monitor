@@ -136,7 +136,70 @@ def publish(db,s,stamp,plan,snapshot,save):
     db.execute("update vpn_leads set status='confirmed' where url=?",(url,))
     return sid
 
-def candidate(db,url,html):
+EVIDENCE_CODES = frozenset("""
+missing_official_identity missing_independent_evidence identity_mismatch
+missing_pricing missing_billing_cycle missing_traffic missing_offer_conditions
+expired_offer javascript_required insufficient_content unsupported_page_type
+ambiguous_pricing rule_not_matched
+""".split())
+
+
+def diagnose(db,url,html,text):
+    """Explain a rejected page. Never admit a record through this path."""
+    if re.search(r'(?i)enable javascript|javascript (?:is )?required|请开启\s*javascript',text) or (
+            len(text)<60 and re.search(r'(?i)<noscript[^>]*>[^<]*javascript',html)):
+        return 'javascript_required'
+    if len(text.strip())<8 and 'application/ld+json' not in html.lower():
+        return 'insufficient_content'
+    u=urlsplit(url)
+    path=u.path.rstrip('/')
+    if u.hostname=='github.com' or (path and not OFFER_PATH.fullmatch(u.path)):
+        return 'unsupported_page_type'
+    service=db.execute("select name from vpn_services where rtrim(official_url,'/')=? and archived_at is null",
+                       ('https://'+u.netloc,)).fetchone()
+    plans=list(structured(html,url,diagnostic=True))
+    if len(plans)==1 and plans[0][0]!=url:
+        return 'identity_mismatch'
+    if service and re.search(r'(?i)<title[^>]*>',html) and not re.search(
+            r'(?i)<title[^>]*>[^<]*'+re.escape(service[0]),html):
+        return 'identity_mismatch'
+    if path and (path not in ('/pricing','/plans') or any(o.get('amount')==0 for _,o in plans)):
+        if not service:
+            return 'missing_official_identity'
+        if re.search(r'(?i)\bexpired\b|活动已?结束',text):
+            return 'expired_offer'
+        if len(plans)==1 and plans[0][1].get('end'):
+            try:
+                if date.fromisoformat(plans[0][1]['end'])<datetime.now(timezone.utc).date():
+                    return 'expired_offer'
+            except ValueError:
+                pass
+        return 'missing_offer_conditions'
+    if not service and not corroboration(db,url,html):
+        return 'missing_independent_evidence'
+    if len(plans)>1:
+        return 'ambiguous_pricing'
+    if not plans:
+        return 'missing_pricing' if service or path else 'missing_official_identity'
+    off=plans[0][1]
+    if not service and not re.search(r'(?i)<title[^>]*>[^<]*'+re.escape(off['name']),html):
+        return 'identity_mismatch'
+    if not off.get('amount'):
+        return 'missing_pricing'
+    if off.get('cycle')!='month' or not re.search(r'(?i)recurring monthly|billed monthly|按月付费|按月扣款',text):
+        return 'missing_billing_cycle'
+    return 'rule_not_matched'
+
+
+OFFER_PATH=re.compile(r'/(?:[a-z]{2}/)?(?:free|free-vpn|pricing|plans|offers|promotions)(?:/[\w-]{1,32})?/?')
+
+
+def corroboration(db,url,html):
+    directory, reciprocal = identity_sources(db,url,html)
+    return bool(directory or reciprocal)
+
+
+def identity_sources(db,url,html):
     """Community referrals alone cannot authorize publication. Require independent editorial listing
     and matching first-party Product, canonical brand URL, service identity and billing period."""
     directory=db.execute('select 1 from vpn_observations where url=? and origin=?',(url,DIRECTORY)).fetchone()
@@ -144,6 +207,11 @@ def candidate(db,url,html):
            if re.fullmatch(r'https://github\.com/[\w.-]+/[\w.-]+',r[0])}
     backlinks=set(re.findall(r"""(?i)<a\s+[^>]*?href=["'](https://github\.com/[\w.-]+/[\w.-]+)/?["']""",html))
     reciprocal=sorted(repos & backlinks)
+    return directory, reciprocal
+
+
+def candidate(db,url,html):
+    directory,reciprocal=identity_sources(db,url,html)
     if public_link(url,url)!=url or (not directory and not reciprocal):
         return
     host=urlsplit(url).hostname
@@ -193,7 +261,7 @@ def candidate(db,url,html):
 def official_offer(db,url,html):
     """Only explicit zero-cost terms on a confirmed issuer page, never community text."""
     u=urlsplit(url)
-    if not re.fullmatch(r'/(?:[a-z]{2}/)?(?:free|free-vpn|pricing|plans|offers|promotions)(?:/[\w-]{1,32})?/?',u.path):
+    if not OFFER_PATH.fullmatch(u.path):
         return
     if u.query or u.scheme!='https':
         return
@@ -241,7 +309,10 @@ def official_offer(db,url,html):
     else:
         if not off.get('end'):
             return
-        end=date.fromisoformat(off['end'])
+        try:
+            end=date.fromisoformat(off['end'])
+        except ValueError:
+            return
         if end<datetime.now(timezone.utc).date():
             return
         offer['expires_at']=(end+timedelta(days=1)).isoformat()+'T00:00:00Z'

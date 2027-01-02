@@ -46,7 +46,7 @@ jobs:
           python - <<'PY'
           import json,collections
           r=json.load(open('.wrangler/vpn-report.json'))
-          out={k:r[k] for k in ('restore','integrity','leads','prior_pending','attempted','verified','insufficient','failed_verifications','failed','retried','targets','checked','ok','channels','pending','delta','rates_as_of','classes','queue','allocation','automatic_services','automatic_benefits','requests','day_requests','bodies')}
+          out={k:r[k] for k in ('verification_reasons','field_gaps','restore','integrity','leads','prior_pending','attempted','verified','insufficient','failed_verifications','failed','retried','targets','checked','ok','channels','pending','delta','rates_as_of','classes','queue','allocation','automatic_services','automatic_benefits','requests','day_requests','bodies')}
           out['failures']=dict(collections.Counter(r['errors'].values()))
           print(out)
           json.dump(out,open('vpn-report.json','w'))

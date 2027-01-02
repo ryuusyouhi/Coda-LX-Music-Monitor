@@ -40,7 +40,7 @@ def public_link(origin,href):
     except (TypeError,ValueError):
         return None
 
-def structured(body,origin):
+def structured(body,origin,*,diagnostic=False):
     for raw in re.findall(r"""(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>""",body)[:16]:
         if len(raw)>150000:
             continue
@@ -79,5 +79,5 @@ def structured(body,origin):
                         out.update(amount=float(value),currency=currency,cycle=cycle)
                     if isinstance(end,str) and re.fullmatch(r'\d{4}-\d\d-\d\d',end):
                         out['end']=end
-                    if hints or cycle:
+                    if hints or cycle or (diagnostic and 'amount' in out):
                         yield link,out

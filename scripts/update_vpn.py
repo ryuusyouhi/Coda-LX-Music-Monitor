@@ -194,6 +194,8 @@ def scan(db,documents=None,restore_state=None):
                 sources[url][1] in ('candidate','related'))
     report['classes']=jobs.prepare(db)
     report['prior_pending']=db.execute("select count(*) from vpn_jobs join vpn_leads using(url) where vpn_jobs.status in ('waiting','retry','insufficient')").fetchone()[0]
+    report['verification_reasons']=dict.fromkeys(sorted(pipeline.EVIDENCE_CODES | {'network_failure','access_restricted','processing_failure'}),0)
+    report['field_gaps']={'missing_pricing':0,'missing_traffic':0}
     report.update(verified=0,attempted=0,insufficient=0,retried=0)
     with db:
         run=db.execute("insert into vpn_runs(started,report) values(?,?)",(stamp,'{}')).lastrowid
@@ -227,15 +229,20 @@ def scan(db,documents=None,restore_state=None):
         error=None
         digest=prior['digest'] if prior else None
         info={}
+        fetching=True
+        rule=None
         try:
             job=db.execute('select * from vpn_jobs where url=?',(url,)).fetchone()
             client.conditional_url=url
             client.validators={'If-None-Match':job['etag'],'If-Modified-Since':job['modified']} if job else {}
             res=client.get(url) if documents is None else Reply(url,documents[url],{'imported':True})
             info=res.info
+            fetching=False
             if info.get('http')==304 and digest and res.url==url and job and not job['reason']:
                 report['unchanged']+=1
                 info.update(etag=job['etag'],modified=job['modified'])
+            elif checking and info.get('http')==200 and not res.body and not info.get('error'):
+                report['rejected'][url]='insufficient_content'
             elif info.get('error') or (not info.get('imported') and info.get('http')!=200) or not res.body:
                 error=info.get('error') or str(info.get('http') or 'empty')
             elif urlsplit(url).hostname!=urlsplit(res.url).hostname or (kind=='publisher' and urlsplit(url).path.rstrip('/')!=urlsplit(res.url).path.rstrip('/')):
@@ -254,7 +261,7 @@ def scan(db,documents=None,restore_state=None):
                     if not rule and kind in ('official','candidate','related'):
                         rule=pipeline.official_offer(db,url,res.body)
                     if checking and not rule:
-                        report['rejected'][url]='insufficient first-party evidence'
+                        report['rejected'][url]=pipeline.diagnose(db,url,res.body,text)
                     if rule and url not in pipeline.RULES and urlsplit(res.url).path.rstrip('/')!=urlsplit(url).path.rstrip('/'):
                         raise ValueError('identity conflict')
                     if rule:
@@ -274,7 +281,7 @@ def scan(db,documents=None,restore_state=None):
                                     db.execute('insert or ignore into vpn_auto values(?,?,?)',(sid,url,stamp))
                             report['published'][url]=sid
                         else:
-                            report['rejected'][url]='required evidence missing'
+                            report['rejected'][url]='rule_not_matched'
                     if kind=='homepage' and 'GLaDOS' not in text:
                         raise ValueError('brand mismatch')
                     if digest==new:
@@ -327,11 +334,33 @@ def scan(db,documents=None,restore_state=None):
                     for metric in ('services','benefits'):
                         report['automatic_'+metric]-=after[metric]-was[metric]
             error=str(ex) if str(ex) in ('homepage not verified','brand mismatch','identity conflict') else type(ex).__name__
+        reason=report['rejected'].get(url)
+        if checking:
+            if error in ('identity conflict','redirect_host_changed','brand mismatch'):
+                reason='identity_mismatch'
+                report['rejected'][url]=reason
+            elif error:
+                if error in ('robots','invalid or blocked','non-public DNS','policy'):
+                    reason='access_restricted'
+                elif fetching or info.get('error') or info.get('http')!=200:
+                    reason='network_failure'
+                else:
+                    reason='processing_failure'
+            if reason:
+                report['verification_reasons'][reason]+=1
+            elif url in report['published'] and not rule.get('offers'):
+                plans=rule.get('plans',[])
+                if not plans:
+                    report['field_gaps']['missing_pricing']+=1
+                elif any(x.get('traffic_gb') is None and not x.get('unlimited') for x in plans):
+                    report['field_gaps']['missing_traffic']+=1
+        else:
+            reason=error or reason
         with db:
             if documents is None:
-                jobs.record(db,url,stamp,error or report['rejected'].get(url),info,url in report['published'])
+                jobs.record(db,url,stamp,reason,info,url in report['published'])
             if error or url in report['rejected']:
-                pipeline.observe(db,url,url,kind,stamp,error or report['rejected'][url])
+                pipeline.observe(db,url,url,kind,stamp,reason)
             if documents is None and kind=='website' and error not in ('non-public DNS','robots','invalid or blocked','budget'):
                 db.execute('insert into vpn_checks(service_id,kind,region,checked_at,success,latency_ms,failure) values(?,?,?,?,?,?,?)',
                     (sid,kind,'unknown',stamp,int(not error),info.get('ms') if info.get('http') else None,error))
@@ -339,7 +368,7 @@ def scan(db,documents=None,restore_state=None):
                 last_success=(prior['last_success'] if prior else None) if error else stamp,error=error),['url'])
         if checking:
             report['verified']+=int(url in report['published'] and not error)
-            report['insufficient']+=int(url in report['rejected'] and not error)
+            report['insufficient']+=int(reason in pipeline.EVIDENCE_CODES)
         if error:
             report['errors'][url]=error
     report['delta']={t:n-before[t] for t,n in counts().items()}

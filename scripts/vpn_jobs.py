@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 import re
 from urllib.parse import urlsplit
 from vpn_discovery import public_link
+from vpn_pipeline import EVIDENCE_CODES
 
 WEIGHTS = dict(verify=40, discover=30, update=20, retry=10)
 ACTIVE = ('waiting','insufficient','retry')
@@ -128,7 +129,7 @@ def schedule(db,sources,stamp,client,report):
 def record(db,url,stamp,error,info,confirmed):
     db.execute("insert or ignore into vpn_jobs(url,kind,status) values(?,'source','tracked')",(url,))
     old=db.execute('select * from vpn_jobs where url=?',(url,)).fetchone()
-    insufficient=error in ('insufficient first-party evidence','required evidence missing')
+    insufficient=error in EVIDENCE_CODES or error in ('insufficient first-party evidence','required evidence missing')
     n=min(6,old['attempts']+1) if error else 0
     delay=2**(n-1) if n else 1
     due=(datetime.fromisoformat(stamp.replace('Z','+00:00'))+timedelta(days=delay)).strftime('%Y-%m-%dT00:00:00Z')
