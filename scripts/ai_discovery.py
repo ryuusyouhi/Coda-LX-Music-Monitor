@@ -32,6 +32,8 @@ create table if not exists ai_queue(url text primary key,channel text,category t
     state text,first_seen text,last_seen text,attempted text,misses integer default 0,etag text,modified text);
 create table if not exists ai_provenance(url text,origin text,channel text,seen text,primary key(url,origin,channel));
 create index if not exists ai_due on ai_queue(attempted,state);
+create table if not exists ai_issuers(home text primary key, name text not null, checked text not null);
+create table if not exists ai_retry(url text primary key, failures integer, due text, reason text);
 create table if not exists ai_budget(day text primary key,used integer not null);
 """
 
@@ -49,6 +51,7 @@ class Discovery:
         self.db,self.client,self.now=db,client,now
         self.day=now[:10]
         db.executescript(SCHEMA)
+        self.issuers=set()
         self.stats=Counter(new=0,duplicates=0,bodies=0,verified=0,published=0)
         self.types=Counter()
         self.failures=Counter()
@@ -110,8 +113,13 @@ class Discovery:
             return
         refs={r[0] for r in self.db.execute("""select origin from ai_provenance
             where channel='github_home' and (url=? or url=?)""",(url,'https://'+host+'/'))}
+        home='https://'+host+'/'
         if not refs.intersection(t.rstrip('/') for t,_ in links(url,body)):
-            return
+            # Require both a recent verified root and a direct, same-origin link.
+            previous=self.db.execute('''select i.name from ai_issuers i join ai_provenance p on p.origin=i.home
+                where i.home=? and p.url=? and p.channel='candidate' and p.seen>=i.checked
+                and julianday(?)-julianday(i.checked) between 0 and 14''',(home,url,self.now)).fetchone()
+            return previous[0] if previous else None
         for block in re.findall(r"""(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>""",body)[:12]:
             try:
                 obj=json.loads(block)
@@ -164,17 +172,17 @@ class Discovery:
             return 'pending_review'
         ident='auto-offer-'+hashlib.sha256(url.encode()).hexdigest()[:24]
         previous=self.db.execute('select * from ai_benefits where id=?',(ident,)).fetchone()
-        if previous and (previous['platform_name']!=name or previous['archived_at']):
+        if previous and (previous['platform_name']!=name or (previous['archived_at'] and previous['status']!='paused')):
             return 'pending_review'
         if self.db.execute('select 1 from ai_benefits where id<>? and (campaign_url=? or rules_url=?)',(ident,url,url)).fetchone():
             return 'pending_review'
-        if previous and (previous['expires_at'],previous['description'],previous['category'])!=(expires,title,category):
+        if previous and (previous['archived_at'] or (previous['expires_at'],previous['description'],previous['category'])!=(expires,title,category)):
             self.history(previous)
         self.db.execute("""insert into ai_benefits(id,platform_name,display_name,english_name,category,benefit_type,
           region_scope,requires_invite,official_url,campaign_url,rules_url,description,status,confidence,
           source_url,source_type,checked_at,expires_at)
           values(?,?,?,?,?,?,'unknown',?,?,?,?,?,'official_confirmed','high',?,'official',?,?)
-          on conflict(id) do update set category=excluded.category,benefit_type=excluded.benefit_type,
+          on conflict(id) do update set archived_at=null,status=excluded.status,category=excluded.category,benefit_type=excluded.benefit_type,
           description=excluded.description,requires_invite=excluded.requires_invite,checked_at=excluded.checked_at,
           expires_at=excluded.expires_at""",(ident,name,name,name,category,kind,int(kind=='invite'),
             'https://'+urlsplit(url).netloc+'/',url,url,title,url,self.now,expires))
@@ -189,6 +197,11 @@ class Discovery:
             return 'community_lead'
         if not re.search(r'(?i)<title[^>]*>[^<]*'+re.escape(name),body):
             return 'pending_review'
+        host=urlsplit(url).hostname
+        if host not in self.seeds:
+            self.issuers.add(host)
+            if url=='https://'+host+'/':
+                self.db.execute('insert or replace into ai_issuers values(?,?,?)',(url,name,self.now))
         if re.fullmatch(r'/(?:[a-z]{2}/)?(?:promotions?|campaigns?|offers?|trials?|credits|events?)(?:/[\w-]+)?/?',urlsplit(url).path):
             return self.campaign(url,body,text,name)
         if not re.fullmatch(r'/(?:[a-z]{2}/)?(?:pricing|plans|free|free-tier)?/?',urlsplit(url).path):
@@ -215,17 +228,17 @@ class Discovery:
         if self.db.execute("select 1 from ai_benefits where id<>? and (lower(english_name)=lower(?) or official_url=?)",
                            (ident,name,'https://'+urlsplit(url).netloc+'/')).fetchone():
             return 'official_free_plan'
-        if previous and (previous['archived_at'] or previous['display_name']!=name):
+        if previous and ((previous['archived_at'] and previous['status']!='paused') or previous['display_name']!=name):
             return 'pending_review'
         amounts=set(re.findall(r'(?i)\bfree (?:tier|plan)\s*[:–-]?\s*(\d{1,10})\s+(tokens?|credits?|requests?)\s+(?:per|/)\s*(day|month)\b',text))
         quota,unit,period=next(iter(amounts)) if len(amounts)==1 else (None,None,None)
-        if previous and (previous['category']!=category or (quota and (previous['quota_value'],previous['quota_unit'],previous['refresh_period'])!=(quota,unit,period))):
+        if previous and (previous['archived_at'] or previous['category']!=category or (quota and (previous['quota_value'],previous['quota_unit'],previous['refresh_period'])!=(quota,unit,period))):
             self.history(previous)
         self.db.execute("""insert into ai_benefits(id,platform_name,display_name,english_name,category,benefit_type,
             region_scope,official_url,rules_url,description,status,confidence,source_url,source_type,checked_at)
             values(?,?,?,?,?,'free_plan','unknown',?,?,'官方免费计划，额度和资格以当前规则为准。',
             'official_free_plan','high',?,'official',?)
-            on conflict(id) do update set checked_at=excluded.checked_at,category=excluded.category""",
+            on conflict(id) do update set archived_at=null,status=excluded.status,checked_at=excluded.checked_at,category=excluded.category""",
             (ident,name,name,name,category,'https://'+urlsplit(url).netloc+'/',url,url,self.now))
         if quota:
             self.db.execute("update ai_benefits set quota_value=?,quota_unit=?,refresh_period=? where id=?",(quota,unit,period,ident))
@@ -234,6 +247,20 @@ class Discovery:
 
     def history(self,row):
         self.db.execute('insert into ai_history values(?,?,?)',(row['id'],self.now,json.dumps(dict(row))))
+
+    def get(self,url):
+        try:
+            return self.client.get(url)
+        finally:
+            self.settle()
+
+    def failed(self,url,error):
+        reason=str(error)
+        self.failures[reason]+=1
+        old=self.db.execute('select failures from ai_retry where url=?',(url,)).fetchone()
+        n=min(5,old[0]+1 if old else 1)
+        due=(date.fromisoformat(self.day)+timedelta(days=2**(n-1))).isoformat()
+        self.db.execute('insert or replace into ai_retry values(?,?,?,?)',(url,n,due,reason))
 
     def run(self,hits):
         for url,title in indexed(hits,AI):
@@ -248,16 +275,22 @@ class Discovery:
         sources.insert(0,(github(QUERIES[day%len(QUERIES)]),'github'))
         sources.insert(4,(github(QUERIES[(day+5)%len(QUERIES)]),'github'))
         limit=self.client.budget
-        self.client.budget=min(limit,30)
+        audit=getattr(self.client,'audit_sources',False)
+        self.client.budget=min(limit,44 if audit else 30)
         for i in range(60):
             if self.client.used>=self.client.budget:
                 break
             row=self.db.execute("""select * from ai_queue where (attempted is null or attempted<?)
-                order by coalesce(attempted,'') asc,case when state='official_free_plan' then 0 when channel='github_home' then 1
-                when url like '%/pricing%' or url like '%/free%' then 2 else 3 end, attempted,first_seen limit 1""",(self.day,)).fetchone()
-            if sources and (not row or i%2==0):
+                and not exists(select 1 from ai_retry r where r.url=ai_queue.url and r.due>?)
+                order by case when attempted is not null and julianday(?)-julianday(attempted)>=7 then 0
+                when exists(select 1 from ai_provenance p join ai_issuers i on i.home=p.origin where p.url=ai_queue.url) then 1
+                when channel='github_home' then 2
+                when url like '%/pricing%' or url like '%/free%' then 3 else 4 end,attempted,first_seen limit 1""",(self.day,self.day,self.day)).fetchone()
+            if sources and (audit or not row or i%2==0):
                 url,channel=sources.pop(0)
                 row=None
+                if self.db.execute("select 1 from ai_retry where url=? and due>?",(url,self.day)).fetchone():
+                    continue
                 if self.db.execute("select 1 from ai_audit where id=? and day=?",(url,self.day)).fetchone():
                     continue
             elif row:
@@ -275,17 +308,18 @@ class Discovery:
                 self.client.conditional_url=url
                 self.client.validators={'If-None-Match':row['etag'],'If-Modified-Since':row['modified']} if row else {}
                 try:
-                    reply=self.client.get(url)
+                    reply=self.get(url)
                 except (ValueError,OSError) as exc:
-                    self.failures[type(exc).__name__]+=1
+                    self.failed(url,type(exc).__name__)
                     continue
                 code=reply.info.get('http')
                 if code==304 and row and not reply.info.get('error'):
+                    self.db.execute('delete from ai_retry where url=?',(url,))
                     self.db.execute('update ai_queue set misses=0 where url=?',(url,))
                     self.stats['unchanged']+=1
                     continue
                 if code!=200 or reply.info.get('error') or not reply.body or reply.url.rstrip('/')!=url.rstrip('/'):
-                    self.failures[str(reply.info.get('error') or code or 'empty')]+=1
+                    self.failed(url,reply.info.get('error') or code or 'empty')
                     if row and code in (404,410):
                         self.db.execute("""update ai_queue set misses=misses+1,state=case when misses>=2 then 'invalid'
                             else state end where url=?""",(url,))
@@ -295,12 +329,15 @@ class Discovery:
                                 self.history(old)
                                 self.db.execute("update ai_benefits set status='paused',archived_at=? where id=?",(self.now,old['id']))
                     continue
+                self.db.execute('delete from ai_retry where url=?',(url,))
                 self.stats['bodies']+=1
                 self.source_counts[channel]+=1
                 try:
                     self.extract(url,reply.body,channel)
                     if row:
+                        self.stats['candidate_bodies']+=1
                         state=self.verify(url,reply.body)
+                        self.stats['outcome_'+state]+=1
                         self.db.execute('update ai_queue set state=?,misses=0,etag=?,modified=? where url=?',
                                         (state,reply.info.get('etag'),reply.info.get('modified'),url))
                 except (ValueError,TypeError,RecursionError):

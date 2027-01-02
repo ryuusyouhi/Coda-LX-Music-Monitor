@@ -74,7 +74,7 @@ def _refresh(con,client,now,hits):
                 continue
             discovery.seen.add(rules)
             client.validators={}
-            reply=client.get(rules)
+            reply=discovery.get(rules)
             if reply.info.get('http')!=200 or reply.info.get('error') or reply.url.rstrip('/')!=rules.rstrip('/'):
                 discovery.failures[str(reply.info.get('error') or reply.info.get('http') or 'empty')]+=1
                 outcome='unavailable'
@@ -109,6 +109,7 @@ def _refresh(con,client,now,hits):
         discovery.settle()
         stats[outcome]=stats.get(outcome,0)+1
     stats['leads']=con.execute('select count(*) from ai_leads').fetchone()[0]
+    discovery.stats['non_seed_issuers']=len(discovery.issuers)
     stats.update(discovery=dict(discovery.stats),types=dict(discovery.types),channels=dict(discovery.source_counts),
                  failures=dict(discovery.failures),requests=client.used,queue=dict(con.execute('select state,count(*) from ai_queue group by state')))
     return safe(stats)
