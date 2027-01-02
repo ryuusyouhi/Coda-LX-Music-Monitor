@@ -82,3 +82,10 @@ npm run dev
   - 候选池分布（已评分 `751`，未评分 `438`）：高相关 `28`、中相关 `48`、低相关 `11`、无关 `664`；请求成功率 `93.6%`，GitHub API 剩余额度 `3881`。
   - 第一轮补扫 12 个高相关仓库净增 `31` 条（`single +15`、`live +11`、`site +4`、`multi +1`）；第二轮扫描新发现的 12 个高相关仓库（`.wrangler/movie-diagnostics/high20-20261230-134633.json`）净增 `14` 条（`single +6`、`live +6`、`multi +2`）。
   - 当前本地 D1 共 `84` 条记录（`live: 30`, `single: 28`, `site: 16`, `multi: 9`, `local: 1`），正常可见 `77` 条（`live: 30`, `single: 25`, `site: 16`, `multi: 6`），`/api/movies` 与网页展示一致。
+
+## 第六阶段 · 公开资源发现
+
+- AI 与 VPN 复用静态 HTML、RSS/Atom、GitHub 公开仓库元数据和公开索引标题解析。索引导入是可选的离线补充，独立于自动轮换搜索。不得把索引线索计为已核实权益。
+- AI 使用同一个独立 SQLite 文件重复运行 scripts/update_ai_benefits.py --db .wrangler/ai-stage.sqlite。使用 --index 指向本地公开搜索结果 JSON 数组，仅解析 title 与 url。优先发现新来源，同时轮换已有资料。核验通过的权益进入暂存 ai_benefits，未确认的链接留在 ai_queue。多次明确失效时保留历史。禁止上传队列或原始文件。
+- VPN 仍按 UTC 日 80 次请求。scripts/update_vpn.py --queue-only --index 文件 可在默认暂存库仅导入线索，不发起网络请求。导入前先保护现有暂存库。
+- 本地受非公网 DNS 限制。GitHub Actions 未推送。本地暂存与正式 D1 不自动同步，独立云端连续运行仍需持久存储。未改动页面或启用定时任务。

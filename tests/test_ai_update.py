@@ -57,5 +57,24 @@ class TestUpdate(unittest.TestCase):
                 self.assertEqual(db.execute("select quota_value from ai_benefits where official_url=?",(home,)).fetchone(),('350',))
 
 
+    def test_dated_campaign(self):
+        from contextlib import closing
+        from ai_discovery import Discovery
+        from update_ai_benefits import SEED
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'test.sqlite'
+            refresh(path,Fake())
+            with closing(sqlite3.connect(path)) as db:
+                db.row_factory=sqlite3.Row
+                engine=Discovery(db,Fake(),'2030-01-01T00:00:00Z',SEED)
+                url='https://kiro.dev/offers/test'
+                page='<title>Kiro AI coding</title> Free trial 2030-01-10 no credit card required<script type="application/ld+json">{"@type":"Offer","url":"https://kiro.dev/offers/test","name":"Free trial","price":0,"validThrough":"2030-01-10"}</script>'
+                self.assertEqual(engine.verify(url,page+' after purchase'),'pending_review')
+                for _ in range(2):
+                    self.assertEqual(engine.verify(url,page),'official_confirmed')
+                self.assertEqual(engine.stats['published'],1)
+                self.assertEqual(engine.verify(url,page.replace('2030','2000')),'expired')
+
+
 if __name__=='__main__':
     unittest.main()

@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from html import unescape
 from urllib.parse import urlsplit
 from public_discovery import AI, DEAL, public, links, repositories, github, indexed
@@ -54,6 +54,7 @@ class Discovery:
         self.failures=Counter()
         self.reserved={r[6].rstrip('/') for r in seeds}
         self.seeds={urlsplit(r[6]).hostname:r for r in seeds if r[7].startswith('official')}
+        db.execute("update ai_queue set state='expired' where url in (select source_url from ai_benefits where status='expired' and id like 'auto-offer-%')")
         self.seen=set()
         self.source_counts=Counter()
         self.before=client.used
@@ -121,6 +122,66 @@ class Discovery:
                 if isinstance(name,str) and re.fullmatch(r'[\w .-]{2,55}',name):
                     return name
 
+    def campaign(self,url,body,text,name):
+        """Only a first-party dated zero-price offer with matching visible terms."""
+        if re.search(r'(?i)paid users|after purchase|auto.renew|subscription required|仅限付费|购买后|自动续费|已结束|已下线',text):
+            return 'pending_review'
+        if not re.search(r'(?i)no credit card required|无需绑卡',text):
+            return 'pending_review'
+        offers=[]
+        for block in re.findall(r"""(?is)<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script>""",body)[:12]:
+            try:
+                obj=json.loads(block)
+            except (ValueError,RecursionError):
+                continue
+            if isinstance(obj,dict) and obj.get('@type')=='Offer' and obj.get('url')==url:
+                offers.append(obj)
+        if len(offers)!=1:
+            return 'pending_review'
+        obj=offers[0]
+        title=obj.get('name')
+        end=obj.get('validThrough')
+        if not isinstance(title,str) or not re.fullmatch(r'[\w .-]{4,90}',title) or title not in text:
+            return 'pending_review'
+        if not isinstance(end,str) or not re.fullmatch(r'\d{4}-\d\d-\d\d',end) or end not in text:
+            return 'pending_review'
+        if obj.get('validFrom') is not None and not isinstance(obj['validFrom'],str):
+            return 'pending_review'
+        if not re.fullmatch(r'0(?:\.0{1,2})?',str(obj.get('price'))) or (obj.get('validFrom') or '')>self.day:
+            return 'pending_review'
+        expires=(date.fromisoformat(end)+timedelta(days=1)).isoformat()+'T00:00:00Z'
+        if expires[:10]<=self.day:
+            old=self.db.execute("select * from ai_benefits where id like 'auto-offer-%' and source_url=? and archived_at is null",(url,)).fetchone()
+            if old and old['description']==title and old['expires_at']<=expires:
+                self.history(old)
+                self.db.execute("update ai_benefits set status='expired',archived_at=? where id=?",(self.now,old['id']))
+            return 'expired'
+        kind=match(TYPES,title)
+        category=match(CATEGORIES,text)
+        if kind not in ('signup','trial','invite','limited','tokens') or not category or not AI.search(text):
+            return 'pending_review'
+        if not re.search(r'(?i)\bfree\b|免费',title):
+            return 'pending_review'
+        ident='auto-offer-'+hashlib.sha256(url.encode()).hexdigest()[:24]
+        previous=self.db.execute('select * from ai_benefits where id=?',(ident,)).fetchone()
+        if previous and (previous['platform_name']!=name or previous['archived_at']):
+            return 'pending_review'
+        if self.db.execute('select 1 from ai_benefits where id<>? and (campaign_url=? or rules_url=?)',(ident,url,url)).fetchone():
+            return 'pending_review'
+        if previous and (previous['expires_at'],previous['description'],previous['category'])!=(expires,title,category):
+            self.history(previous)
+        self.db.execute("""insert into ai_benefits(id,platform_name,display_name,english_name,category,benefit_type,
+          region_scope,requires_invite,official_url,campaign_url,rules_url,description,status,confidence,
+          source_url,source_type,checked_at,expires_at)
+          values(?,?,?,?,?,?,'unknown',?,?,?,?,?,'official_confirmed','high',?,'official',?,?)
+          on conflict(id) do update set category=excluded.category,benefit_type=excluded.benefit_type,
+          description=excluded.description,requires_invite=excluded.requires_invite,checked_at=excluded.checked_at,
+          expires_at=excluded.expires_at""",(ident,name,name,name,category,kind,int(kind=='invite'),
+            'https://'+urlsplit(url).netloc+'/',url,url,title,url,self.now,expires))
+        self.stats['verified']+=1
+        self.stats['published']+=int(not previous)
+        return 'official_confirmed'
+
     def verify(self,url,body):
         text=visible(body)
         name=self.issuer(url,body)
@@ -128,6 +189,8 @@ class Discovery:
             return 'community_lead'
         if not re.search(r'(?i)<title[^>]*>[^<]*'+re.escape(name),body):
             return 'pending_review'
+        if re.fullmatch(r'/(?:[a-z]{2}/)?(?:promotions?|campaigns?|offers?|trials?|credits|events?)(?:/[\w-]+)?/?',urlsplit(url).path):
+            return self.campaign(url,body,text,name)
         if not re.fullmatch(r'/(?:[a-z]{2}/)?(?:pricing|plans|free|free-tier)?/?',urlsplit(url).path):
             return 'pending_review'
         ident='auto-'+hashlib.sha256(urlsplit(url).netloc.encode()).hexdigest()[:24]
@@ -218,6 +281,7 @@ class Discovery:
                     continue
                 code=reply.info.get('http')
                 if code==304 and row and not reply.info.get('error'):
+                    self.db.execute('update ai_queue set misses=0 where url=?',(url,))
                     self.stats['unchanged']+=1
                     continue
                 if code!=200 or reply.info.get('error') or not reply.body or reply.url.rstrip('/')!=url.rstrip('/'):
